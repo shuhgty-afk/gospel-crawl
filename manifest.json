@@ -1,0 +1,200 @@
+{
+ "generated_at": "2026-12-18T01:26:39.749105+00:00",
+ "search_label": "福音TV站内搜索（非AI）",
+ "original_keyword": "咒术",
+ "original_total": {
+  "1": 0,
+  "2": 0,
+  "3": 0
+ },
+ "suggested_keyword": "咒诅",
+ "suggested_total": 27,
+ "suggested_note": "原词咒术站内搜索专辑/剧集/讲员均为0；咒诅为AI建议扩展词，样板暂用，待用户确认是否正式采用",
+ "blacklist_filtered": 0,
+ "albums": [
+  {
+   "movid": 660,
+   "title": "诗篇",
+   "speaker": "钟平贵",
+   "source": "好消息",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2024/02/79425a67a2b48f00.jpg",
+   "category": "[{'id': 181, 'name': '旧约空中主日学', 'name_en': 'Old Testament Air Sunday School'}]",
+   "intro": "诗篇-钟平贵",
+   "total_episodes": 24,
+   "sample_episodes": [
+    {
+     "urlid": 61397,
+     "title": "21哀歌求告诗下",
+     "origin_title": "21哀歌求告诗下",
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E8%AF%97%E7%AF%87-%E9%92%9F%E5%B9%B3%E8%B4%B5/21%E5%93%80%E6%AD%8C%E6%B1%82%E5%91%8A%E8%AF%97%E4%B8%8B.mp4/index.m3u8?auth_key=1797567206-1015689-0-0c2190285542b1c0e6d3047a33afcc88",
+     "media_file": "21哀歌求告诗下.mp4",
+     "m3u8_ok": true,
+     "segment_ok": true,
+     "duration_sec": 1625,
+     "mp4": 1,
+     "mp3": 1
+    },
+    {
+     "urlid": 61398,
+     "title": "22咒诅诗",
+     "origin_title": "22咒诅诗",
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E8%AF%97%E7%AF%87-%E9%92%9F%E5%B9%B3%E8%B4%B5/22%E5%92%92%E8%AF%85%E8%AF%97.mp4/index.m3u8?auth_key=1797567212-5730812-0-2731a8dbf324ca45ca86d80e13ef1729",
+     "media_file": "22咒诅诗.mp4",
+     "m3u8_ok": true,
+     "segment_ok": true,
+     "duration_sec": 1665,
+     "mp4": 1,
+     "mp3": 1
+    },
+    {
+     "urlid": 61399,
+     "title": "23哈利路亚诗上",
+     "origin_title": "23哈利路亚诗上",
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E8%AF%97%E7%AF%87-%E9%92%9F%E5%B9%B3%E8%B4%B5/23%E5%93%88%E5%88%A9%E8%B7%AF%E4%BA%9A%E8%AF%97%E4%B8%8A.mp4/index.m3u8?auth_key=1797567218-8816726-0-8b3594a59994fe4cb68c0865c3db0461",
+     "media_file": "23哈利路亚诗上.mp4",
+     "m3u8_ok": true,
+     "segment_ok": true,
+     "duration_sec": 1645,
+     "mp4": 1,
+     "mp3": 1
+    }
+   ],
+   "hit_urlid": 61398
+  },
+  {
+   "movid": 621,
+   "title": "不可动摇的盼望",
+   "speaker": "陆可铎",
+   "source": "好消息",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2024/03/a2e1b63ffa175283.jpg",
+   "category": "[{'id': 342, 'name': '陆可铎', 'name_en': 'Lu Keduo'}]",
+   "intro": "",
+   "total_episodes": 22,
+   "sample_episodes": [
+    {
+     "urlid": 62128,
+     "title": "05因信称义",
+     "origin_title": "05因信称义",
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E9%99%86%E5%8F%AF%E9%93%8E/18%E4%B8%8D%E5%8F%AF%E5%8A%A8%E6%91%87%E7%9A%84%E7%9B%BC%E6%9C%9B/05%E5%9B%A0%E4%BF%A1%E7%A7%B0%E4%B9%89.mp4/index.m3u8?auth_key=1797567223-7456460-0-7cb52fa0a86b29b9c99592b51006fb31",
+     "media_file": "05因信称义.mp4",
+     "m3u8_ok": true,
+     "segment_ok": true,
+     "duration_sec": 1682,
+     "mp4": 1,
+     "mp3": 1
+    },
+    {
+     "urlid": 62129,
+     "title": "06化咒诅为祝福",
+     "origin_title": "06化咒诅为祝福",
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E9%99%86%E5%8F%AF%E9%93%8E/18%E4%B8%8D%E5%8F%AF%E5%8A%A8%E6%91%87%E7%9A%84%E7%9B%BC%E6%9C%9B/06%E5%8C%96%E5%92%92%E8%AF%85%E4%B8%BA%E7%A5%9D%E7%A6%8F.mp4/index.m3u8?auth_key=1797567227-7996300-0-6eaa7a35664788ab9c1b18e8507b0d7b",
+     "media_file": "06化咒诅为祝福.mp4",
+     "m3u8_ok": true,
+     "segment_ok": true,
+     "duration_sec": 1697,
+     "mp4": 1,
+     "mp3": 1
+    },
+    {
+     "urlid": 62130,
+     "title": "07神话语必引领",
+     "origin_title": "07神话语必引领",
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E9%99%86%E5%8F%AF%E9%93%8E/18%E4%B8%8D%E5%8F%AF%E5%8A%A8%E6%91%87%E7%9A%84%E7%9B%BC%E6%9C%9B/07%E7%A5%9E%E8%AF%9D%E8%AF%AD%E5%BF%85%E5%BC%95%E9%A2%86.mp4/index.m3u8?auth_key=1797567231-3361304-0-fe6419a66a59cd7e0906156f5c041db1",
+     "media_file": "07神话语必引领.mp4",
+     "m3u8_ok": true,
+     "segment_ok": true,
+     "duration_sec": 1733,
+     "mp4": 1,
+     "mp3": 1
+    }
+   ],
+   "hit_urlid": 62129
+  },
+  {
+   "movid": 502,
+   "title": "诗篇选读",
+   "speaker": "赖建国",
+   "source": "中华福音神学院",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2024/06/3bea3dd1865b43ac.jpg",
+   "category": "[{'id': 346, 'name': '旧约单卷教材', 'name_en': 'Single-volume textbook on the Old Testament'}]",
+   "intro": "圣经学苑-您在神学、圣经装备上的好选择",
+   "total_episodes": 16,
+   "sample_episodes": [
+    {
+     "urlid": 64126,
+     "title": "14一百二十至一百三十四上行之诗",
+     "origin_title": "14一百二十至一百三十四上行之诗",
+     "stream": "https://vod-hls-pc.sanmanuela.com/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E5%9C%A3%E7%BB%8F%E5%AD%A6%E8%8B%91/02%E6%97%A7%E7%BA%A6%E5%8D%95%E5%8D%B7%E6%95%99%E6%9D%90/03%E8%AF%97%E7%AF%87%E9%80%89%E8%AF%BB/14%E4%B8%80%E4%BA%8C%E5%8D%81%E8%87%B3%E4%B8%80%E4%B8%89%E5%9B%9B%E4%B8%8A%E8%A1%8C%E4%B9%8B%E8%AF%97.mp4/index.m3u8?auth_key=1797567235-1056178-0-176b4f9ef8bbea462f263da0b622a334",
+     "media_file": "14一二十至一三四上行之诗.mp4",
+     "m3u8_ok": true,
+     "segment_ok": true,
+     "duration_sec": 1335,
+     "mp4": 1,
+     "mp3": 1
+    },
+    {
+     "urlid": 64127,
+     "title": "15七十九团体哀歌─咒诅诗",
+     "origin_title": "15七十九团体哀歌─咒诅诗",
+     "stream": "https://vod-hls-pc.sanmanuela.com/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E5%9C%A3%E7%BB%8F%E5%AD%A6%E8%8B%91/02%E6%97%A7%E7%BA%A6%E5%8D%95%E5%8D%B7%E6%95%99%E6%9D%90/03%E8%AF%97%E7%AF%87%E9%80%89%E8%AF%BB/15%E4%B8%83%E4%B9%9D%E5%9B%A2%E4%BD%93%E5%93%80%E6%AD%8C%E2%94%80%E5%92%92%E8%AF%85%E8%AF%97.mp4/index.m3u8?auth_key=1797567240-1840842-0-40940af86020ff68e1cca54f0135fa14",
+     "media_file": "15七九团体哀歌─咒诅诗.mp4",
+     "m3u8_ok": true,
+     "segment_ok": true,
+     "duration_sec": 1239,
+     "mp4": 1,
+     "mp3": 1
+    },
+    {
+     "urlid": 64128,
+     "title": "16一百五十敬拜与音乐",
+     "origin_title": "16一百五十敬拜与音乐",
+     "stream": "https://vod-hls-pc.sanmanuela.com/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E5%9C%A3%E7%BB%8F%E5%AD%A6%E8%8B%91/02%E6%97%A7%E7%BA%A6%E5%8D%95%E5%8D%B7%E6%95%99%E6%9D%90/03%E8%AF%97%E7%AF%87%E9%80%89%E8%AF%BB/16%E4%B8%80%E4%BA%94%E5%8D%81%E6%95%AC%E6%8B%9C%E4%B8%8E%E9%9F%B3%E4%B9%90.mp4/index.m3u8?auth_key=1797567244-6445535-0-7f8a94aec7db5b729a0ecfb3df04cd49",
+     "media_file": "16一五十敬拜与音乐.mp4",
+     "m3u8_ok": true,
+     "segment_ok": true,
+     "duration_sec": 1284,
+     "mp4": 1,
+     "mp3": 1
+    }
+   ],
+   "hit_urlid": 64127
+  }
+ ],
+ "reserve": [
+  {
+   "movid": 1265,
+   "title": "普世宣教的双重使命-王永信",
+   "speaker": "王永信",
+   "source": "普世丰盛生命中心",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2012/04/327394bbc591c802.jpg",
+   "status": "reserve-metadata-only"
+  },
+  {
+   "movid": 922,
+   "title": "诗篇与智慧书",
+   "speaker": "赖建国",
+   "source": "士每拿",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2009/01/2009010035.jpg",
+   "status": "reserve-metadata-only"
+  },
+  {
+   "movid": 524,
+   "title": "歌罗西书",
+   "speaker": "约翰·麦克阿瑟",
+   "source": "恩典教会",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2024/04/192f8dd4d12e8cee.jpg",
+   "status": "reserve-metadata-only"
+  },
+  {
+   "movid": 240,
+   "title": "信仰的基石-D我怎么知道我将活到永远",
+   "speaker": "基督徒",
+   "source": "改革宗出版社",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2017/07/eef7e7d940f94658.jpg",
+   "status": "reserve-metadata-only"
+  }
+ ]
+}
