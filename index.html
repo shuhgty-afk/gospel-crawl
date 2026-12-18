@@ -11,8 +11,9 @@ button.ghost{background:#eee;color:#222}input,select{font-size:1em;padding:10px;
 #searchRow{display:flex;gap:8px}#searchRow input{flex:1;min-width:0}
 video{width:100%;max-height:55vh;background:#000;border-radius:12px}audio{width:100%}
 .ep{padding:8px;border-bottom:1px solid #eee;cursor:pointer}.ep.cur{background:#fdeeda;font-weight:bold}
+.seg{padding:8px;border-bottom:1px solid #eee;cursor:pointer;line-height:1.7}.seg.cur{background:#fdeeda;font-weight:bold}
 #bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:8px;z-index:9999}
-#bar .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#bar button{padding:12px 2px;font-size:.92em;white-space:nowrap;overflow:hidden}
+#bar .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#bar button{padding:12px 2px;font-size:.92em;white-space:nowrap;overflow:hidden}
 #prog{text-align:center;font-size:.85em;margin-bottom:6px}.pbar{height:6px;background:#eee;border-radius:3px}.pbar i{display:block;height:100%;background:#8a3324;border-radius:3px}
 .pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0;flex-wrap:wrap}
 footer{color:#888;font-size:12px;text-align:center;margin-top:24px}.tag{background:#fdeeda;border-radius:6px;padding:2px 8px;font-size:.85em}
@@ -29,7 +30,7 @@ img.thumb{width:100%;max-height:180px;object-fit:cover;border-radius:10px}
 
 <div class="card"><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
 <video id="playerV" controls playsinline referrerpolicy="no-referrer" style="display:none"></video>
-<div style="margin:8px 0"><button id="listenAlbumBtn">🎧 听合集</button> <button id="modeBtn">视频</button> <span class="tag">默认音频播放，点「视频」切同集视频，再点切回音频</span></div>
+<div style="margin:8px 0"><button id="listenAlbumBtn">🎧 听合集</button> <button id="nextSegBtn">下一段</button> <button id="nextHitBtn">下一个命中</button> <button id="nextLessonBtn">下一课</button> <button id="modeBtn">视频</button> <span class="tag">默认音频播放，点「视频」切同集视频，再点切回音频</span></div>
 <div id="now">尚未播放。点合集「一键听合集」开始连续播放（默认音频）。</div></div>
 
 <h2>专辑合集</h2><div id="albums"></div>
@@ -38,7 +39,7 @@ img.thumb{width:100%;max-height:180px;object-fit:cover;border-radius:10px}
 <h2>播放列表</h2><div id="playlist"></div>
 <div class="pager" id="plPager"></div>
 
-<h2>相关文章（标题命中）</h2><div id="articles"></div><div class="pager" id="artPager"></div>
+<h2>相关文章（标题命中 · 默认带语音）</h2><div id="articles"></div><div class="pager" id="artPager"></div>
 <h2>储备候选（候选合集无分集标题命中，未收录）</h2><div id="reserve"></div><div class="pager" id="resPager"></div>
 
 <p class="card">密码门：样板预留，未启用（密码待用户通过安全入口提供）。静态托管密码门仅前端拦截，不能保护真正私密数据，正式版需服务端验证。</p>
@@ -48,11 +49,11 @@ img.thumb{width:100%;max-height:180px;object-fit:cover;border-radius:10px}
 <div id="bar"><div id="prog"></div><div class="pbar"><i id="pbarFill" style="width:0%"></i></div>
 <div class="keys">
 <button id="resumeBtn">回到进度</button><button id="watchedBtn">常驻已看</button>
-<button id="playBtn">▶ 播放</button><button id="fullBtn">全文↑</button><button id="bottomBtn">底部↓</button>
+<button id="playBtn">▶ 播放</button><button id="bottomBtn">底部↓</button>
 </div></div>
 
 <script>
-let M=null,cur={album:-1,ep:-1},albumPage=1,plPage=1;const PER=5;let artPage=1,resPage=1;
+let M=null,cur={album:-1,ep:-1},curArt={ai:-1,seg:-1},queue=[],qIndex=-1,navLock=false,albumPage=1,plPage=1;const PER=5;let artPage=1,resPage=1;
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('gospel-'+k))??d}catch(e){return d}},
  set(k,v){localStorage.setItem('gospel-'+k,JSON.stringify(v))}};
@@ -61,7 +62,6 @@ document.body.style.fontSize=store.get('font',19)+'px';$('fontSel').value=store.
 $('fontSel').onchange=e=>{document.body.style.fontSize=e.target.value+'px';store.set('font',+e.target.value)};
 $('topBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 $('bottomBtn').onclick=()=>scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
-$('fullBtn').onclick=()=>{const el=$('playerA').closest('.card');el&&el.scrollIntoView({behavior:'smooth'})};
 
 function pager(el,page,total,fn){const pages=Math.max(1,Math.ceil(total/PER));
  el.innerHTML=`<button class="ghost" ${page<=1?'disabled':''} data-p="${page-1}">上一页</button>
@@ -98,8 +98,9 @@ async function freshUrl(a,e){ // 播放时实时取链：音频type=4直链mp3�
   const d=await r.json();const u=d&&d.data&&d.data.url;
   if(u)return encodeURI(u);}catch(err){}
  return mode==='audio'?(e.audio_url||e.stream):e.stream;}
-async function playAlbum(ai,ei,seek=0,autoplay=true){cur={album:ai,ep:ei};const a=M.albums[ai],e=a.sample_episodes[ei];if(!e)return;
- $('now').textContent=`正在播放（${mode==='audio'?'音频':'视频'}）：${a.title} · ${e.title}`;
+async function playAlbum(ai,ei,seek=0,autoplay=true){curArt={ai:-1,seg:-1};cur={album:ai,ep:ei};const a=M.albums[ai],e=a.sample_episodes[ei];if(!e)return;
+ qIndex=queue.findIndex(q=>q.ai===ai&&q.ei===ei);albumPage=Math.floor(ai/PER)+1;
+ $('now').textContent=`正在播放（${mode==='audio'?'音频':'视频'}）：合集「${a.title}」· 命中「${e.title}」· 本合集第${ei+1}/${a.sample_episodes.length}段 · 队列第${qIndex+1}/${queue.length}条`;
  const v=activeEl(),other=mode==='audio'?$('playerV'):$('playerA');
  other.pause();$('playerA').style.display=mode==='audio'?'':'none';
  $('playerV').style.display=mode==='video'?'':'none';
@@ -122,19 +123,61 @@ $('modeBtn').onclick=()=>{ // 同集切换音/视频，尽量保留进度与播�
   $('playerV').style.display=mode==='video'?'':'none';
   $('modeBtn').textContent=mode==='audio'?'视频':'音频';
   $('now').textContent=mode==='audio'?'已切回音频（默认）。点合集「一键听合集」播放。':'已切到视频。点合集「一键听合集」播放。'}};
+
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function playArticle(ai,seg=0,seek=0){const a=M.articles[ai];if(!a||!a.voice||!a.voice.segments[seg])return;
+ cur={album:-1,ep:-1};curArt={ai,seg};mode='audio';
+ $('playerV').pause();$('playerA').style.display='';$('playerV').style.display='none';
+ $('modeBtn').textContent='视频';
+ const v=$('playerA'),sg=a.voice.segments[seg];
+ $('now').textContent=`正在听文章：${a.title} · 第${seg+1}/${a.voice.segments.length}段（${a.voice.voice_name}）`;
+ v.src=sg.audio;v.playbackRate=1;v.muted=false;v.volume=1;
+ if(seek)v.addEventListener('loadedmetadata',()=>{try{v.currentTime=seek}catch(e){}},{once:true});
+ v.play().catch(err=>{$('now').textContent+='（未能自动出声：'+err.name+'，请点底部「▶ 播放」）'});
+ bp={type:'art',ai,seg,itemid:a.itemid,time:seek};store.set('bp',bp);
+ artPage=Math.floor(ai/PER)+1;renderArticles();renderAlbums();updateResume();
+ const el=document.getElementById(`art-${ai}`);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function nextArtSeg(mark){const a=M.articles[curArt.ai];if(!a)return;
+ if(curArt.seg+1<a.voice.segments.length)return playArticle(curArt.ai,curArt.seg+1);
+ if(mark){watched['art-'+a.itemid]=1;store.set('watched',watched)}
+ for(let k=curArt.ai+1;k<M.articles.length;k++)
+  if(M.articles[k].voice&&!watched['art-'+M.articles[k].itemid])return playArticle(k,0);
+ $('now').textContent='文章已全部听完，不重播不回绕。';curArt={ai:-1,seg:-1};
+ bp=null;store.set('bp',null);renderArticles();updateResume();}
+function advanceQueue(auto){ // 手动下一个命中与自动连播共用队列索引
+ if(qIndex+1<queue.length){const q=queue[qIndex+1];playAlbum(q.ai,q.ei);return true}
+ $('now').textContent=auto?'全部播放完毕，没有下一个命中。':'没有下一个命中。';
+ bp=null;store.set('bp',null);return false}
 function nextEp(mark){const a=M.albums[cur.album];if(!a)return;
  if(mark){watched[a.movid+'-'+a.sample_episodes[cur.ep].urlid]=1;store.set('watched',watched)}
- if(cur.ep+1<a.sample_episodes.length)return playAlbum(cur.album,cur.ep+1);
- const order=playlist.length?playlist.map(mv=>M.albums.findIndex(a=>a.movid===mv)).filter(i=>i>=0):M.albums.map((_,i)=>i);const pos=order.indexOf(cur.album);
- for(let k=pos+1;k<order.length;k++){const na=M.albums[order[k]];
-  const j=na.sample_episodes.findIndex(e=>!watched[na.movid+'-'+e.urlid]);
-  if(j>=0)return playAlbum(order[k],j);}
- $('now').textContent='已全部播完，不重播不回绕。';bp=null;store.set('bp',null);renderAlbums();}
-['playerA','playerV'].forEach(id=>$(id).addEventListener('ended',()=>nextEp(true)));
+ advanceQueue(true);renderAlbums();}
+function navGuard(fn){if(navLock)return;navLock=true;try{fn()}finally{setTimeout(()=>navLock=false,600)}}
+$('nextSegBtn').onclick=()=>navGuard(()=>{ // 下一段：只在当前合集内
+ if(curArt.ai>=0){const a=M.articles[curArt.ai];
+  if(curArt.seg+1<a.voice.segments.length)playArticle(curArt.ai,curArt.seg+1);
+  else $('now').textContent='本合集已播放完毕。';return}
+ const a=M.albums[cur.album];
+ if(!a){$('now').textContent='请先点「听合集」开始播放。';return}
+ if(cur.ep+1<a.sample_episodes.length)playAlbum(cur.album,cur.ep+1);
+ else $('now').textContent='本合集已播放完毕。';});
+$('nextHitBtn').onclick=()=>navGuard(()=>{ // 下一个命中：搜索队列下一条，可跨合集
+ if(cur.album<0&&curArt.ai<0){if(queue.length)playAlbum(queue[0].ai,queue[0].ei);
+  else $('now').textContent='没有下一个命中。';return}
+ if(curArt.ai>=0){$('now').textContent='当前播放文章；「下一个命中」用于合集队列，请先点「听合集」。';return}
+ advanceQueue(false);});
+$('nextLessonBtn').onclick=()=>navGuard(()=>{ // 下一课：跳过整个当前合集
+ const ai=cur.album>=0?cur.album+1:0;
+ if(ai<M.albums.length)playAlbum(ai,0);
+ else $('now').textContent='没有更多合集。';});
+$('playerA').addEventListener('ended',()=>{if(curArt.ai>=0)nextArtSeg(true);else nextEp(true)});
+$('playerV').addEventListener('ended',()=>nextEp(true));
 let lastSave=0;['playerA','playerV'].forEach(id=>$(id).addEventListener('timeupdate',e=>{const t=Date.now();
- if(t-lastSave>3000&&cur.album>=0){lastSave=t;bp={album:cur.album,ep:cur.ep,movid:M.albums[cur.album].movid,urlid:M.albums[cur.album].sample_episodes[cur.ep].urlid,time:e.target.currentTime};store.set('bp',bp);updateResume()}}));
-function updateResume(){$('resumeBtn').textContent=bp?`回到进度 ${bp.album+1}·${bp.ep+1}`:'回到进度'}
-$('resumeBtn').onclick=()=>{if(bp){let ai=M.albums.findIndex(a=>a.movid===bp.movid);
+ if(t-lastSave>3000&&(cur.album>=0||curArt.ai>=0)){lastSave=t;
+  bp=curArt.ai>=0?{type:'art',ai:curArt.ai,seg:curArt.seg,itemid:M.articles[curArt.ai].itemid,time:e.target.currentTime}
+   :{album:cur.album,ep:cur.ep,movid:M.albums[cur.album].movid,urlid:M.albums[cur.album].sample_episodes[cur.ep].urlid,time:e.target.currentTime};
+  store.set('bp',bp);updateResume()}}));
+function updateResume(){$('resumeBtn').textContent=!bp?'回到进度':bp.type==='art'?`回到进度 文章${bp.ai+1}·第${bp.seg+1}段`:`回到进度 ${bp.album+1}·${bp.ep+1}`}
+$('resumeBtn').onclick=()=>{if(bp&&bp.type==='art'){let ai=M.articles.findIndex(a=>a.itemid===bp.itemid);if(ai<0)ai=Math.min(bp.ai||0,M.articles.length-1);playArticle(ai,Math.min(bp.seg||0,M.articles[ai].voice.segments.length-1),bp.time||0)}else if(bp){let ai=M.albums.findIndex(a=>a.movid===bp.movid);
   if(ai<0)ai=Math.min(bp.album||0,M.albums.length-1);
   let ei=M.albums[ai].sample_episodes.findIndex(e=>e.urlid===bp.urlid);
   if(ei<0)ei=Math.min(bp.ep||0,M.albums[ai].sample_episodes.length-1);
@@ -143,7 +186,7 @@ $('listenAlbumBtn').onclick=()=>{const ai=cur.album>=0?cur.album:0;
  const a=M.albums[ai];if(!a)return;
  let ei=a.sample_episodes.findIndex(e=>!watched[a.movid+'-'+e.urlid]);if(ei<0)ei=0;
  playAlbum(ai,ei)};
-$('watchedBtn').onclick=()=>{if(cur.album>=0)nextEp(true)};
+$('watchedBtn').onclick=()=>{if(curArt.ai>=0){watched['art-'+M.articles[curArt.ai].itemid]=1;store.set('watched',watched);curArt.seg=M.articles[curArt.ai].voice.segments.length-1;nextArtSeg(false)}else if(cur.album>=0)nextEp(true)};
 $('playBtn').onclick=()=>{const v=activeEl();if(!v.src&&bp)return $('resumeBtn').onclick();
  v.paused?v.play():v.pause()};
 ['playerA','playerV'].forEach(id=>{$(id).addEventListener('play',()=>$('playBtn').textContent='⏸ 暂停');
@@ -166,13 +209,16 @@ function doSearch(){const kw=$('kw').value.trim();
  $('searchMsg').innerHTML=`搜索词「${kw}」已记录为待采集任务。静态样板不能直接跨域爬取，正式版由采集程序触发后更新本页数据。`;}
 $('searchBtn').onclick=doSearch;$('kw').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
 function renderArticles(){const list=M.articles||[];const s=(artPage-1)*PER;
- $('articles').innerHTML=list.slice(s,s+PER).map(a=>`<div class="card"><h3>${a.title}</h3>
- <p>${a.source} · 命中：${a.hit_keywords.join('/')} · ${a.chars}字</p>
- <details><summary>展开全文</summary><p style="white-space:pre-wrap">${a.body}</p></details></div>`).join('')||'<p>无相关文章</p>';
+ $('articles').innerHTML=list.slice(s,s+PER).map((a,ii)=>{const i=s+ii;const v=a.voice;
+  const dur=v?Math.round(v.segments.reduce((t,x)=>t+x.dur,0)/60):0;
+  return `<div class="card" id="art-${i}"><h3>${watched['art-'+a.itemid]?'✓ ':''}${a.title}</h3>
+ <p>${a.source} · 命中：${a.hit_keywords.join('/')} · ${a.chars}字${v?` · 语音 ${v.segments.length}段约${dur}分钟（${v.voice_name}）`:''}</p>
+ ${v?`<button onclick="playArticle(${i},0)">🎧 听文章</button>`:''}
+ ${v?`<div style="max-height:40vh;overflow:auto;margin-top:8px">${v.segments.map((sg,j)=>`<div class="seg ${curArt.ai===i&&curArt.seg===j?'cur':''}" onclick="playArticle(${i},${j})">${esc(sg.text)}</div>`).join('')}</div>`:''}</div>`}).join('')||'<p>无相关文章</p>';
  pager($('artPager'),artPage,list.length,p=>{artPage=p;renderArticles()});}
 function renderReserve(){const list=M.reserve||[];const s=(resPage-1)*PER;
  $('reserve').innerHTML=list.slice(s,s+PER).map(a=>`<div class="card">${a.title} · ${a.speaker||''}（全${a.total_episodes||'?'}集，无分集标题命中，未收录）</div>`).join('')||'<p>无储备候选</p>';
  pager($('resPager'),resPage,list.length,p=>{resPage=p;renderReserve()});}
-fetch('manifest.json').then(r=>r.json()).then(m=>{M=m;
+fetch('manifest.json').then(r=>r.json()).then(m=>{M=m;queue=[];M.albums.forEach((a,ai)=>a.sample_episodes.forEach((e,ei)=>queue.push({ai,ei})));
  renderAlbums();renderPlaylist();renderArticles();renderReserve();updateResume();doSearch();});
 </script></body></html>
