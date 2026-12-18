@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>福音爬取站 · 咒术命中集</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
@@ -27,8 +27,8 @@ img.thumb{width:100%;max-height:180px;object-fit:cover;border-radius:10px}
 <p><span class="tag">福音TV站内搜索（非AI）</span> 输入搜索词触发采集/搜索流程；原词「咒术」站内0结果，按扩展词只收命中集，可换词。新词记录为待采集任务。</p>
 <div id="searchMsg"></div></div>
 
-<div class="card"><audio id="playerA" controls preload="metadata"></audio>
-<video id="playerV" controls playsinline style="display:none"></video>
+<div class="card"><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
+<video id="playerV" controls playsinline referrerpolicy="no-referrer" style="display:none"></video>
 <div style="margin:8px 0"><button id="listenAlbumBtn">🎧 听合集</button> <button id="modeBtn">视频</button> <span class="tag">默认音频播放，点「视频」切同集视频，再点切回音频</span></div>
 <div id="now">尚未播放。点合集「一键听合集」开始连续播放（默认音频）。</div></div>
 
@@ -92,8 +92,8 @@ function removePl(i){playlist.splice(i,1);store.set('playlist',playlist);renderA
 function movePl(i,d){const j=i+d;if(j<0||j>=playlist.length)return;[playlist[i],playlist[j]]=[playlist[j],playlist[i]];store.set('playlist',playlist);renderPlaylist()}
 let hls=null,mode='audio'; // 默认音频；点「视频」切视频，再点切回音频
 const activeEl=()=>mode==='audio'?$('playerA'):$('playerV');
-async function freshUrl(a,e){ // 播放时实时取新签名链（接口CORS:*），失败用manifest兜底链
- try{const t=mode==='audio'?2:1;
+async function freshUrl(a,e){ // 播放时实时取链：音频type=4直链mp3、视频type=3直链mp4（带本站Referer实测206；type=2/1签名链防盗链403，仅兜底）
+ try{const t=mode==='audio'?4:3;
   const r=await fetch(`https://service.sanmanuela.net/api/tv.movie/url?movid=${a.movid}&urlid=${e.urlid}&type=${t}`);
   const d=await r.json();const u=d&&d.data&&d.data.url;
   if(u)return encodeURI(u);}catch(err){}
@@ -110,9 +110,9 @@ async function playAlbum(ai,ei,seek=0,autoplay=true){cur={album:ai,ep:ei};const 
     &&window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(url);hls.attachMedia(v);
   hls.on(Hls.Events.ERROR,(ev,d)=>{if(d.fatal)$('now').textContent+='（视频播放受限：签名流跨域/已过期，可切回音频）'})}
  else v.src=url;
- v.playbackRate=1;
+ v.playbackRate=1;v.muted=false;v.volume=1;
  if(seek)v.addEventListener('loadedmetadata',()=>{try{v.currentTime=seek}catch(err){}},{once:true});
- if(autoplay)v.play().catch(()=>{});
+ if(autoplay)v.play().catch(err=>{$('now').textContent+='（未能自动出声：'+err.name+'，请点底部「▶ 播放」）'});
  bp={album:ai,ep:ei,movid:a.movid,urlid:e.urlid,time:seek};store.set('bp',bp);renderAlbums();updateResume();}
 $('modeBtn').onclick=()=>{ // 同集切换音/视频，尽量保留进度与播放状态
  const v=activeEl(),t=v.currentTime||0,wasPlaying=!v.paused&&cur.album>=0;
@@ -147,7 +147,8 @@ $('watchedBtn').onclick=()=>{if(cur.album>=0)nextEp(true)};
 $('playBtn').onclick=()=>{const v=activeEl();if(!v.src&&bp)return $('resumeBtn').onclick();
  v.paused?v.play():v.pause()};
 ['playerA','playerV'].forEach(id=>{$(id).addEventListener('play',()=>$('playBtn').textContent='⏸ 暂停');
- $(id).addEventListener('pause',()=>$('playBtn').textContent='▶ 播放')});
+ $(id).addEventListener('pause',()=>$('playBtn').textContent='▶ 播放');
+ $(id).addEventListener('error',()=>{const v=$(id);if(v.src)$('now').textContent+='（加载失败 code='+(v.error?v.error.code:'?')+'，请点底部播放键重试或换一集）'},true)});
 function renderProg(){if(!M)return;let total=0,done=0;
  M.albums.forEach(a=>a.sample_episodes.forEach(e=>{total++;if(watched[a.movid+'-'+e.urlid])done++}));
  const pct=total?Math.round(done/total*100):0;
