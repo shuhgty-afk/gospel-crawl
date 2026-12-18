@@ -1,19 +1,593 @@
 {
- "generated_at": "2026-12-18T01:32:17.112871+00:00",
+ "generated_at": "2026-12-18T01:54:37.310443+00:00",
  "media_default": "audio",
  "media_note": "默认爬取音频、默认音频播放；点「视频」按钮切换同集视频，再点切回音频",
  "search_label": "福音TV站内搜索（非AI）",
  "original_keyword": "咒术",
  "original_total": {
-  "1": 0,
-  "2": 0,
-  "3": 0
+  "albums": 0,
+  "episodes": 0
  },
  "suggested_keyword": "咒诅",
  "suggested_total": 27,
- "suggested_note": "原词咒术站内搜索专辑/剧集/讲员均为0；咒诅为AI建议扩展词，样板暂用，待用户确认是否正式采用",
+ "extension_keywords": [
+  "咒诅",
+  "诅咒",
+  "属灵争战",
+  "巫术",
+  "赶鬼"
+ ],
+ "search_stats": {
+  "咒诅": {
+   "albums_total": 27,
+   "albums_returned": 27,
+   "episodes_total": 15,
+   "episodes_returned": 15
+  },
+  "诅咒": {
+   "albums_total": 4,
+   "albums_returned": 4,
+   "episodes_total": 2,
+   "episodes_returned": 2
+  },
+  "属灵争战": {
+   "albums_total": 10,
+   "albums_returned": 10,
+   "episodes_total": 13,
+   "episodes_returned": 13
+  },
+  "巫术": {
+   "albums_total": 1,
+   "albums_returned": 1,
+   "episodes_total": 1,
+   "episodes_returned": 1
+  },
+  "赶鬼": {
+   "albums_total": 5,
+   "albums_returned": 5,
+   "episodes_total": 0,
+   "episodes_returned": 0
+  }
+ },
+ "scope_note": "用户选A只收命中集：只采集标题/介绍命中扩展词的分集，不收整合集无关集",
+ "candidate_albums": 46,
  "blacklist_filtered": 0,
+ "hit_albums": 29,
+ "hit_episodes": 37,
+ "audio_ok": 37,
  "albums": [
+  {
+   "movid": 102,
+   "title": "信仰与生活",
+   "speaker": "寇绍涵",
+   "source": "晨星之光",
+   "language": "",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2017/07/ae798e45028acd42.jpg",
+   "intro": "01洗礼 02得救 03福音的内容1 04福音的内容2 05福音的内容3 06我的祷告是否蒙神垂听1 07我的祷告是否蒙神垂听2 08我的祷告是否蒙神垂听3 09万圣节 10基督徒的性观念上-婚前性行为1 11基督徒的性观念上-婚前性行为2 12基督徒的性观念下-性开放合理化1 13基督徒的性观念下-性开放合理化2 14祷告与神亲近1 15祷告与神亲近2 16祷告与神亲近3 17圣诞节特辑-耶稣1 18圣诞节特辑-耶稣2 19圣诞节特辑-耶稣3 20祭祖1 21祭祖2 22旧约中的神迹1 23旧约中的神迹2 24新约中的神迹1 25新约中的神迹2 26能否与非基督徒交往1 27能否与非基督徒交往2 28能否与非基督徒交往3 29单身1 30单身2 31单身3 32苦难上1 33苦难上2 34苦难下1 35苦难下2 36栽种什么收什么1 37栽种什么收什么2 38栽种什么收什么3 39属灵争战上1 40属灵争战上2 41属灵争战下1 42属灵争战下2 43预定命定谁决定上1 44预定命定谁决定上2 45预定命定谁决定下1 46预定命定谁决定下2 47圣经是与时俱进的吗上1 48圣经是与时俱进的吗上2 49圣经是与时俱进的吗下1 50圣经是与时俱进的吗下2 51圣经是与时俱进的吗下3 52信耶稣有什么好处上1 53信耶稣有什么好处上2 54信耶稣有什么好处下1 55信耶稣有什么好处下2",
+   "total_episodes": 90,
+   "hit_episodes": 4,
+   "sample_episodes": [
+    {
+     "urlid": 46014,
+     "title": "39属灵争战上1",
+     "origin_title": "第39讲",
+     "hit_keywords": [
+      "属灵争战"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E6%99%A8%E6%98%9F%E4%B9%8B%E5%85%89/%E4%BF%A1%E4%BB%B0%E4%B8%8E%E7%94%9F%E6%B4%BB/39%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98%E4%B8%8A1.mp3?auth_key=1797568959-4250670-0-2c2b40dc64f37dc9b126a723a2043b4e",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E6%99%A8%E6%98%9F%E4%B9%8B%E5%85%89/%E4%BF%A1%E4%BB%B0%E4%B8%8E%E7%94%9F%E6%B4%BB/39%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98%E4%B8%8A1.mp4/index.m3u8?auth_key=1797568962-1729153-0-e9765788eb49ea919e725a09b539e03d",
+     "m3u8_ok": true,
+     "duration_sec": 899
+    },
+    {
+     "urlid": 46015,
+     "title": "40属灵争战上2",
+     "origin_title": "第40讲",
+     "hit_keywords": [
+      "属灵争战"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E6%99%A8%E6%98%9F%E4%B9%8B%E5%85%89/%E4%BF%A1%E4%BB%B0%E4%B8%8E%E7%94%9F%E6%B4%BB/40%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98%E4%B8%8A2.mp3?auth_key=1797568959-7868964-0-04c2e3db5af95c2c9b910dcd0ef78ade",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E6%99%A8%E6%98%9F%E4%B9%8B%E5%85%89/%E4%BF%A1%E4%BB%B0%E4%B8%8E%E7%94%9F%E6%B4%BB/40%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98%E4%B8%8A2.mp4/index.m3u8?auth_key=1797568961-8997808-0-a956273ae81bb1380d51bb6a177342d4",
+     "m3u8_ok": true,
+     "duration_sec": 1297
+    },
+    {
+     "urlid": 46016,
+     "title": "41属灵争战下1",
+     "origin_title": "第41讲",
+     "hit_keywords": [
+      "属灵争战"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E6%99%A8%E6%98%9F%E4%B9%8B%E5%85%89/%E4%BF%A1%E4%BB%B0%E4%B8%8E%E7%94%9F%E6%B4%BB/41%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98%E4%B8%8B1.mp3?auth_key=1797568960-4072192-0-bf1d7376a44a3361585bfb533c265aec",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E6%99%A8%E6%98%9F%E4%B9%8B%E5%85%89/%E4%BF%A1%E4%BB%B0%E4%B8%8E%E7%94%9F%E6%B4%BB/41%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98%E4%B8%8B1.mp4/index.m3u8?auth_key=1797568962-2094764-0-4a32ba5616cc9614aadae36a0e0ecbae",
+     "m3u8_ok": true,
+     "duration_sec": 765
+    },
+    {
+     "urlid": 46017,
+     "title": "42属灵争战下2",
+     "origin_title": "第42讲",
+     "hit_keywords": [
+      "属灵争战"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E6%99%A8%E6%98%9F%E4%B9%8B%E5%85%89/%E4%BF%A1%E4%BB%B0%E4%B8%8E%E7%94%9F%E6%B4%BB/42%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98%E4%B8%8B2.mp3?auth_key=1797568961-4137587-0-ca8c46e33eb885152f62033a7ce1bc98",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E6%99%A8%E6%98%9F%E4%B9%8B%E5%85%89/%E4%BF%A1%E4%BB%B0%E4%B8%8E%E7%94%9F%E6%B4%BB/42%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98%E4%B8%8B2.mp4/index.m3u8?auth_key=1797568964-6649620-0-d02e23e509cf51eb9675897dd3210ad8",
+     "m3u8_ok": true,
+     "duration_sec": 838
+    }
+   ],
+   "audio_ok_count": 4
+  },
+  {
+   "movid": 2953,
+   "title": "基督五家2021年主日讲道",
+   "speaker": "赵武夷、关国瑞",
+   "source": "基督之五家",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2021/01/3596926ca2b3a9ab.jpg",
+   "intro": "关国瑞牧师、赵长老牧养的教会，基督之家第五家2021年主日讲道信息 更新日期：20211124 2021-01-03 展望2021 马太福音28章18至20 张仕儒 2021-01-10 祂都记得 耶利米书2章1至8 卓尔君 2021-01-17 我必如精金 约伯记23章10节及42章5至11 关国瑞 2021-01-24 成长的道路 哥林多前书9章23至27节 赵武夷 2021-01-31 在胆怯中靠主刚强 提摩太后书1章2至7 以弗所书6章10至11 刘志信 2021-02-07 试炼中的圣徒 彼得前书4章12至19 卓尔君 2021-02-14 情人节-与你有约 创世记2章18至24 李昊 2021-02-21 选择爱 哥林多前书13章8至13 张仕儒 2021-02-28 最好的投资 路加福音19章11至27 赵武夷 2021-03-07 如何为国家祷告 历代志下7章13至18 关国瑞 2021-03-14 你是祭司 彼得前书2章1至12 阮雄 2021-03-21 有谁在乎？ 路加福音13章10至16 卓尔君 2021-03-28 暴风中的耶稣 马可福音4章35至41 雅各书1章2至5 张仕儒 2021-04-04 一切都是主 约翰福音21章1至14 赵武夷 2021-04-11 教会重开之时 以斯拉记9章至10章4节 冉茂圻 2021-04-18 为主绝不徒然 哥林多前",
+   "total_episodes": 51,
+   "hit_episodes": 3,
+   "sample_episodes": [
+    {
+     "urlid": 54772,
+     "title": "2021-08-15 认识属灵争战-心的战争 马太福音4章2至11 卓尔君",
+     "origin_title": "第33讲",
+     "hit_keywords": [
+      "属灵争战"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E4%B8%BB%E6%97%A5%E8%AE%B2%E9%81%93/%E5%9F%BA%E7%9D%A3%E4%B9%8B%E4%BA%94%E5%AE%B6/2021/20210815hoc5-sermon.mp3?auth_key=1797568953-6376031-0-8407c8c446828a621bcba5aacb7931e8",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E4%B8%BB%E6%97%A5%E8%AE%B2%E9%81%93/%E5%9F%BA%E7%9D%A3%E4%B9%8B%E4%BA%94%E5%AE%B6/2021/20210815hoc5-sermon.mp4/index.m3u8?auth_key=1797568956-4399285-0-f6d6e35b44add3a8b06940218a3c1bbf",
+     "m3u8_ok": true,
+     "duration_sec": 2828
+    },
+    {
+     "urlid": 54815,
+     "title": "2021-09-12 认识属灵争战二-生活的难处 创世记12章1至20 卓尔君",
+     "origin_title": "第37讲",
+     "hit_keywords": [
+      "属灵争战"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E4%B8%BB%E6%97%A5%E8%AE%B2%E9%81%93/%E5%9F%BA%E7%9D%A3%E4%B9%8B%E4%BA%94%E5%AE%B6/2021/20210912hoc-sermon.mp3?auth_key=1797568954-6961708-0-79f09ee15743a2452ff7489b1590f9de",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E4%B8%BB%E6%97%A5%E8%AE%B2%E9%81%93/%E5%9F%BA%E7%9D%A3%E4%B9%8B%E4%BA%94%E5%AE%B6/2021/20210912hoc-sermon.mp4/index.m3u8?auth_key=1797568956-3922173-0-9ba4d1d9c05c47ba8ab79f907c61538e",
+     "m3u8_ok": true,
+     "duration_sec": 2950
+    },
+    {
+     "urlid": 54818,
+     "title": "2021-10-03 认识属灵争战三-全备军装 以弗所书6章10至20 卓尔君",
+     "origin_title": "第40讲",
+     "hit_keywords": [
+      "属灵争战"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E4%B8%BB%E6%97%A5%E8%AE%B2%E9%81%93/%E5%9F%BA%E7%9D%A3%E4%B9%8B%E4%BA%94%E5%AE%B6/2021/20211003hoc-sermon.mp3?auth_key=1797568954-7893396-0-81a262cae01e0430c772c412c50fea32",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E4%B8%BB%E6%97%A5%E8%AE%B2%E9%81%93/%E5%9F%BA%E7%9D%A3%E4%B9%8B%E4%BA%94%E5%AE%B6/2021/20211003hoc-sermon.mp4/index.m3u8?auth_key=1797568956-7496754-0-49005fd720c8a630bdc82a417ecc09f8",
+     "m3u8_ok": true,
+     "duration_sec": 2451
+    }
+   ],
+   "audio_ok_count": 3
+  },
+  {
+   "movid": 2854,
+   "title": "福音微视频合辑二",
+   "speaker": "基督徒",
+   "source": "基督教会",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2018/01/2a79ba6a8b560968.jpg",
+   "intro": "福音微视频合辑二",
+   "total_episodes": 25,
+   "hit_episodes": 2,
+   "sample_episodes": [
+    {
+     "urlid": 50871,
+     "title": "第16集 祭拜死人会带去祝福还是带来诅咒？",
+     "origin_title": "第16集",
+     "hit_keywords": [
+      "诅咒"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/01%E7%A6%8F%E9%9F%B3%E8%A7%81%E8%AF%81/%E6%85%95%E9%81%93%E4%B8%93%E6%A0%8F/%E5%BE%AE%E8%A7%86%E9%A2%91%E5%90%88%E8%BE%91%E4%BA%8C/18%E7%A5%AD%E6%8B%9C%E6%AD%BB%E4%BA%BA%E6%98%AF%E4%BC%9A%E5%B8%A6%E5%8E%BB%E7%A5%9D%E7%A6%8F%E8%BF%98%E6%98%AF%E5%B8%A6%E6%9D%A5%E8%AF%85%E5%92%92.mp3?auth_key=1797568947-8717744-0-6effa7436b0c080c3e82e59a99620c7b",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/01%E7%A6%8F%E9%9F%B3%E8%A7%81%E8%AF%81/%E6%85%95%E9%81%93%E4%B8%93%E6%A0%8F/%E5%BE%AE%E8%A7%86%E9%A2%91%E5%90%88%E8%BE%91%E4%BA%8C/18%E7%A5%AD%E6%8B%9C%E6%AD%BB%E4%BA%BA%E6%98%AF%E4%BC%9A%E5%B8%A6%E5%8E%BB%E7%A5%9D%E7%A6%8F%E8%BF%98%E6%98%AF%E5%B8%A6%E6%9D%A5%E8%AF%85%E5%92%92.mp4/index.m3u8?auth_key=1797568949-7899593-0-992ba27ff9fed0d93f9f714850badd03",
+     "m3u8_ok": true,
+     "duration_sec": 449
+    },
+    {
+     "urlid": 51104,
+     "title": "第24集 懒人是个咒诅，要去工作",
+     "origin_title": "第24集",
+     "hit_keywords": [
+      "咒诅"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/01%E7%A6%8F%E9%9F%B3%E8%A7%81%E8%AF%81/%E6%85%95%E9%81%93%E4%B8%93%E6%A0%8F/%E5%BE%AE%E8%A7%86%E9%A2%91%E5%90%88%E8%BE%91%E4%BA%8C/26%E6%87%92%E4%BA%BA%E6%98%AF%E4%B8%AA%E5%92%92%E8%AF%85%E8%A6%81%E5%8E%BB%E5%B7%A5%E4%BD%9C.mp3?auth_key=1797568947-3359329-0-ddcbf01c663013bc368ef98b96179f4f",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/01%E7%A6%8F%E9%9F%B3%E8%A7%81%E8%AF%81/%E6%85%95%E9%81%93%E4%B8%93%E6%A0%8F/%E5%BE%AE%E8%A7%86%E9%A2%91%E5%90%88%E8%BE%91%E4%BA%8C/26%E6%87%92%E4%BA%BA%E6%98%AF%E4%B8%AA%E5%92%92%E8%AF%85%E8%A6%81%E5%8E%BB%E5%B7%A5%E4%BD%9C.mp4/index.m3u8?auth_key=1797568950-9655716-0-5f24c2a0e5f98d77d98385d0eb6b3356",
+     "m3u8_ok": true,
+     "duration_sec": 737
+    }
+   ],
+   "audio_ok_count": 2
+  },
+  {
+   "movid": 2645,
+   "title": "刘志雄2016年讲道集",
+   "speaker": "刘志雄",
+   "source": "贝郡基督徒证主教会",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2016/01/d936337432d09702.jpg",
+   "intro": "刘志雄长老牧养的教会，贝郡基督徒证主教会2016年最新的主日信息 更新日期:20170105 第118讲)2016-12-25 弟兄姊妹 见证分享 分享中敬拜主 第117讲)2016-12-18 简志敏 主日信息 得基督的道路 第116讲)2016-12-18 赵家纬 主日信息 一同「奔跑」天路 第115讲)2016-12-11 喻马可 主日信息 得着基督为至宝 第114讲)2016-12-11 刘志雄 主日信息 救赎主 第113讲)2016-12-04 刘志雄 主日信息 漫长的管教 第112讲)2016-12-04 刘志雄 主日信息 揭开六印（3) 第111讲)2016-11-13 刘志民 主日信息 得着基督为至宝 第110讲)2016-11-27 苏宗文 主日信息 直奔标杆得基督 第109讲)2016-11-20 刘志民 主日信息 同心成就基督的功夫 第108讲)2016-11-20 刘志雄 主日信息 揭开六印（2) 第107讲)2016-11-13 刘志雄 主日信息 雨过天不晴 第106讲)2016-10-30 李绍唐 主日信息 成全善工 第105讲)2016-10-23 苏宗文 主日信息 以基督的心为心 第104讲)2016-10-23 赵家纬 主日信息 同主心意事奉神 第103讲)2016-10-16 喻马可 主日信息 表明生命的道 第102讲)2016-10-16 喻马",
+   "total_episodes": 118,
+   "hit_episodes": 2,
+   "sample_episodes": [
+    {
+     "urlid": 43482,
+     "title": "第63讲)2016-06-12 李大飞 主日信息 蒙福还是咒诅",
+     "origin_title": "第63讲",
+     "hit_keywords": [
+      "咒诅"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E4%B8%BB%E6%97%A5%E8%AE%B2%E9%81%93/%E8%B4%9D%E9%83%A1%E6%95%99%E4%BC%9A%E4%B8%BB%E6%97%A5%E4%BF%A1%E6%81%AF/2016/w20160612pm.mp3?auth_key=1797568947-3123982-0-0b6e35171c2f56e2efe31d54c3957477",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E4%B8%BB%E6%97%A5%E8%AE%B2%E9%81%93/%E8%B4%9D%E9%83%A1%E6%95%99%E4%BC%9A%E4%B8%BB%E6%97%A5%E4%BF%A1%E6%81%AF/2016/w20160612pm.mp4/index.m3u8?auth_key=1797568950-2656440-0-7dfb48772710604130613167fe74ec11",
+     "m3u8_ok": true,
+     "duration_sec": 3624
+    },
+    {
+     "urlid": 43502,
+     "title": "第66讲)2016-06-19 李大飞 主日信息 蒙福还是咒诅",
+     "origin_title": "第66讲",
+     "hit_keywords": [
+      "咒诅"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E4%B8%BB%E6%97%A5%E8%AE%B2%E9%81%93/%E8%B4%9D%E9%83%A1%E6%95%99%E4%BC%9A%E4%B8%BB%E6%97%A5%E4%BF%A1%E6%81%AF/2016/w20160619am.mp3?auth_key=1797568947-5885735-0-5521b5a5bcdff077726ab5ab9c8a815b",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E4%B8%BB%E6%97%A5%E8%AE%B2%E9%81%93/%E8%B4%9D%E9%83%A1%E6%95%99%E4%BC%9A%E4%B8%BB%E6%97%A5%E4%BF%A1%E6%81%AF/2016/w20160619am.mp4/index.m3u8?auth_key=1797568950-8050491-0-9b356978f19ea8a266f7983eff24e846",
+     "m3u8_ok": true,
+     "duration_sec": 3166
+    }
+   ],
+   "audio_ok_count": 2
+  },
+  {
+   "movid": 2484,
+   "title": "不一样的男人",
+   "speaker": "麦希真",
+   "source": "城北教会",
+   "language": "国语",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2014/10/dc2711f64c09314e.jpg",
+   "intro": "【主题经文】 又对亚当说：你既听从妻子的话，吃了我所吩咐你不可吃的那树上的果子，地必为你的缘故受咒诅。你必终身劳苦，才能从地里得吃的。地必给你长出荆棘和蒺藜来，你也要吃田间的菜蔬。你必汗流满面才得糊口，直到你归了土，因为你是从土而出的。你本是尘土，仍要归于尘土。”（创3:17-19） 麦希真牧师简介 1930-1949 生于广州，长于香港 1949-1953 香港伯特利神学院毕业 1953-1961 第一次到东南亚1953年5月与陈永萱姐妹结婚后，8月自香港启程赴新加坡，担任海外宣教士，成立恩典浸信会、基立浸信会、永生浸信会 1961-1965 返港考取神学硕士 M.TH，同时担任香港培正中学宗教主任 1965-1969 第二次到东南亚在马来西亚槟城浸信会神学院任教务主任，协助成立锡安浸信会、太平浸信会 1969-1973 返港任浸会学院校牧 1973-1975 赴美国西南浸信会神学院考取教牧学博士 D.Min, 并协助成立甘寳街华人教会 1975-1992 第三次到东南亚 任教于新加坡神学院，1978年任院长，至1992年退休 1992-1996 担任新加坡神学院荣誉院长，福音证主协会专职作者、多伦多 城北教会顾问牧师 1996-2001 担任世界华福中心总干事 2001-今天 担任多伦多城北教会顾问牧师，新加坡神学院荣誉院长 第四部、快乐的家庭 13、不一样的男人 题目(第一讲",
+   "total_episodes": 2,
+   "hit_episodes": 2,
+   "sample_episodes": [
+    {
+     "urlid": 37534,
+     "title": "上集",
+     "origin_title": "上集",
+     "hit_keywords": [
+      "咒诅"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/m%E9%BA%A6%E5%B8%8C%E7%9C%9F/%E6%9C%AB%E4%BA%86%E7%9A%84%E8%AF%9D/04%E5%BF%AB%E4%B9%90%E7%9A%84%E5%AE%B6%E5%BA%AD/13%E4%B8%8D%E4%B8%80%E6%A0%B7%E7%9A%84%E7%94%B7%E4%BA%BA/%E4%B8%8D%E4%B8%80%E6%A0%B7%E7%9A%84%E7%94%B7%E4%BA%BA01%E6%88%90%E5%8A%9F%E7%9A%84%E7%94%B7%E4%BA%BA.mp3?auth_key=1797568948-5883114-0-105d080b2df57a0eb286da88c65d8f84",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/m%E9%BA%A6%E5%B8%8C%E7%9C%9F/%E6%9C%AB%E4%BA%86%E7%9A%84%E8%AF%9D/04%E5%BF%AB%E4%B9%90%E7%9A%84%E5%AE%B6%E5%BA%AD/13%E4%B8%8D%E4%B8%80%E6%A0%B7%E7%9A%84%E7%94%B7%E4%BA%BA/%E4%B8%8D%E4%B8%80%E6%A0%B7%E7%9A%84%E7%94%B7%E4%BA%BA01%E6%88%90%E5%8A%9F%E7%9A%84%E7%94%B7%E4%BA%BA.mp4/index.m3u8?auth_key=1797568949-5670363-0-88a5b9cd2803c3527f9f83430e105365",
+     "m3u8_ok": true,
+     "duration_sec": 751
+    },
+    {
+     "urlid": 37535,
+     "title": "下集",
+     "origin_title": "下集",
+     "hit_keywords": [
+      "咒诅"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/m%E9%BA%A6%E5%B8%8C%E7%9C%9F/%E6%9C%AB%E4%BA%86%E7%9A%84%E8%AF%9D/04%E5%BF%AB%E4%B9%90%E7%9A%84%E5%AE%B6%E5%BA%AD/13%E4%B8%8D%E4%B8%80%E6%A0%B7%E7%9A%84%E7%94%B7%E4%BA%BA/%E4%B8%8D%E4%B8%80%E6%A0%B7%E7%9A%84%E7%94%B7%E4%BA%BA02%E6%88%90%E5%8A%9F%E7%9A%84%E7%88%B6%E4%BA%B2.mp3?auth_key=1797568948-6371099-0-68bb1ec1e5f18c4a0eab28e0c9c704d0",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/m%E9%BA%A6%E5%B8%8C%E7%9C%9F/%E6%9C%AB%E4%BA%86%E7%9A%84%E8%AF%9D/04%E5%BF%AB%E4%B9%90%E7%9A%84%E5%AE%B6%E5%BA%AD/13%E4%B8%8D%E4%B8%80%E6%A0%B7%E7%9A%84%E7%94%B7%E4%BA%BA/%E4%B8%8D%E4%B8%80%E6%A0%B7%E7%9A%84%E7%94%B7%E4%BA%BA02%E6%88%90%E5%8A%9F%E7%9A%84%E7%88%B6%E4%BA%B2.mp4/index.m3u8?auth_key=1797568951-9967073-0-74671217a0664c3e7b46c260ccb6b3e7",
+     "m3u8_ok": true,
+     "duration_sec": 883
+    }
+   ],
+   "audio_ok_count": 2
+  },
+  {
+   "movid": 3933,
+   "title": "刘志雄长老2026讲道集",
+   "speaker": "刘志雄",
+   "source": "基督教会",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2026/01/22509b59a0a89c91.jpg",
+   "intro": "刘志雄长老2026年讲道集；更新日期 2026-11-25 第01集 尼哥底母 约翰福音3章1-15 第02集 不爽的祝福 撒母耳记上25章 第03集 精明还是愚蠢 路加福音12章16-20 第04集 教会的扩张 使徒行传11章 第05集 出人意外 哥林多前书2章6-9 第06集 讲道开外挂 哥林多前书2章10-13 第07集 咒诅？祝福？ 玛拉基书3章9-12 第08集 盐柱-耶和华的提醒 创世记19章26节 第09集 但以理书1章8-9节 第10集 路得的故事（一） 第11集 路得的故事（二） 第12集 路得的故事（三） 第13集 讲道的目的 哥林多前书2章14-16 第14集 敬虔有什么用（一）玛拉基书3章13节-4章3节 第15集 青年聚会-面对选择一 第16集 青年聚会-面对选择二 第17集 青年聚会-问题解答 第18集 认识神工作的原则 哥林多前书3章1-17节 第19集 神是做工的主 哥林多前书3章5-9节 第20集 敬虔有什么用（二）：神的回复 玛拉基书3章13-4章3‬ 第21集 谨慎怎样建造 哥林多前书3章10-15 第22集 驴子：耶和华的介入 民数记22章20-35 第23集 神作工的目的-神的殿 哥林多前书3章16-23 第24集 基督是主-祂是怜悯之主一 以赛亚书43章11 第25集 基督是主-祂是怜悯之主二 约翰福音8章1-11 第26集 永生之道 马",
+   "total_episodes": 42,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 67180,
+     "title": "07咒诅？祝福？ 玛拉基书3章9-12",
+     "origin_title": "07咒诅？祝福？ 玛拉基书3章9-12",
+     "hit_keywords": [
+      "咒诅"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/2026/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E5%88%98%E5%BF%97%E9%9B%84/MP4/%E4%B8%BB%E6%97%A5%E4%BF%A1%E6%81%AF/2026/20260419%E5%92%92%E8%AF%85%E7%A5%9D%E7%A6%8F.mp3?auth_key=1797568940-5383739-0-5ec7d4ed51037710bfdde0a907d1588e",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/2026/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E5%88%98%E5%BF%97%E9%9B%84/MP4/%E4%B8%BB%E6%97%A5%E4%BF%A1%E6%81%AF/2026/20260419%E5%92%92%E8%AF%85%E7%A5%9D%E7%A6%8F.mp4/index.m3u8?auth_key=1797568945-8131246-0-8ec487d92df7af0df48af92659c46297",
+     "m3u8_ok": true,
+     "duration_sec": 4086
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 3907,
+   "title": "2024年圣诞节福音布道会",
+   "speaker": "苏牧师",
+   "source": "长老会生命堂",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2024/12/ce6596c80733075c.jpg",
+   "intro": "2024年圣诞布道会-咒诅化为祝福",
+   "total_episodes": 1,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 66223,
+     "title": "2024年圣诞节福音布道会",
+     "origin_title": "2024年圣诞节福音布道会",
+     "hit_keywords": [
+      "咒诅"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/05%E6%95%AC%E6%8B%9C%E8%B5%9E%E7%BE%8E/%E5%9C%A3%E8%AF%9E%E8%B5%9E%E7%BE%8E/2024%E5%9C%A3%E8%AF%9E%E8%8A%82%E7%A6%8F%E9%9F%B3%E5%B8%83%E9%81%93%E4%BC%9A/2024%E5%9C%A3%E8%AF%9E%E8%8A%82%E7%A6%8F%E9%9F%B3%E5%B8%83%E9%81%93%E4%BC%9A.mp3?auth_key=1797568941-5686812-0-414ebe24e43db02eef493805befe5805",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/09new2025/05%E6%95%AC%E6%8B%9C%E8%B5%9E%E7%BE%8E/%E5%9C%A3%E8%AF%9E%E8%B5%9E%E7%BE%8E/2024%E5%9C%A3%E8%AF%9E%E8%8A%82%E7%A6%8F%E9%9F%B3%E5%B8%83%E9%81%93%E4%BC%9A-%E5%8C%96%E5%92%92%E8%AF%85%E4%B8%BA%E7%A5%9D%E7%A6%8F/2024%E5%9C%A3%E8%AF%9E%E8%8A%82%E7%A6%8F%E9%9F%B3%E5%B8%83%E9%81%93%E4%BC%9A-%E5%8C%96%E5%92%92%E8%AF%85%E4%B8%BA%E7%A5%9D%E7%A6%8F.mp4/index.m3u8?auth_key=1797568943-1518589-0-af3529b01670d69d40355b3f456c4fd6",
+     "m3u8_ok": true,
+     "duration_sec": 5428
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 3833,
+   "title": "诗篇-赖建国",
+   "speaker": "赖建国",
+   "source": "空中主日学",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2023/11/bffb77f63c542505.jpg",
+   "intro": "诗篇-赖建国",
+   "total_episodes": 16,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 60201,
+     "title": "15咒诅诗",
+     "origin_title": "15咒诅诗",
+     "hit_keywords": [
+      "咒诅"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E8%AF%97%E7%AF%87-%E8%B5%96%E5%BB%BA%E5%9B%BD/15%E5%92%92%E8%AF%85%E8%AF%97.mp3?auth_key=1797568941-5163649-0-2c8a96e54717507f7f2634eff072b066",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E8%AF%97%E7%AF%87-%E8%B5%96%E5%BB%BA%E5%9B%BD/15%E5%92%92%E8%AF%85%E8%AF%97.mp4/index.m3u8?auth_key=1797568943-6610772-0-38ef6ce395565c2171a05c7730877f52",
+     "m3u8_ok": true,
+     "duration_sec": 1630
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 3081,
+   "title": "探索之旅",
+   "speaker": "基督徒",
+   "source": "好消息",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2023/12/15477b34b06383ec.jpg",
+   "intro": "该专题原视频已下架，请参考新内容。 关于信仰，历史人物，圣经人物，圣经地点，的考察和探索。",
+   "total_episodes": 206,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 62344,
+     "title": "114受咒诅的种族",
+     "origin_title": "114受咒诅的种族",
+     "hit_keywords": [
+      "咒诅"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/01%E7%A6%8F%E9%9F%B3%E8%A7%81%E8%AF%81/%E6%8E%A2%E7%B4%A2%E4%B9%8B%E6%97%85/114%E5%8F%97%E5%92%92%E8%AF%85%E7%9A%84%E7%A7%8D%E6%97%8F.mp3?auth_key=1797568940-4846299-0-e8b88f544ca3cf33c2341635386b55e7",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/01%E7%A6%8F%E9%9F%B3%E8%A7%81%E8%AF%81/%E6%8E%A2%E7%B4%A2%E4%B9%8B%E6%97%85/114%E5%8F%97%E5%92%92%E8%AF%85%E7%9A%84%E7%A7%8D%E6%97%8F.mp4/index.m3u8?auth_key=1797568945-7408923-0-b6f5e688f78d6ec07992a8c07d902fab",
+     "m3u8_ok": true,
+     "duration_sec": 1573
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 3076,
+   "title": "申命记",
+   "speaker": "赖建国",
+   "source": "空中圣经学院",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2023/08/af66edcc4813ef9d.jpg",
+   "intro": "申命记是旧约圣经中，相当重要的一卷书，直到如今，仍然影响整个信仰群体，它以最简单的平民化语言来讲解律法，告诉我们在日常生活中如何遵行应用神的道。申命记也是整个圣经中清楚表明独一神信仰的第一卷书，强调只有耶和华是神，我们应当尽心尽意地来爱祂。",
+   "total_episodes": 42,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 58930,
+     "title": "36咒诅与祝福",
+     "origin_title": "36咒诅与祝福",
+     "hit_keywords": [
+      "咒诅"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E7%94%B3%E5%91%BD%E8%AE%B0-%E8%B5%96%E5%BB%BA%E5%9B%BD/36%E5%92%92%E8%AF%85%E4%B8%8E%E7%A5%9D%E7%A6%8F.mp3?auth_key=1797568941-7714983-0-cf350b6bf302237040581552592d5810",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E7%94%B3%E5%91%BD%E8%AE%B0-%E8%B5%96%E5%BB%BA%E5%9B%BD/36%E5%92%92%E8%AF%85%E4%B8%8E%E7%A5%9D%E7%A6%8F.mp4/index.m3u8?auth_key=1797568946-4916593-0-52333d968526b37a3f9f6425fbbc7c61",
+     "m3u8_ok": true,
+     "duration_sec": 1715
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 3074,
+   "title": "利未记",
+   "speaker": "胡维华",
+   "source": "空中神学院",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2023/08/9fe64f4c2575a1b8.jpg",
+   "intro": "空中神学院-《利未记》 胡维华 牧师 利未记里面的文字、内容、仪式等等，看起来非常千篇一律。即便如此，它的重点不在于理解而已，乃在于参与和感受。第一个有关献祭的启示，是在燔祭里头，它的意义在于人的全然献上、全然委身。在燔祭的遮盖、赎罪，洁净的概念当中，我们得以亲近神。",
+   "total_episodes": 24,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 58859,
+     "title": "22祝福与咒诅",
+     "origin_title": "22祝福与咒诅",
+     "hit_keywords": [
+      "咒诅"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E5%88%A9%E6%9C%AA%E8%AE%B0-%E8%83%A1%E7%BB%B4%E5%8D%8E/22%E7%A5%9D%E7%A6%8F%E4%B8%8E%E5%92%92%E8%AF%85.mp3?auth_key=1797568942-9974042-0-aa82735ea3ac08b9e312aa2418526a35",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E5%88%A9%E6%9C%AA%E8%AE%B0-%E8%83%A1%E7%BB%B4%E5%8D%8E/22%E7%A5%9D%E7%A6%8F%E4%B8%8E%E5%92%92%E8%AF%85.mp4/index.m3u8?auth_key=1797568946-9158138-0-6a21a3b918297ffc570617cd282e5051",
+     "m3u8_ok": true,
+     "duration_sec": 1375
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 3027,
+   "title": "每日灵修365-苏立忠",
+   "speaker": "苏立忠",
+   "source": "生命堂",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2023/01/321b49bd54996a2e.jpg",
+   "intro": "最新灵修内容，每日更新中，可在福音TV手机客户端的阅读版块-天天灵修中查看文字版，已更新至202301027 弟兄姊妹，主内平安！从即日起为大家推送一套灵修内容，每日灵修365：神的主权与恩典-创世记神学与生活灵修反思，苏立忠博士主讲。欢迎大家观看使用！ 本书的目的正是为基督徒提供均衡的灵性粮食而写成的。本书是谢挺博士与苏立忠博士给出释经与灵修近乎完美的结合，给读者展示一个灵修的全新属灵食谱，每日预备给你灵性的丰宴。--谢木水序 苏牧师的反思不仅回应当天经文的解释和内容， 也加上自己的领受和看法，并且他时常引用其他经文，特别是诗篇和新约的书卷，让我看到苏牧师熟悉圣经的程度，可以融会贯通地把神的启示清楚地显明给读者。--谢挺博士 将自己置身于上帝的道前，让圣灵光照与转化，不是将别人带来接受圣道的审视，意即不是为别人灵修，而是为自己；不是意图去改变别人，而是不断在基督里改变自己。--苏立忠",
+   "total_episodes": 366,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 58632,
+     "title": "7月5日 在我!你的咒诅 创27:13",
+     "origin_title": "第185天",
+     "hit_keywords": [
+      "咒诅"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/01%E7%A6%8F%E9%9F%B3%E8%A7%81%E8%AF%81/%E6%AF%8F%E6%97%A5%E7%81%B5%E4%BF%AE/%E6%AF%8F%E6%97%A5%E7%81%B5%E4%BF%AE365/0705%E5%9C%A8%E6%88%91%E4%BD%A0%E7%9A%84%E5%92%92%E8%AF%85.mp3?auth_key=1797568941-4918171-0-c752cd864cbc8fbf428f01b0c3476d8a",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/01%E7%A6%8F%E9%9F%B3%E8%A7%81%E8%AF%81/%E6%AF%8F%E6%97%A5%E7%81%B5%E4%BF%AE/%E6%AF%8F%E6%97%A5%E7%81%B5%E4%BF%AE365/0705%E5%9C%A8%E6%88%91%E4%BD%A0%E7%9A%84%E5%92%92%E8%AF%85.mp4/index.m3u8?auth_key=1797568945-1359289-0-0066ef83caccbaddef5483355d0215f3",
+     "m3u8_ok": true,
+     "duration_sec": 265
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 3024,
+   "title": "2022年圣诞布道会-化咒诅为祝福的爱",
+   "speaker": "苏立忠",
+   "source": "生命堂",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2022/12/209b686f24290679.jpg",
+   "intro": "2022年圣诞节福音布道会：化咒诅为祝福的爱 献唱：你就是唯一 见证：戴国宾弟兄 证道：苏立忠牧师 经文：我来了，是要叫人得生命，并且得的更丰盛。——约翰福音10:10",
+   "total_episodes": 1,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 56837,
+     "title": "2022年圣诞布道会-化咒诅为祝福的爱",
+     "origin_title": "全集",
+     "hit_keywords": [
+      "咒诅"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/05%E6%95%AC%E6%8B%9C%E8%B5%9E%E7%BE%8E/%E5%9C%A3%E8%AF%9E%E8%B5%9E%E7%BE%8E/2022%E5%B9%B4%E5%9C%A3%E8%AF%9E%E5%B8%83%E9%81%93%E4%BC%9A-%E5%8C%96%E5%92%92%E8%AF%85%E4%B8%BA%E7%A5%9D%E7%A6%8F%E7%9A%84%E7%88%B1/2022%E5%9C%A3%E8%AF%9E%E5%B8%83%E9%81%93%E4%BC%9A-%E5%8C%96%E5%92%92%E8%AF%85%E4%B8%BA%E7%A5%9D%E7%A6%8F%E7%9A%84%E7%88%B1.mp3?auth_key=1797568941-8646418-0-708d15cc9d455fd8f7f3bd5899349625",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/05%E6%95%AC%E6%8B%9C%E8%B5%9E%E7%BE%8E/%E5%9C%A3%E8%AF%9E%E8%B5%9E%E7%BE%8E/2022%E5%B9%B4%E5%9C%A3%E8%AF%9E%E5%B8%83%E9%81%93%E4%BC%9A-%E5%8C%96%E5%92%92%E8%AF%85%E4%B8%BA%E7%A5%9D%E7%A6%8F%E7%9A%84%E7%88%B1/2022%E5%9C%A3%E8%AF%9E%E5%B8%83%E9%81%93%E4%BC%9A-%E5%8C%96%E5%92%92%E8%AF%85%E4%B8%BA%E7%A5%9D%E7%A6%8F%E7%9A%84%E7%88%B1.mp4/index.m3u8?auth_key=1797568943-1833825-0-dee7a20bcd88f022b4ca9efd91bb9301",
+     "m3u8_ok": true,
+     "duration_sec": 4704
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 2985,
+   "title": "人算什么",
+   "speaker": "马可绍熙、大卫琼斯等多位讲员",
+   "source": "IIIM归正神学",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2022/07/2cddd0e4675561f2.jpg",
+   "intro": "这一课讲的是在起初，人算什么。 贯穿历史，在每一个文化中，人们都问过这类问题，比如，”我们是谁？””我们为什么活在这里？”圣经告诉我们，我们是上帝的形象，我们受造是为了替上帝管理受造界、并使这个世界变成祂地上的国度。罪破坏了我们，使我们的使命艰难复杂，但是借着上帝在基督里的恩典，我们得到恢复，能够完成我们的使命。 想起上帝创造之初赋予人类的尊贵和荣耀，实在令人震撼。显然罪已经给我们制造了极大难题，但是认识上帝对人类的计划，这是至关重要的第一步，让我们可以开始认识祂胜过这罪，恢复人类以及其余创造界回到原本荣耀的计划。 课程目录： 第一集 起初 第二集 上帝的形象 第三集 罪的咒诅 第四集 恩典之约",
+   "total_episodes": 4,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 58222,
+     "title": "3.罪的咒诅",
+     "origin_title": "3.罪的咒诅",
+     "hit_keywords": [
+      "咒诅"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/04%E7%A0%94%E7%BB%8F%E7%A5%9E%E5%AD%A6/IIIM%E5%BD%92%E6%AD%A3%E7%A5%9E%E5%AD%A6%E8%AF%BE%E7%A8%8B/%E4%BA%BA%E7%AE%97%E4%BB%80%E4%B9%88/3%E7%BD%AA%E7%9A%84%E5%92%92%E8%AF%85.mp3?auth_key=1797568945-1052871-0-8603c91bf0d5792781952c3983147dfc",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/04%E7%A0%94%E7%BB%8F%E7%A5%9E%E5%AD%A6/IIIM%E5%BD%92%E6%AD%A3%E7%A5%9E%E5%AD%A6%E8%AF%BE%E7%A8%8B/%E4%BA%BA%E7%AE%97%E4%BB%80%E4%B9%88/3%E7%BD%AA%E7%9A%84%E5%92%92%E8%AF%85.mp4/index.m3u8?auth_key=1797568948-2004654-0-f0f456c4d9280866dc072ddf583b7b9d",
+     "m3u8_ok": true,
+     "duration_sec": 4907
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 2968,
+   "title": "苏立忠牧师2022讲道集",
+   "speaker": "苏立忠",
+   "source": "生命堂",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2022/04/40833549af998c68.jpg",
+   "intro": "苏立忠牧师2022讲道集 讲员介绍： 1981年毕业于圣道神学院，1984-1986年完成新加坡三一神学院与东南亚神学研究院联办之神学硕士学位及1990-1993年考获辅仁大学神学院教义系博士学位。苏牧师事奉的领域包括布道开荒、牧会及神学教育。1981-1984年在一个小乡下从事开荒布道事工，1986-1990年担任峇株巴辖长老会救恩堂传道，后按立为主任牧师，1990-1991年担任新山和平教会主任牧师，1994-1998年任教于新加坡三一神学院讲师，1999-至今担任新加坡生命堂主任牧师，并成为几间神学院之客座讲师。 第01讲 复活节证道 注目耶稣 第02讲 在疫情期间的爱与恨 马太福音18:21-35 第03讲 活出主的爱 约翰一书4:7-12 第04讲 母亲节福音布道 十字架感召下的家庭 第05讲 耶和华坐着为王 诗篇29篇 第06讲 走出经济的幽谷 提摩太前书6章17至21 第07讲 论思亲 以弗所书6章1至4 第08讲 耶罗波安自作聪明的君王 列王纪上12至13章 第09讲 生命是一场奥秘 雅各书4章13至17 第10讲 后疫情的生命，学到什么？ 彼得前书1章3-7 第11讲 后疫情的生命挑战 罗马书12章1至2 加拉太书4章19 第12讲 人生的意义是什么 约翰福音8章1至11 第13讲 健康家庭 以弗所书5章22至6章4 第14讲 从圣经看现代妇女 箴言31章10-3",
+   "total_episodes": 38,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 56822,
+     "title": "第36讲 在爱中死亡的咒诅化为祝福",
+     "origin_title": "第36讲",
+     "hit_keywords": [
+      "咒诅"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/s%E8%8B%8F%E7%AB%8B%E5%BF%A0/%E8%8B%8F%E7%AB%8B%E5%BF%A0%E7%89%A7%E5%B8%882022%E8%AE%B2%E9%81%93%E9%9B%86/36%E5%9C%A8%E7%88%B1%E4%B8%AD%E6%AD%BB%E4%BA%A1%E7%9A%84%E5%92%92%E8%AF%85%E5%8C%96%E4%B8%BA%E7%A5%9D%E7%A6%8F.mp3?auth_key=1797568946-2550083-0-039854061ac79663d47949788031407d",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/s%E8%8B%8F%E7%AB%8B%E5%BF%A0/%E8%8B%8F%E7%AB%8B%E5%BF%A0%E7%89%A7%E5%B8%882022%E8%AE%B2%E9%81%93%E9%9B%86/36%E5%9C%A8%E7%88%B1%E4%B8%AD%E6%AD%BB%E4%BA%A1%E7%9A%84%E5%92%92%E8%AF%85%E5%8C%96%E4%B8%BA%E7%A5%9D%E7%A6%8F.mp4/index.m3u8?auth_key=1797568949-7243738-0-fd952fe4612456da7d4ffa5c8264e597",
+     "m3u8_ok": true,
+     "duration_sec": 2006
+    }
+   ],
+   "audio_ok_count": 1
+  },
   {
    "movid": 660,
    "title": "诗篇",
@@ -21,60 +595,26 @@
    "source": "好消息",
    "language": "中文普通话",
    "thumb": "https://tv-file.sanmanuela.com/uploads/2024/02/79425a67a2b48f00.jpg",
-   "category": "[{'id': 181, 'name': '旧约空中主日学', 'name_en': 'Old Testament Air Sunday School'}]",
    "intro": "诗篇-钟平贵",
    "total_episodes": 24,
+   "hit_episodes": 1,
    "sample_episodes": [
-    {
-     "urlid": 61397,
-     "title": "21哀歌求告诗下",
-     "origin_title": "21哀歌求告诗下",
-     "default_media": "audio",
-     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E8%AF%97%E7%AF%87-%E9%92%9F%E5%B9%B3%E8%B4%B5/21%E5%93%80%E6%AD%8C%E6%B1%82%E5%91%8A%E8%AF%97%E4%B8%8B.mp3?auth_key=1797567547-6041023-0-99c9b7a6c1aedfff597ba43497d53e0e",
-     "audio_file": "21哀歌求告诗下.mp3",
-     "audio_ok": true,
-     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E8%AF%97%E7%AF%87-%E9%92%9F%E5%B9%B3%E8%B4%B5/21%E5%93%80%E6%AD%8C%E6%B1%82%E5%91%8A%E8%AF%97%E4%B8%8B.mp4/index.m3u8?auth_key=1797567543-2615658-0-6582312ec3c9b08d313805eb49f8a423",
-     "media_file": "21哀歌求告诗下.mp4",
-     "m3u8_ok": true,
-     "segment_ok": true,
-     "duration_sec": 1625,
-     "mp4": 1,
-     "mp3": 1
-    },
     {
      "urlid": 61398,
      "title": "22咒诅诗",
      "origin_title": "22咒诅诗",
+     "hit_keywords": [
+      "咒诅"
+     ],
      "default_media": "audio",
-     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E8%AF%97%E7%AF%87-%E9%92%9F%E5%B9%B3%E8%B4%B5/22%E5%92%92%E8%AF%85%E8%AF%97.mp3?auth_key=1797567552-5944353-0-31520cc0591f97b9afd7e61426699a3d",
-     "audio_file": "22咒诅诗.mp3",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E8%AF%97%E7%AF%87-%E9%92%9F%E5%B9%B3%E8%B4%B5/22%E5%92%92%E8%AF%85%E8%AF%97.mp3?auth_key=1797568950-8447451-0-4d1fd3a0083a88318616667f25da98d6",
      "audio_ok": true,
-     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E8%AF%97%E7%AF%87-%E9%92%9F%E5%B9%B3%E8%B4%B5/22%E5%92%92%E8%AF%85%E8%AF%97.mp4/index.m3u8?auth_key=1797567548-7173562-0-7e53a576bd0f4fd9f412836c9014d629",
-     "media_file": "22咒诅诗.mp4",
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E8%AF%97%E7%AF%87-%E9%92%9F%E5%B9%B3%E8%B4%B5/22%E5%92%92%E8%AF%85%E8%AF%97.mp4/index.m3u8?auth_key=1797568952-2073459-0-b756d601f166ea11ac78ce7f203803fa",
      "m3u8_ok": true,
-     "segment_ok": true,
-     "duration_sec": 1665,
-     "mp4": 1,
-     "mp3": 1
-    },
-    {
-     "urlid": 61399,
-     "title": "23哈利路亚诗上",
-     "origin_title": "23哈利路亚诗上",
-     "default_media": "audio",
-     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E8%AF%97%E7%AF%87-%E9%92%9F%E5%B9%B3%E8%B4%B5/23%E5%93%88%E5%88%A9%E8%B7%AF%E4%BA%9A%E8%AF%97%E4%B8%8A.mp3?auth_key=1797567558-5598855-0-9bd7fd9e949787e98a7efc043bea60db",
-     "audio_file": "23哈利路亚诗上.mp3",
-     "audio_ok": true,
-     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E8%AF%97%E7%AF%87-%E9%92%9F%E5%B9%B3%E8%B4%B5/23%E5%93%88%E5%88%A9%E8%B7%AF%E4%BA%9A%E8%AF%97%E4%B8%8A.mp4/index.m3u8?auth_key=1797567554-1506535-0-f2f4fffe502a0849d95877a959118f9b",
-     "media_file": "23哈利路亚诗上.mp4",
-     "m3u8_ok": true,
-     "segment_ok": true,
-     "duration_sec": 1645,
-     "mp4": 1,
-     "mp3": 1
+     "duration_sec": 1665
     }
    ],
-   "hit_urlid": 61398
+   "audio_ok_count": 1
   },
   {
    "movid": 621,
@@ -83,60 +623,26 @@
    "source": "好消息",
    "language": "中文普通话",
    "thumb": "https://tv-file.sanmanuela.com/uploads/2024/03/a2e1b63ffa175283.jpg",
-   "category": "[{'id': 342, 'name': '陆可铎', 'name_en': 'Lu Keduo'}]",
    "intro": "",
    "total_episodes": 22,
+   "hit_episodes": 1,
    "sample_episodes": [
-    {
-     "urlid": 62128,
-     "title": "05因信称义",
-     "origin_title": "05因信称义",
-     "default_media": "audio",
-     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E9%99%86%E5%8F%AF%E9%93%8E/18%E4%B8%8D%E5%8F%AF%E5%8A%A8%E6%91%87%E7%9A%84%E7%9B%BC%E6%9C%9B/05%E5%9B%A0%E4%BF%A1%E7%A7%B0%E4%B9%89.mp3?auth_key=1797567564-4306950-0-cbbb8b208708858db0827928eaf6ed4a",
-     "audio_file": "05因信称义.mp3",
-     "audio_ok": true,
-     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E9%99%86%E5%8F%AF%E9%93%8E/18%E4%B8%8D%E5%8F%AF%E5%8A%A8%E6%91%87%E7%9A%84%E7%9B%BC%E6%9C%9B/05%E5%9B%A0%E4%BF%A1%E7%A7%B0%E4%B9%89.mp4/index.m3u8?auth_key=1797567561-6182672-0-31d90bb8282c155a6ebefcee4e33ed03",
-     "media_file": "05因信称义.mp4",
-     "m3u8_ok": true,
-     "segment_ok": true,
-     "duration_sec": 1682,
-     "mp4": 1,
-     "mp3": 1
-    },
     {
      "urlid": 62129,
      "title": "06化咒诅为祝福",
      "origin_title": "06化咒诅为祝福",
+     "hit_keywords": [
+      "咒诅"
+     ],
      "default_media": "audio",
-     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E9%99%86%E5%8F%AF%E9%93%8E/18%E4%B8%8D%E5%8F%AF%E5%8A%A8%E6%91%87%E7%9A%84%E7%9B%BC%E6%9C%9B/06%E5%8C%96%E5%92%92%E8%AF%85%E4%B8%BA%E7%A5%9D%E7%A6%8F.mp3?auth_key=1797567570-9449037-0-6d8e1c7b7277d59f849a9e75711d84a3",
-     "audio_file": "06化咒诅为祝福.mp3",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E9%99%86%E5%8F%AF%E9%93%8E/18%E4%B8%8D%E5%8F%AF%E5%8A%A8%E6%91%87%E7%9A%84%E7%9B%BC%E6%9C%9B/06%E5%8C%96%E5%92%92%E8%AF%85%E4%B8%BA%E7%A5%9D%E7%A6%8F.mp3?auth_key=1797568951-1725991-0-1e4802e48cab842c054e8f82b4d8fc42",
      "audio_ok": true,
-     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E9%99%86%E5%8F%AF%E9%93%8E/18%E4%B8%8D%E5%8F%AF%E5%8A%A8%E6%91%87%E7%9A%84%E7%9B%BC%E6%9C%9B/06%E5%8C%96%E5%92%92%E8%AF%85%E4%B8%BA%E7%A5%9D%E7%A6%8F.mp4/index.m3u8?auth_key=1797567566-9259500-0-54b7d271a96c46772605be4c41d357b4",
-     "media_file": "06化咒诅为祝福.mp4",
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E9%99%86%E5%8F%AF%E9%93%8E/18%E4%B8%8D%E5%8F%AF%E5%8A%A8%E6%91%87%E7%9A%84%E7%9B%BC%E6%9C%9B/06%E5%8C%96%E5%92%92%E8%AF%85%E4%B8%BA%E7%A5%9D%E7%A6%8F.mp4/index.m3u8?auth_key=1797568953-1235400-0-d224f5fd02948d486bbfe93d83597ff7",
      "m3u8_ok": true,
-     "segment_ok": true,
-     "duration_sec": 1697,
-     "mp4": 1,
-     "mp3": 1
-    },
-    {
-     "urlid": 62130,
-     "title": "07神话语必引领",
-     "origin_title": "07神话语必引领",
-     "default_media": "audio",
-     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E9%99%86%E5%8F%AF%E9%93%8E/18%E4%B8%8D%E5%8F%AF%E5%8A%A8%E6%91%87%E7%9A%84%E7%9B%BC%E6%9C%9B/07%E7%A5%9E%E8%AF%9D%E8%AF%AD%E5%BF%85%E5%BC%95%E9%A2%86.mp3?auth_key=1797567576-6384843-0-040705472e688d0c153695cacbfdf581",
-     "audio_file": "07神话语必引领.mp3",
-     "audio_ok": true,
-     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E9%99%86%E5%8F%AF%E9%93%8E/18%E4%B8%8D%E5%8F%AF%E5%8A%A8%E6%91%87%E7%9A%84%E7%9B%BC%E6%9C%9B/07%E7%A5%9E%E8%AF%9D%E8%AF%AD%E5%BF%85%E5%BC%95%E9%A2%86.mp4/index.m3u8?auth_key=1797567572-7834743-0-881df1efab813204f417834aabc8a600",
-     "media_file": "07神话语必引领.mp4",
-     "m3u8_ok": true,
-     "segment_ok": true,
-     "duration_sec": 1733,
-     "mp4": 1,
-     "mp3": 1
+     "duration_sec": 1697
     }
    ],
-   "hit_urlid": 62129
+   "audio_ok_count": 1
   },
   {
    "movid": 502,
@@ -145,94 +651,567 @@
    "source": "中华福音神学院",
    "language": "中文普通话",
    "thumb": "https://tv-file.sanmanuela.com/uploads/2024/06/3bea3dd1865b43ac.jpg",
-   "category": "[{'id': 346, 'name': '旧约单卷教材', 'name_en': 'Single-volume textbook on the Old Testament'}]",
    "intro": "圣经学苑-您在神学、圣经装备上的好选择",
    "total_episodes": 16,
+   "hit_episodes": 1,
    "sample_episodes": [
-    {
-     "urlid": 64126,
-     "title": "14一百二十至一百三十四上行之诗",
-     "origin_title": "14一百二十至一百三十四上行之诗",
-     "default_media": "audio",
-     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E5%9C%A3%E7%BB%8F%E5%AD%A6%E8%8B%91/02%E6%97%A7%E7%BA%A6%E5%8D%95%E5%8D%B7%E6%95%99%E6%9D%90/03%E8%AF%97%E7%AF%87%E9%80%89%E8%AF%BB/14%E4%B8%80%E4%BA%8C%E5%8D%81%E8%87%B3%E4%B8%80%E4%B8%89%E5%9B%9B%E4%B8%8A%E8%A1%8C%E4%B9%8B%E8%AF%97.mp3?auth_key=1797567583-5384541-0-c98171503f8cea60e2aef6d9ded59516",
-     "audio_file": "14一二十至一三四上行之诗.mp3",
-     "audio_ok": true,
-     "stream": "https://vod-hls-pc.sanmanuela.com/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E5%9C%A3%E7%BB%8F%E5%AD%A6%E8%8B%91/02%E6%97%A7%E7%BA%A6%E5%8D%95%E5%8D%B7%E6%95%99%E6%9D%90/03%E8%AF%97%E7%AF%87%E9%80%89%E8%AF%BB/14%E4%B8%80%E4%BA%8C%E5%8D%81%E8%87%B3%E4%B8%80%E4%B8%89%E5%9B%9B%E4%B8%8A%E8%A1%8C%E4%B9%8B%E8%AF%97.mp4/index.m3u8?auth_key=1797567579-6418739-0-12179e955af60b51cd98cf71fee93ea7",
-     "media_file": "14一二十至一三四上行之诗.mp4",
-     "m3u8_ok": true,
-     "segment_ok": true,
-     "duration_sec": 1335,
-     "mp4": 1,
-     "mp3": 1
-    },
     {
      "urlid": 64127,
      "title": "15七十九团体哀歌─咒诅诗",
      "origin_title": "15七十九团体哀歌─咒诅诗",
+     "hit_keywords": [
+      "咒诅"
+     ],
      "default_media": "audio",
-     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E5%9C%A3%E7%BB%8F%E5%AD%A6%E8%8B%91/02%E6%97%A7%E7%BA%A6%E5%8D%95%E5%8D%B7%E6%95%99%E6%9D%90/03%E8%AF%97%E7%AF%87%E9%80%89%E8%AF%BB/15%E4%B8%83%E4%B9%9D%E5%9B%A2%E4%BD%93%E5%93%80%E6%AD%8C%E2%94%80%E5%92%92%E8%AF%85%E8%AF%97.mp3?auth_key=1797567588-8812267-0-3a7d6b7765c628a5ea4249f83329096c",
-     "audio_file": "15七九团体哀歌─咒诅诗.mp3",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E5%9C%A3%E7%BB%8F%E5%AD%A6%E8%8B%91/02%E6%97%A7%E7%BA%A6%E5%8D%95%E5%8D%B7%E6%95%99%E6%9D%90/03%E8%AF%97%E7%AF%87%E9%80%89%E8%AF%BB/15%E4%B8%83%E4%B9%9D%E5%9B%A2%E4%BD%93%E5%93%80%E6%AD%8C%E2%94%80%E5%92%92%E8%AF%85%E8%AF%97.mp3?auth_key=1797568952-6255133-0-7ca85bd5528e7bb8a33859370d32fb62",
      "audio_ok": true,
-     "stream": "https://vod-hls-pc.sanmanuela.com/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E5%9C%A3%E7%BB%8F%E5%AD%A6%E8%8B%91/02%E6%97%A7%E7%BA%A6%E5%8D%95%E5%8D%B7%E6%95%99%E6%9D%90/03%E8%AF%97%E7%AF%87%E9%80%89%E8%AF%BB/15%E4%B8%83%E4%B9%9D%E5%9B%A2%E4%BD%93%E5%93%80%E6%AD%8C%E2%94%80%E5%92%92%E8%AF%85%E8%AF%97.mp4/index.m3u8?auth_key=1797567584-5649970-0-64e6439896f724c1512a9fe55a12ca5f",
-     "media_file": "15七九团体哀歌─咒诅诗.mp4",
+     "stream": "https://vod-hls-pc.sanmanuela.com/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E5%9C%A3%E7%BB%8F%E5%AD%A6%E8%8B%91/02%E6%97%A7%E7%BA%A6%E5%8D%95%E5%8D%B7%E6%95%99%E6%9D%90/03%E8%AF%97%E7%AF%87%E9%80%89%E8%AF%BB/15%E4%B8%83%E4%B9%9D%E5%9B%A2%E4%BD%93%E5%93%80%E6%AD%8C%E2%94%80%E5%92%92%E8%AF%85%E8%AF%97.mp4/index.m3u8?auth_key=1797568953-4739790-0-29477ce3e21f654d9c5639c6feccc64b",
      "m3u8_ok": true,
-     "segment_ok": true,
-     "duration_sec": 1239,
-     "mp4": 1,
-     "mp3": 1
-    },
-    {
-     "urlid": 64128,
-     "title": "16一百五十敬拜与音乐",
-     "origin_title": "16一百五十敬拜与音乐",
-     "default_media": "audio",
-     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E5%9C%A3%E7%BB%8F%E5%AD%A6%E8%8B%91/02%E6%97%A7%E7%BA%A6%E5%8D%95%E5%8D%B7%E6%95%99%E6%9D%90/03%E8%AF%97%E7%AF%87%E9%80%89%E8%AF%BB/16%E4%B8%80%E4%BA%94%E5%8D%81%E6%95%AC%E6%8B%9C%E4%B8%8E%E9%9F%B3%E4%B9%90.mp3?auth_key=1797567593-8156255-0-1ffeb56abf3f3d566d894b5e13ad3762",
-     "audio_file": "16一五十敬拜与音乐.mp3",
-     "audio_ok": true,
-     "stream": "https://vod-hls-pc.sanmanuela.com/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E5%9C%A3%E7%BB%8F%E5%AD%A6%E8%8B%91/02%E6%97%A7%E7%BA%A6%E5%8D%95%E5%8D%B7%E6%95%99%E6%9D%90/03%E8%AF%97%E7%AF%87%E9%80%89%E8%AF%BB/16%E4%B8%80%E4%BA%94%E5%8D%81%E6%95%AC%E6%8B%9C%E4%B8%8E%E9%9F%B3%E4%B9%90.mp4/index.m3u8?auth_key=1797567589-1156607-0-37c0aa07ea3c7f0388abf73b3d9958c5",
-     "media_file": "16一五十敬拜与音乐.mp4",
-     "m3u8_ok": true,
-     "segment_ok": true,
-     "duration_sec": 1284,
-     "mp4": 1,
-     "mp3": 1
+     "duration_sec": 1239
     }
    ],
-   "hit_urlid": 64127
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 3861,
+   "title": "撒迦利亚书",
+   "speaker": "金京来",
+   "source": "好消息",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2024/02/17b1b59526416f40.jpg",
+   "intro": "撒迦利亚书-好消息",
+   "total_episodes": 20,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 61341,
+     "title": "11祝福代替诅咒",
+     "origin_title": "11祝福代替诅咒",
+     "hit_keywords": [
+      "诅咒"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%92%92%E8%BF%A6%E5%88%A9%E4%BA%9A%E4%B9%A6%E8%A7%A3%E7%BB%8F-%E9%87%91%E4%BA%AC%E6%9D%A5/11%E7%A5%9D%E7%A6%8F%E4%BB%A3%E6%9B%BF%E8%AF%85%E5%92%92.mp3?auth_key=1797568952-3126234-0-5c5f3ec3ac2092343b02737937c47143",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E5%A5%BD%E6%B6%88%E6%81%AF%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%97%A7%E7%BA%A6%E7%A9%BA%E4%B8%AD%E4%B8%BB%E6%97%A5%E5%AD%A6/%E6%92%92%E8%BF%A6%E5%88%A9%E4%BA%9A%E4%B9%A6%E8%A7%A3%E7%BB%8F-%E9%87%91%E4%BA%AC%E6%9D%A5/11%E7%A5%9D%E7%A6%8F%E4%BB%A3%E6%9B%BF%E8%AF%85%E5%92%92.mp4/index.m3u8?auth_key=1797568954-3532282-0-edc6d4299b7bdc90bd5912ebc82300b8",
+     "m3u8_ok": true,
+     "duration_sec": 1795
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 770,
+   "title": "诅咒变祝福",
+   "speaker": "泽林",
+   "source": "福音传播中心",
+   "language": "",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2008/08/2008081245943109.jpg",
+   "intro": "诅咒变祝福",
+   "total_episodes": 1,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 6944,
+     "title": "全集",
+     "origin_title": "全集",
+     "hit_keywords": [
+      "诅咒"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/01%E7%A6%8F%E9%9F%B3%E8%A7%81%E8%AF%81/%E5%9F%BA%E7%9D%A3%E4%BF%A1%E4%BB%B0%E5%86%99%E7%9C%9F/%E8%AF%85%E5%92%92%E5%8F%98%E7%A5%9D%E7%A6%8F/%E8%AF%85%E5%92%92%E5%8F%98%E7%A5%9D%E7%A6%8F.mp3?auth_key=1797568952-2438045-0-b554261579edd2cbab15d63c81827c49",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/01%E7%A6%8F%E9%9F%B3%E8%A7%81%E8%AF%81/%E5%9F%BA%E7%9D%A3%E4%BF%A1%E4%BB%B0%E5%86%99%E7%9C%9F/%E8%AF%85%E5%92%92%E5%8F%98%E7%A5%9D%E7%A6%8F/%E8%AF%85%E5%92%92%E5%8F%98%E7%A5%9D%E7%A6%8F.mp4/index.m3u8?auth_key=1797568954-2890091-0-0fba37d532945e260f9cff0e67a2c8df",
+     "m3u8_ok": true,
+     "duration_sec": 2397
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 2873,
+   "title": "根基建造101-寇绍涵",
+   "speaker": "寇绍涵牧师",
+   "source": "晨星之光",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2018/06/460b978eb7bf60e7.jpg",
+   "intro": "基督徒常常把一些话挂在嘴边，如：感谢神、耶稣爱你、世人都犯了罪、人都需要救恩等。但不知道您有想过这位「神」到底是谁吗？祂做了些什么事，让基督徒们都常常想要去感谢、去称赞祂？ 「耶稣」到底有多爱人？人人都犯了「罪」，你我都不杀人不放火，基督徒怎么可以这么笃定说世人都有罪？「救恩」到底是做什么的？为何人需要被「救」？ 不论您是不是基督徒，若对于以上的问题，一时之间无法想出答案，邀请您来观看「根基建造101」系列节目。本节目由寇绍涵牧师主讲，带您一一明白，为何人需要神，罪是何物？救恩是什么？这位神是谁？耶稣又是谁？ 每次节目约20分钟，适合慕道朋友和基督徒建立信仰根基，教会用于带领团契小组和主日学。欢迎大家收看，一起来更认识基督信仰，打造属灵的好生命！",
+   "total_episodes": 26,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 51259,
+     "title": "第21集 属灵争战",
+     "origin_title": "第21集",
+     "hit_keywords": [
+      "属灵争战"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E6%99%A8%E6%98%9F%E4%B9%8B%E5%85%89/%E6%A0%B9%E5%9F%BA%E5%BB%BA%E9%80%A0101/21%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98.mp3?auth_key=1797568955-9911693-0-d5afcdcb88f727d6fee011a28ed88359",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E6%99%A8%E6%98%9F%E4%B9%8B%E5%85%89/%E6%A0%B9%E5%9F%BA%E5%BB%BA%E9%80%A0101/21%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98.mp4/index.m3u8?auth_key=1797568957-4580672-0-6915fdf604f10c44b2e21d889fafda56",
+     "m3u8_ok": true,
+     "duration_sec": 1324
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 2820,
+   "title": "感情圣化要理问答-唐崇荣",
+   "speaker": "唐崇荣牧师",
+   "source": "唐崇荣国际布道团",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2020/04/1a0b72d8f5b0aaf8.jpg",
+   "intro": "唐崇荣牧师分享 感情的圣化系列问答短片",
+   "total_episodes": 250,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 53317,
+     "title": "第123集 属灵争战进退两难时怎么办",
+     "origin_title": "第123集",
+     "hit_keywords": [
+      "属灵争战"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/t%E5%94%90%E5%B4%87%E8%8D%A3/mp4/11%E9%97%AE%E7%AD%94%E7%9F%AD%E7%89%87%E5%88%86%E4%BA%AB/%E6%84%9F%E6%83%85%E5%9C%A3%E5%8C%96%E8%A6%81%E7%90%86%E9%97%AE%E7%AD%94/123%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98%E8%BF%9B%E9%80%80%E4%B8%A4%E9%9A%BE%E6%97%B6%E6%80%8E%E4%B9%88%E5%8A%9E.mp3?auth_key=1797568955-9550122-0-ed0ebb93964028737807fcb91dc1591e",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/t%E5%94%90%E5%B4%87%E8%8D%A3/mp4/11%E9%97%AE%E7%AD%94%E7%9F%AD%E7%89%87%E5%88%86%E4%BA%AB/%E6%84%9F%E6%83%85%E5%9C%A3%E5%8C%96%E8%A6%81%E7%90%86%E9%97%AE%E7%AD%94/123%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98%E8%BF%9B%E9%80%80%E4%B8%A4%E9%9A%BE%E6%97%B6%E6%80%8E%E4%B9%88%E5%8A%9E.mp4/index.m3u8?auth_key=1797568958-1133674-0-b154c301e52f048fa1f3c6fbe3fa781b",
+     "m3u8_ok": true,
+     "duration_sec": 291
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 2639,
+   "title": "以弗所书-林真儿",
+   "speaker": "林真儿",
+   "source": "圣约神学",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2015/12/3d03187b2dc9df52.jpg",
+   "intro": "以弗所书研读–林真儿老师 讲员简介： 毕业于温哥华维真神学院获道学硕士。 本课属于圣约学院进深课程，将会用一些时间与您一同研读以弗所书，了解作者的写作背景，本书的主题，以及在圣经中的重要神学地位；通过详细地考究研经，帮助我们在释义解经的过程中，更加体会圣灵藉作者保罗在以弗所书中想要向我们显明的旨意。 第01讲)写作背景及作者介绍 第02讲)以弗所书主题 第03讲)在基督里：救赎与启示 第04讲)在基督里同复活 第05讲)在基督里为一体、被建造 第06讲)肢体生活 第07讲)社会生活 第08讲)家庭生活 上 第09讲)家庭生活 下 第10讲)属灵争战生活 第11讲)结语与祝福 点此观看林真儿老师-《婚姻辅导》系列课程 http://www.fuyin.tv/content/view/movid/2631/",
+   "total_episodes": 11,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 42915,
+     "title": "以弗所书10属灵争战生活",
+     "origin_title": "第10讲",
+     "hit_keywords": [
+      "属灵争战"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/04%E7%A0%94%E7%BB%8F%E7%A5%9E%E5%AD%A6/%E5%9C%A3%E7%BA%A6%E7%A5%9E%E5%AD%A6/%E4%BB%A5%E5%BC%97%E6%89%80%E4%B9%A6-%E6%9E%97%E7%9C%9F%E5%84%BF/%E4%BB%A5%E5%BC%97%E6%89%80%E4%B9%A610%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98%E7%94%9F%E6%B4%BB.mp3?auth_key=1797568956-3027723-0-a59ed77d5cc2ebe18939eeedbdae5a54",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/04%E7%A0%94%E7%BB%8F%E7%A5%9E%E5%AD%A6/%E5%9C%A3%E7%BA%A6%E7%A5%9E%E5%AD%A6/%E4%BB%A5%E5%BC%97%E6%89%80%E4%B9%A6-%E6%9E%97%E7%9C%9F%E5%84%BF/%E4%BB%A5%E5%BC%97%E6%89%80%E4%B9%A610%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98%E7%94%9F%E6%B4%BB.mp4/index.m3u8?auth_key=1797568958-4548042-0-408d4e4390f1723f96139dcfaffe5f05",
+     "m3u8_ok": true,
+     "duration_sec": 2429
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 2563,
+   "title": "宣教士的鸦片战争-曾劭恺",
+   "speaker": "曾劭恺",
+   "source": "REM",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2015/03/51b784e3b556be28.jpg",
+   "intro": "讲员简介: 中华福音神学院系统神学助理教授；牛津大学神学系哲学博士；普林斯顿神学院神学硕士；维真学院道学硕士；英属哥伦比亚大学理学士。 他于维真学院师从巴刻（J. I. Packer），传承英国清教徒及福音派信仰的精神，主要负担在于华人教会神学发展及文化宣教。 视频序言 ： 无论是国内或其他地区的弟兄姊妹，多少对所谓的“鸦片战争”这段历史有所了解。在我们上学的时候，历史课本告诉我们这两次鸦片战争，是我们中华文明史上的一大羞辱。 而所谓鸦片战争带来的这种羞耻感，在两岸三地中国人中间，特别是中国知识分子中间，已经成为传福音的一大拦阻。这段历史让许多中国人把基督教与鸦片、帝国主义这三者联想在一起。联想到基督教就想到鸦片，想到基督教就想到帝国主义的侵略。而这种联想我们当然也要说不是毫无来由的，但是还有许多的历史真相，在历史课本、大众传媒中却很少提到。我们今天就要来还原一些历史真相。 首先我想要告诉大家基督教不但跟鸦片以及帝国主义没有任何的瓜葛，而且当年真正与鸦片争战的，不是中国、不是清朝政府，而是英国的宣教士，因着他们在英国国会的据理力争，甚至付出了沉重的代价，才阻止了大批鸦片进入中国。真正的鸦片战争不是一场船坚炮利的战争，而是一场属灵的争战，而真正在打这场属灵争战的是基督徒是神的国度。他们是用属灵的军装，依靠耶和华的灵，赢了这场属灵的争战。 今天中国是一个崛起的大国，好像当年崛起的大英帝",
+   "total_episodes": 1,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 38491,
+     "title": "宣教士对鸦片战争的停止所作的贡献",
+     "origin_title": "全讲",
+     "hit_keywords": [
+      "属灵争战"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/04%E7%A0%94%E7%BB%8F%E7%A5%9E%E5%AD%A6/REM%E7%A5%9E%E5%AD%A6%E8%AE%B2%E5%BA%A7/%E6%9B%BE%E5%8A%AD%E6%81%BA/%E5%AE%A3%E6%95%99%E5%A3%AB%E7%9A%84%E9%B8%A6%E7%89%87%E6%88%98%E4%BA%89/%E5%AE%A3%E6%95%99%E5%A3%AB%E7%9A%84%E9%B8%A6%E7%89%87%E6%88%98%E4%BA%89.mp3?auth_key=1797568956-2413198-0-8b474cdfca85a2e5aabe0df537c63291",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/04%E7%A0%94%E7%BB%8F%E7%A5%9E%E5%AD%A6/REM%E7%A5%9E%E5%AD%A6%E8%AE%B2%E5%BA%A7/%E6%9B%BE%E5%8A%AD%E6%81%BA/%E5%AE%A3%E6%95%99%E5%A3%AB%E7%9A%84%E9%B8%A6%E7%89%87%E6%88%98%E4%BA%89/%E5%AE%A3%E6%95%99%E5%A3%AB%E7%9A%84%E9%B8%A6%E7%89%87%E6%88%98%E4%BA%89.mp4/index.m3u8?auth_key=1797568958-5636127-0-ce9ac0c48a4f15dbb25d1c2fad6a783b",
+     "m3u8_ok": true,
+     "duration_sec": 5242
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 784,
+   "title": "以弗所书-吕沛渊",
+   "speaker": "吕沛渊",
+   "source": "BRC基督教会",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2023/09/216934a3e3f76a39.jpg",
+   "intro": "美国西敏神学院神学博士。曾任台福神学院系统神学及教会历史专任教授。现任硅谷一华人教会牧师与神学院教授。 吕沛渊牧师，1992年取得美国西敏神学院历史与神学博士学位，并于同年任教加州洛城LOGOS神学院，1998至2000年，担任圣荷西HARVEST神学院副院长与专任教授。2000至2006年，担任硅谷Cupertino「基督之家」牧师，并同时在「华神北美分校」、「海外神学院」、「信义神学院」、「华神延伸部」、「更新学院」与「进深学房」授课。献身事主传道二十馀年。2006年11月起，开拓教会，同时担任神学院与「工人神学院」兼任教授。",
+   "total_episodes": 49,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 59772,
+     "title": "45属灵争战-以弗所书6章10至13节",
+     "origin_title": "45属灵争战-以弗所书6章10至13节",
+     "hit_keywords": [
+      "属灵争战"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E5%90%95%E6%B2%9B%E6%B8%8A/%E4%BB%A5%E5%BC%97%E6%89%80%E4%B9%A6/45%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98-%E4%BB%A5%E5%BC%97%E6%89%80%E4%B9%A66%E7%AB%A010%E8%87%B313.mp3?auth_key=1797568957-8488911-0-b39f718c0cd8180c631c7f8581256def",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E5%90%95%E6%B2%9B%E6%B8%8A/%E4%BB%A5%E5%BC%97%E6%89%80%E4%B9%A6/45%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98-%E4%BB%A5%E5%BC%97%E6%89%80%E4%B9%A66%E7%AB%A010%E8%87%B313.mp4/index.m3u8?auth_key=1797568959-8715446-0-731daa174b54c88e6a5842c592d024a9",
+     "m3u8_ok": true,
+     "duration_sec": 4321
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 698,
+   "title": "罗马书-吕沛渊",
+   "speaker": "吕沛渊",
+   "source": "BRC基督教会",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2023/09/fdd64aa7bf4f79d3.jpg",
+   "intro": "美国西敏神学院神学博士。曾任台福神学院系统神学及教会历史专任教授。现任硅谷一华人教会牧师与神学院教授。 吕沛渊牧师，1992年取得美国西敏神学院历史与神学博士学位，并于同年任教加州洛城LOGOS神学院，1998至2000年，担任圣荷西HARVEST神学院副院长与专任教授。2000至2006年，担任硅谷Cupertino「基督之家」牧师，并同时在「华神北美分校」、「海外神学院」、「信义神学院」、「华神延伸部」、「更新学院」与「进深学房」授课。献身事主传道二十馀年。2006年11月起，开拓教会，同时担任神学院与「工人神学院」兼任教授。",
+   "total_episodes": 153,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 59882,
+     "title": "075属灵争战的四律-罗马书7章21至25节",
+     "origin_title": "075属灵争战的四律-罗马书7章21至25节",
+     "hit_keywords": [
+      "属灵争战"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E5%90%95%E6%B2%9B%E6%B8%8A/%E7%BD%97%E9%A9%AC%E4%B9%A6/075%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98%E7%9A%84%E5%9B%9B%E5%BE%8B-%E7%BD%97%E9%A9%AC%E4%B9%A67%E7%AB%A021%E8%87%B325%E8%8A%82.mp3?auth_key=1797568958-6298853-0-d777b743bc641e8f9c67d152929fd48f",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/l%E5%90%95%E6%B2%9B%E6%B8%8A/%E7%BD%97%E9%A9%AC%E4%B9%A6/075%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98%E7%9A%84%E5%9B%9B%E5%BE%8B-%E7%BD%97%E9%A9%AC%E4%B9%A67%E7%AB%A021%E8%87%B325%E8%8A%82.mp4/index.m3u8?auth_key=1797568961-4434086-0-3cbee521506738c5359945cedfc60d20",
+     "m3u8_ok": true,
+     "duration_sec": 3806
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 491,
+   "title": "保罗书信",
+   "speaker": "蔡筱枫",
+   "source": "中华福音神学院",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2024/06/c2c61551f3f76fc2.jpg",
+   "intro": "圣经学苑-您在神学、圣经装备上的好选择",
+   "total_episodes": 60,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 64416,
+     "title": "34弗-属灵争战与圣灵充满",
+     "origin_title": "34弗-属灵争战与圣灵充满",
+     "hit_keywords": [
+      "属灵争战"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E5%9C%A3%E7%BB%8F%E5%AD%A6%E8%8B%91/01%E6%96%B0%E6%97%A7%E7%BA%A6%E5%AF%BC%E8%AF%BB%E6%95%99%E6%9D%90/07%E4%BF%9D%E7%BD%97%E4%B9%A6%E4%BF%A1/34%E5%BC%97-%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98%E4%B8%8E%E5%9C%A3%E7%81%B5%E5%85%85%E6%BB%A1.mp3?auth_key=1797568958-2261400-0-4c88f0fe76a6ce5ec51d2e2613513931",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E5%9C%A3%E7%BB%8F%E5%AD%A6%E8%8B%91/01%E6%96%B0%E6%97%A7%E7%BA%A6%E5%AF%BC%E8%AF%BB%E6%95%99%E6%9D%90/07%E4%BF%9D%E7%BD%97%E4%B9%A6%E4%BF%A1/34%E5%BC%97-%E5%B1%9E%E7%81%B5%E4%BA%89%E6%88%98%E4%B8%8E%E5%9C%A3%E7%81%B5%E5%85%85%E6%BB%A1.mp4/index.m3u8?auth_key=1797568961-9491319-0-5fbac16d6433efb69596704fa9ba9d9a",
+     "m3u8_ok": true,
+     "duration_sec": 1365
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 484,
+   "title": "台湾民间宗教",
+   "speaker": "廖昆田",
+   "source": "中华福音神学院",
+   "language": "中文普通话",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2024/06/25a8bdca0345b037.jpg",
+   "intro": "圣经学苑-您在神学、圣经装备上的好选择",
+   "total_episodes": 34,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 65118,
+     "title": "20巫术与巫师",
+     "origin_title": "20巫术与巫师",
+     "hit_keywords": [
+      "巫术"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E5%9C%A3%E7%BB%8F%E5%AD%A6%E8%8B%91/06%E5%AE%9E%E8%B7%B5%E7%B1%BB%E6%95%99%E6%9D%90/05%E5%8F%B0%E6%B9%BE%E6%B0%91%E9%97%B4%E5%AE%97%E6%95%99/20%E5%B7%AB%E6%9C%AF%E4%B8%8E%E5%B7%AB%E5%B8%88.mp3?auth_key=1797568961-8085061-0-5945542f1a77dc264f36dcc055594370",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/02%E5%88%9D%E4%BF%A1%E9%80%A0%E5%B0%B1/%E5%9C%A3%E7%BB%8F%E5%AD%A6%E8%8B%91/06%E5%AE%9E%E8%B7%B5%E7%B1%BB%E6%95%99%E6%9D%90/05%E5%8F%B0%E6%B9%BE%E6%B0%91%E9%97%B4%E5%AE%97%E6%95%99/20%E5%B7%AB%E6%9C%AF%E4%B8%8E%E5%B7%AB%E5%B8%88.mp4/index.m3u8?auth_key=1797568963-5264955-0-56563f13f4762fbb49d80c69c12f2ad2",
+     "m3u8_ok": true,
+     "duration_sec": 1220
+    }
+   ],
+   "audio_ok_count": 1
+  },
+  {
+   "movid": 2305,
+   "title": "赶鬼的能力",
+   "speaker": "唐崇荣",
+   "source": "唐崇荣国际布道团",
+   "language": "国语",
+   "thumb": "https://tv-file.sanmanuela.com/uploads/2014/09/31d1cb06583aa630.jpg",
+   "intro": "全集）唐牧师赶鬼的能力 暂无介绍",
+   "total_episodes": 1,
+   "hit_episodes": 1,
+   "sample_episodes": [
+    {
+     "urlid": 34054,
+     "title": "全集",
+     "origin_title": "全集",
+     "hit_keywords": [
+      "赶鬼"
+     ],
+     "default_media": "audio",
+     "audio_url": "https://vod-audio-pc.sanmanuela.com/newmovall-mp3/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/t%E5%94%90%E5%B4%87%E8%8D%A3/mp4/08%E6%96%87%E5%8C%96%E4%BF%A1%E4%BB%B0%E7%B3%BB%E5%88%97/%E8%B5%B6%E9%AC%BC%E7%9A%84%E8%83%BD%E5%8A%9B/%E5%94%90%E7%89%A7%E5%B8%88%E8%B5%B6%E9%AC%BC%E7%9A%84%E8%83%BD%E5%8A%9B.mp3?auth_key=1797568962-4849662-0-f0c9dbc263bd02acf44c5db325f9e824",
+     "audio_ok": true,
+     "stream": "https://vod-hls-pc.sanmanuela.com/06%E7%A6%8F%E9%9F%B3%E8%AF%81%E9%81%93/%E7%89%A7%E5%B8%88%E8%AE%B2%E9%81%93/t%E5%94%90%E5%B4%87%E8%8D%A3/mp4/08%E6%96%87%E5%8C%96%E4%BF%A1%E4%BB%B0%E7%B3%BB%E5%88%97/%E8%B5%B6%E9%AC%BC%E7%9A%84%E8%83%BD%E5%8A%9B/%E5%94%90%E7%89%A7%E5%B8%88%E8%B5%B6%E9%AC%BC%E7%9A%84%E8%83%BD%E5%8A%9B.mp4/index.m3u8?auth_key=1797568964-4956726-0-aa8f0a57414b583aa01a6a6fe777e8ff",
+     "m3u8_ok": true,
+     "duration_sec": 598
+    }
+   ],
+   "audio_ok_count": 1
   }
  ],
  "reserve": [
   {
+   "movid": 2897,
+   "title": "渴-刘志雄",
+   "speaker": "刘志雄",
+   "total_episodes": 4,
+   "status": "no-episode-title-hit"
+  },
+  {
+   "movid": 2786,
+   "title": "信仰的基石-B上帝的问答",
+   "speaker": "基督徒",
+   "total_episodes": 7,
+   "status": "no-episode-title-hit"
+  },
+  {
+   "movid": 2617,
+   "title": "申命记研经特会-爱的叮咛",
+   "speaker": "柏伟志",
+   "total_episodes": 16,
+   "status": "no-episode-title-hit"
+  },
+  {
+   "movid": 2560,
+   "title": "归回圣所律法与恩典",
+   "speaker": "周功和",
+   "total_episodes": 12,
+   "status": "no-episode-title-hit"
+  },
+  {
+   "movid": 1926,
+   "title": "诗篇-赖建国",
+   "speaker": "赖建国",
+   "total_episodes": 16,
+   "status": "no-episode-title-hit"
+  },
+  {
+   "movid": 1462,
+   "title": "真情部落格合集三",
+   "speaker": "叶春幸、姜彩云、黄明威、李天柱",
+   "total_episodes": 73,
+   "status": "no-episode-title-hit"
+  },
+  {
+   "movid": 1460,
+   "title": "真情部落格合集一",
+   "speaker": "郑秀文、陈建州、金培达",
+   "total_episodes": 382,
+   "status": "no-episode-title-hit"
+  },
+  {
    "movid": 1265,
    "title": "普世宣教的双重使命-王永信",
    "speaker": "王永信",
-   "source": "普世丰盛生命中心",
-   "thumb": "https://tv-file.sanmanuela.com/uploads/2012/04/327394bbc591c802.jpg",
-   "status": "reserve-metadata-only"
+   "total_episodes": 9,
+   "status": "no-episode-title-hit"
   },
   {
    "movid": 922,
    "title": "诗篇与智慧书",
    "speaker": "赖建国",
-   "source": "士每拿",
-   "thumb": "https://tv-file.sanmanuela.com/uploads/2009/01/2009010035.jpg",
-   "status": "reserve-metadata-only"
+   "total_episodes": 26,
+   "status": "no-episode-title-hit"
   },
   {
    "movid": 524,
    "title": "歌罗西书",
    "speaker": "约翰·麦克阿瑟",
-   "source": "恩典教会",
-   "thumb": "https://tv-file.sanmanuela.com/uploads/2024/04/192f8dd4d12e8cee.jpg",
-   "status": "reserve-metadata-only"
+   "total_episodes": 4,
+   "status": "no-episode-title-hit"
   },
   {
    "movid": 240,
    "title": "信仰的基石-D我怎么知道我将活到永远",
    "speaker": "基督徒",
-   "source": "改革宗出版社",
-   "thumb": "https://tv-file.sanmanuela.com/uploads/2017/07/eef7e7d940f94658.jpg",
-   "status": "reserve-metadata-only"
+   "total_episodes": 7,
+   "status": "no-episode-title-hit"
+  },
+  {
+   "movid": 931,
+   "title": "太古历史",
+   "speaker": "理查德.伯瑞特",
+   "total_episodes": 4,
+   "status": "no-episode-title-hit"
+  },
+  {
+   "movid": 2427,
+   "title": "橄榄山教会2014年主日信息",
+   "speaker": "徐兴言、王绍武",
+   "total_episodes": 52,
+   "status": "no-episode-title-hit"
+  },
+  {
+   "movid": 1896,
+   "title": "马太福音生命查经",
+   "speaker": "程蒙恩",
+   "total_episodes": 32,
+   "status": "no-episode-title-hit"
+  },
+  {
+   "movid": 1893,
+   "title": "路加福音生命查经",
+   "speaker": "程蒙恩",
+   "total_episodes": 23,
+   "status": "no-episode-title-hit"
+  },
+  {
+   "movid": 1137,
+   "title": "认识民间信仰-王武聪牧师",
+   "speaker": "王武聪牧师",
+   "total_episodes": 10,
+   "status": "no-episode-title-hit"
+  },
+  {
+   "movid": 440,
+   "title": "福音",
+   "speaker": "基督徒",
+   "total_episodes": 5,
+   "status": "no-episode-title-hit"
+  }
+ ],
+ "articles": [
+  {
+   "itemid": 1208,
+   "title": "卷八之真伪福音辨 应当被咒诅的人",
+   "hit_keywords": [
+    "咒诅"
+   ],
+   "source": "福音影视网·信仰文库",
+   "chars": 7212,
+   "body": "‘我希奇你们这么快离开那借着基督的恩召你们的，去从别的福音。那并不是福音，不过有些人搅扰你们，要把基督的福音更改了。但无论是我们，是天上来的使者，若传福音给你们，与我们所传的不同，他就应当被咒诅。我们已经说了，现在又说，若有人传福音给你们，与你们所领受的不同，他就应当被咒诅。我现在是要得人的心呢？还是要得神的心呢？我岂是讨人的喜欢么？我若仍旧讨人的喜欢，我就不是基督的仆人了。’(加1：6——10)。 真是希奇！那位满有爱心的保罗，怎么会说出这样严厉可怕的话来呢？他曾教导信徒说，‘逼迫你们的，要给他们祝福；只要祝福，不可咒诅。’(罗12:14)怎么他自己也咒诅起人来，而且一次两次的说‘他就应当被咒诅’这句话呢？这不是没有爱心么？这不是言行不一致么？ 我们不必惊奇，我们只要详细查看一下他说这些话的原因，便知道他所说的这几句话，与那‘只要祝福，不可咒诅’的教训，一点不相悖了。在加拉太教会中，有些人教训人说，外邦人若不受割礼，就不能得救。这种教训改变了神恩惠福音，把许多人领入迷途，使人不专一靠赖那舍命流血的基督，却去倚靠那使人知罪的律法。神救人的福音是何等宝贵，何等真实，何等神圣，何等重要！如今有人胆敢凭自己的私意去改变这个福音，这种人是何等僭妄！他们所讲的是怎样害人！神并不愿意咒诅任何人，但他们这样作，却是自招咒诅，所以神才借着他的仆人保罗宣布了这种咒诅，并且接连宣布了两次，使听见的人知道，改变神的福音是多么严重的事，因而战兢恐惧，不敢惹神的震怒，同时也使全教会持守、笃信那唯一的真福音，不致再受‘别的福音’的迷惑。保罗说这几句话，并不是他咒诅什么人，乃是他替神宣布咒诅，如同他替神传扬福音一样。 罗马书十二章十四节的教训是怎么说的呢？‘逼迫你们的，要给他们祝福；只要祝福，不可咒诅。’在这里保罗教训信徒不要以恶报恶，要为那逼迫他们的祝福，断不可出咒诅的话语。这是因为世上的人受了别人的侮辱苦待，便要反抗报复，若是没有反抗的力量，便要囗出咒诅的言语，好发泄心中的忿恨。神知道他的孩子们的软弱，他知道他们在受别人的侮辱苦待的时候，纵使不敢反抗，也不免要出咒诅的言语，所以他借着他的仆人保罗教训他们说，‘只要祝福，不可咒诅。’是，我们总不可咒诅那加害于我们的人，总不可因为自己受了亏负损失，便囗出咒诅的话。我们应当像我们的主那样‘被骂不还囗，受害不说威吓的话。’(彼前2:23)应当像我们的主那样为伤害我们的人祷告说，‘父啊，赦免他们，因为他们所作的他们不晓得。’(路23:34)我们总不可恨那恨我们的人，总不可咒诅那逼迫我们的人。但如果神要我们向那些背叛神的人宣布他的咒诅，我们便不能闭囗了。我们的主每次受恶人的攻击逼迫，都是不发一言；但神要他向那些假冒为善的法利赛人和文士宣布咒诅的时候，他便大声责斥说，‘你们这些假冒为善的文士和法利赛人有祸了！’(太23章)他也对那些迟延不肯悔改的听众，发出雷霆一般的声音说，‘你们若不悔改，都要如此灭亡！’(路13：3，5)他说这话是不是咒诅人呢？是不是像我们那样，在受了别人的苦待以后，无法发泄自己的怨恨，便借着咒诅泄忿呢？不是，断乎不是。他从来没有这样借着咒诅发泄自己的忿恨，他的心中从来也没有积存过这种忿恨。他说这些话，乃是替神宣布神的咒诅，在宣布的时候，还是希望他们能够悔改，好逃避这种咒诅。如果他们悔改，这已经宣布了的咒诅还可以撤销。但如果他们硬心到底，这咒诅便要临到他们，绝对无法逃避了。 圣经中有一个最明显的例子，可以证明神虽然藉他的仆人宣布了咒诅，但在那咒诅还未曾临到以前，那些受咒诅的人若能勒马悬崖，幡然悔悟，神还是肯撤回他所要降的灾祸。这件事记载在约拿书上，那里说： ‘约拿进城走了一日，宣告说，“再等四十日，尼尼微必倾覆了。”尼尼微人信服神，便宣告禁食，从最大的到至小的，都穿麻衣。这信息传到尼尼微王耳中，他就下了宝座，脱下朝服，披上麻布，坐在灰中。他又使人遍告尼尼微通城说，“王和大臣有令，人不可尝什么，牲畜牛羊不可吃草，也不可喝水；人与牲畜都当披上麻布。人要切切求告神，各人回头离开所行的恶道，丢弃手中的**；或者神转意后悔，不发烈怒，使我们不至灭亡，也未可知。”于是神察看他们的行为，见他们离开恶道，他就后悔，不把所说的灾祸降与他们了。’(拿3：4——10)。 神不但决定因尼尼微城中的人所犯的罪除灭他们，而且把降灾的日子都已经定准：‘再等四十日，尼尼微必倾覆了。’连日子都已经确定，当然是不能更改了。但神还希望他们悔改，还给他们留悔改的机会，所以差遣先知约拿到尼尼微城中去宣布神的咒诅。尼尼微人真能勒马悬崖，一听见这种警告，立时便在神面前认罪悔改，他们就这样逃脱了神的咒诅。根据这件事实，我们可以看见，连那绝对不能避免的咒诅，只要尚未临到，还是可以避免。神的慈爱是多么浩大，他的忍耐是多么长久啊！ 我们再回来谈谈加拉太书中所说的那应当受咒诅的人罢：‘无论是我们，是天上来的使者，若传福音给你们，与我们所传的不同，他就应当被咒诅。’不只是人，就是天使传别的福音，也一样的应当受咒诅。这是多么严重的事！这不能怪神太严厉。因为福音是神凭着他自己那无限的智慧、大能、和慈爱，为世人所预备的一个极伟大、极奇妙的救法。世上许多东西都可以改变，唯独这个福音不能有丝毫的改变。若有人传‘别的福音’，便是想‘把基督的福音更改了。’这件事不但是为害于人类，而且是亵渎神、侮辱神。这种人还不应当受咒诅么？ 保罗在世的时候，福音已经传遍不少地方，只有加拉太教会中有人传‘别的福音’，保罗因此焦急万分，写这封信给加拉太教会，辟解这种‘别的福音’的错误，警戒信徒不要走入歧途，并且替神宣布了这个可怕的咒诅。不料一千几百年以后，又有一种新式的‘别的福音’出现，并且这个‘别的福音’竟传播到许多教会中间。这些传‘别的福音’的人，不只传这种‘别的福音’，而且还大胆承认他们所传的是一种‘别的福音’。他们称他们所传的这种福音为‘社会福音’。这些人不是信别的宗教、传别的宗教的人，他们也没有一种别的经典。他们承认他们信基督、传基督，他们所念的、所讲的，还是我们所有的这本圣经。他们手中的圣经，并不缺少加拉太书第一章。他们竟这样胆大妄为，公然传‘别的福音’，而且承认自己所传的是‘别的福音’，他们不怕神的咒诅。我们也确实的知道，如果他们听见神的警教，始终不悔改，这种咒诅将来一定会临到他们。他们也许还不觉得惧怕，我却为他们惧怕得很。 传这种‘社会福音’的人是怎样的说法呢？他们说，‘讲耶稣替人赎罪，劝人悔改、信耶稣、得永生，这是只为个人打算，可以称为“个人福音”。这种福音是利己的、狭义的。现在我们要传一种利他的、广义的福音，不是劝人信耶稣得永生，乃是劝人怀抱耶稣那崇高的理想，效法耶稣那伟大的人格，用耶稣那无限量的大爱改造社会，使社会中再没有战争、凶杀、残暴、盗窃、痛苦、疾病，使整个的社会得救，使世界变成天国。这种福音，比那种斤斤于个人的生死祸福的个人福音，不是高尚伟大得多么？’ 我们乍听这种说法，也许觉得冠冕堂皇。不求个人的得救，不计个人的祸福，只为整个的社会打算，这真合乎主耶稣所讲为人舍己的教训，但我们若仔细分析一下，便看出说这种话的人完全不信耶稣，同时还自称是基督徒，是传福音的人。他们既不信耶稣，当然没法子传耶稣的福音，因此他们自己造出一种‘别的福音’来，还给它一个美丽大方的名称，称它为‘社会福音’。他们根本不信耶稣代人流血赎罪的福音，也不信悔改信主便得永生的应许。他们看信这种道理的人是迷信、是无知。不过他们不能明说他们不信这些道理，因为那样，他们便不能再说自己是基督徒。他们想出一个很好的方法来，就是说，注重个人得救是自私。这样一来，他们不但遮掩了自己的不信，还定了那些真基督徒的罪，还显着他们比那些真基督徒更伟大、更高尚、更爱人。其实，他们所说的这些话根本是谎言，是欺人之谈。容我辟解一下他们所说的这种谎言，使阅者看一看他们的真面目。 我们不否认社会中这些战争、凶杀、残暴、盗窃、痛苦、疾病，是应当尽力消除的。但我们应当明白社会中所以有这一切灾祸痛苦，完全是由于人的罪恶而来。不先解决罪恶的问题，什么便都谈不到。但这个问题却是人的智力所不能解决的。感谢神，他差他的儿子降世，正是为要解决这个问题。基督为人类的罪恶舍命流血，被挂在木头上，除掉了我们的罪；当我们悔改信靠他的时候，我们一切的罪便都得着赦免，而且同时神还把他的生命赐给我们；我们就在那时候，从里面有了一个彻底的变化：爱罪的心，一变而爱慕圣洁良善；向着黑暗的心，一变而向着光明正义；自私的心，一变而为爱人。内心既有了变化，整个的人生便一齐起了变化，正如经上的话说，‘若有人在基督里，他就是新造的人；旧事已过，都变成新的了。’(林后5:17)不但这样，那为我们的罪死了的基督，也从死人中复活起来。他已经战胜了死权，(来2:14)他也得了天上、地上所有的权柄。(太28:18)他的复活，不但证明他所作的救工已经告成；而且证明他有能力拯救那一切信靠他的人，不止脱离罪的刑罚，也脱离罪的权势。那些信靠他的人，能以借着他那复活的大能，战胜罪恶的攻击和辖制。那一个人悔改信靠基督，那一个人罪恶的问题便得了彻底的解决。不用提消灭社会中的罪恶，根本就没有一个人能消灭自己的罪恶。一个人不信靠基督，却想改造社会，使整个的社会得救，岂不是痴人说梦？我们举目看一看，世界上除了一小群真诚信主爱主的人以外，有几个人能行善？能爱人？能为人舍已？我们再仔细调查一下，除了那因信被主耶稣拯救了的人以外，有几个人不是呻吟呼号在魔鬼的权下？有几个人不是作罪恶的奴隶？一个人若不信靠基督，连自己都改造不了，还谈得到改造社会么？ 传‘社会福音’的人说，劝人悔改、信主、得永生是自私。那么我要问，他们为什么还提倡为人类减少痛苦、谋求幸福呢？这不也是自私么？为人谋求几十年的幸福是爱人，为人谋求存到永远的幸福是教导人自私，我不知道讲‘社会福音’的人有没有看出来他们那种心劳日拙的怪论！如果劝人悔改、信主、得永生，是教人自私，是不合理的，那么，我们应当教导众人不吃饭，不穿衣，活活的都把自己饿死、冻死，那就不是自私了。一个人为自己谋衣食、求生存是合理的，那么，他为自己求永存的生命更是合理的。他自己得了永存的生命以后，再去引导别人来与他们同得救恩，尤其是合理的。那种行为才伟大到极处。那种行为才是最有爱心的行为。‘社会福音’的人说这种行为是自私，不但一点不能减低那些真基督徒的价值，反足以暴露那些传‘社会福音’的人的不信和无知。 传‘社会福音’的人们说，他们要用他们的福音去改造社会。我们很愿意看看他们改造了几个社会，我们更愿意看看他们有没有把自己改造好。‘凡好树都结好果子，唯独坏树结坏果子。好树不能结坏果子，坏树不能结好果子。’(太7：17，18)只要好好观察一下那些传‘社会福音’的人的人生，便可以知道他们所传的‘福音’是从那里来的了。这一点不足希奇！一个人在信仰方面，都敢而且能作伪欺人，你还能希望他有什么高尚伟大的人生么？一个人连神的咒诅都不惧怕，你想他大胆硬心到什么地步呢？这样的人，还说要去改造社会，这不是呓语可是什么呢？如果这种心中不信耶稣，囗头却假说信耶稣的人，都能改造社会，那些信别的宗教的人，也就早能把社会改造好了，还用得着他们么？ 我们再问一问，世上人类最大的需要是什么呢？是美满的家庭和优良的社会么？是丰衣足食、安居乐业么？是良好的教育和充分的医药设备么？是清明的政治和完备的司法制度么？是国际间的融洽和民族间的互助么？是道德的提高和风俗的改善么？这些都是人类所需要的，但他们最大的需要却不是这些。他们最大的需要，乃是来到神面前，得着赦罪和永远的生命。无论人们承认不承认，他们最大的需要就是来到神面前，因为神是一切幸福的源头。人类一切的痛苦祸患，都是因为离弃神而招来的。人类一日不来到神面前，便一日没有平安和幸福。可是他们却无法来到神面前，因为他们的罪已经使他们与神隔绝。他们不能见他的面，也不敢见他的面。神的公义使他不能收纳罪人，人类的罪恶使他们不敢到神面前去。在这种情形之下，人类便度着痛苦的生活，等候死亡的来临。感谢神，他为这可怜的人类预备了奇妙的救法，借着他的儿子耶稣基督在各各他山舍命流血所成全的救工，使信的人可以进到他的面前得蒙赦罪，得称为义，得作他的儿子，得承受永远的生命和不能朽坏的福。这正是人类最大的需要。这正是神为人类所预备的‘福音’。只有这个是‘福音’，此外再没有别的福音。没有别的道理能称为福音，也没有别的道理配称为福音。拿那种‘社会福音’与这个福音一比，正如拿一枚镀着黄色的铅币和一枚金币相比一样，真伪优劣，一见便可了然。事实胜于雄辩，我们只要看看那些传‘社会福音’的人所收的果效，便可以知道这种福音有没有用处，有没有价值了。我们看见那些传救恩的福音的人，借着他们所传的福音，引领千万人悔改信主；这些人在他们的人生中有了奇妙的变化：硬心强项的人，在神的面前俯伏认罪；自以为义的人，在神的面前自卑懊悔；**凶残的人，变得温柔善良；自私自利的人，变得大有爱心；灰心失望的人，奋发振作；伤心流泪的人，大得安慰。传‘社会福音’的人批评这些人，说他们是感情作用，说他们是迷信疯狂。可是传‘社会福音’的人，不但得不着比这更好的成绩，就连这种成绩也作不出来。虽然他们也开过一些会，列出一些计划，印过一些小册子，结果总是‘只闻楼梯响，不见人下来。’根本‘楼上’就没有人，只有一阵狂风，吹得楼梯上的几张破纸乱响，怎么会有人下来呢？无论走到什么地方，你若看见大有信心、大有能力、大有爱心、大有灵感的基督徒，总是听了救恩的福音、笃信救恩的福音的人。别的事先不必提，你只要到传‘社会福音’的礼拜堂里去，看看那种冷气袭人、门可罗雀的情形，足可以告诉你‘社会福音’对那些听的人有什么贡献了。 还有一点应当注意的，就是救恩的福音是那样有能力感动人、改变人，但传这福音的人总是遭遇许多的反对攻击。不信的人说他们迷信，作恶的人说他们骂人。那些传‘社会福音’的人却永远遇不到这种反对攻击。不信的人不讥诮他们，作恶的人也不恨恶他们。这些人甚至能为他们开欢迎会，请他们赴宴，与他们合作，同他们一起讨论改造社会的步骤和方法。这种情形更证明了‘社会福音’不是出于神，乃是出于人。约翰所说的话足可以证实这个真理。他说，‘他们是属世界的，所以论世界的事，世人也听从他们。’(约壹4:5)唯独救恩的福音是‘神的大能，要救一切相信的人。’(罗1:16)这个福音是救人的福音，也就是破坏魔鬼的工作的福音。魔鬼决不甘心看着他的工作被破坏，他要用全力来攻击传这个福音的人。‘社会福音’既然不能救人，也不伤害魔鬼的工作，他又何必去干涉它呢？何况‘社会福音’还可以作混珠的鱼目，还可以欺骗许多人，迷惑许多人，魔鬼赞助还恐怕来不及，又焉能加以反对呢？ 也许有人要说，‘社会福音虽然不能救人，不能代替救恩的福音，可是它到底是要帮助人学好，是要帮助社会进步，我们不去传也就罢了，又何必加以反对呢？’我可以设一个比喻来回答这个问题。在一个城中，流行了一种可怕的病症，染上的人若不及早治疗，都没有逃生的希望。有一个医生发明了一种专治这种病的特效药，因此保全了许多人的性命。同时在那个城里有一个狡诈的药商，他看卖这种药能获大利，便仿造了一种药出卖，他也说他的药能治这种病，其实，他所仿造的药并没有什么用处。他的药里并没有毒，不过是几种没有什么大用处的材料罢了。他的假药并不能杀人，但许多病人因为吃了他的假药，便放了心，不再去吃那种真药，结果竟因此丧了命。你想这个卖假药的人是不是负着杀人的责任呢？世上的人都患了罪病，这种病要把每一个人都害死。福音就是专治这病的特效药。‘社会福音’就是魔鬼仿造的假药。纵使这种假药里面没有杀人的毒质，可是人因为信了这假福音，便以为他们已经得了安全，因而不再信那真实的福音；传假福音的人，是不是仍然杀了人呢？正因为这个缘故，我们不但要传真福音，我们也要竭力的反对假福音。也许有人说，‘传社会福音的人不攻击你，你为什么要攻击他们呢？这是不是显明他们的心肠宽大，你的度量狭小？’我还用我这个比喻回答这个问题。在那个城里，真药与假药同时销售的时候，请问是那个制造、出售假药的药商先起来攻击那个发明特效药的医生呢？还是那个医生要先起来攻击那个药商呢？谁也知道那个药商决不会先起来攻击那个医生。他只求那个医生不告发他，不过问他，他已经是踌躇满志了。但那个医生却不能也不当缄囗不言。他为全城人的安全，为病者的生命，都必须起来攻击那个卖假药的，检举他、控告他，宣布他那种卑鄙的行为，使人不再受他的欺骗，不再受他的陷害。明白了这个真理，你们便明白为什么我要攻击传‘社会福音’的人，要反对‘社会福音’了。药商虽然不会先攻击医生，但当那个医生检举他、控告他、宣布他那卑鄙的行为的时候，他为维护他的利益颜面，便不能不起而反抗了。照样，传‘社会福音’的人不会先攻击我，但当我起来攻击他们的时候，他们为维护他们的利益和颜面起见，一定要起来向我反攻。我知道这是必然的事，但我不退缩，也不设法避免。我为神的荣耀，为神所交付我的使命，为教会的安全，为人类的好处，都必须起来反对这种‘社会福音’，警戒那些传‘社会福音’的人。我现在要照着神所托付我的使命，奉我们的救主耶稣基督的名，对全教会，和那些传‘社会福音’的人，再宣布神借着保罗所宣布的咒诅说： ‘无论是我们，是天上来的使者，若传福音给你们，与我们所传的不同，他就应当被咒诅。我们已经说了，现在又说，若有人传福音给你们，与我们所传的不同，他就应当被咒诅。’ 传‘社会福音’的人们哪，还不快些悔改，逃避这可怕的咒诅么？"
+  },
+  {
+   "itemid": 6289,
+   "title": "免得咒诅遍地 玛4：1－6",
+   "hit_keywords": [
+    "咒诅"
+   ],
+   "source": "福音影视网·信仰文库",
+   "chars": 7164,
+   "body": "免得咒诅遍地 请读经文：玛4：1－6。 经文读完了，我们给本章经文取个命题叫：“免得咒诅遍地”。咒诅的意思是指起誓赌咒、降祸给人、使人没有好结果。神咒诅遍地是我们大家都不愿意看到的，但神咒诅遍地又是命定中的事，我们想方设法追求避免咒诅是应当的。在列祖时期因着以利亚的作工就使一些假先知回转过来避免了神的咒诅。经文借着以利亚告诉我们在末后照样兴起以利亚的工作。 神的咒诅若临到几个人身上，这项工作是好作的。但这篇经文是在讲论避免神咒诅遍地的工作，需要很多在基督里的人才能把这项工作干好？世界的面积这么大，不是少数人能把这事办得好的。争取有更多的人都避免神的咒诅，作这一项工作的时间并不是太多的。 前言：玛拉基书是先知书，有的时候我们说先知写的经文章节不多，就说他是小先知。其实不然，不能因为写的经文篇幅少，就说他是小先知。总之来说，玛拉基在神眼里他是一个很有份量的先知。预言着将来要发生的事情。是神借着玛拉基这位先知，讲说了世界末了必要快成的事。 本章经文只讲说了三件事情：（1）讲说的是恶人必被焚烧的那个日子快到了。（2）属神的人应当警醒接受神的造就，洗净自己。（3）神所爱的人要警醒守望，神在末世兴起来的先知，要有一个代求、代祷、献身的工作。使神的心转向儿女，使儿女的心归向父亲。 说明一下解经的三个原则：（1）必须收到为耶稣基督效力的效果。（2）能有造就整体教会的效果。（3）能有造就个人的效果。并且要争取同时收到这三方面的效果。进入经文讲道： 1节：万军之耶和华说：我们无可置疑，这话是神说的。神在不同的时间段里有不同的名字。此时在与撒但争战之中，神的名字变成统管精兵的神、统管天国万军的神、是争战中用特别权柄的神、称为万军之耶和华。 神告诉玛拉基，让他奉主的名把这话转达出来，告诉我们一件预言中的事情，这是没有什么可怀疑的事情。经文用了倒叙的写法，先告诉我们结局的事情，叫人们先看见结局马上采取相应的选择。 那日子临近，势如烧着的火炉：哪个日子？肯定不是婚丧嫁娶的那个日子，乃是万物结局的日子。借着经文里面的意思让我们看见了“势如烧着的火炉”。你若想知道那日子的状况，你看看烧着的蜂窝炉，看看烧炉子的状况。烧着的火炉，谁都能看得见。圣经把这个日子作了很形象的比喻。 凡狂傲的和行恶的，必如碎秸，在那日必被烧尽，根本枝条一无存留：这是指着狂傲的、行恶的那些人的肉身将要经火烧，接受火的刑罚。就仿佛碎秸放在火里烧一样，这不是在地狱里的火，乃是用火刑罚那些在肉身活着的狂傲人和罪人。乃是一点火就着，一燎就没了。神不是爱吗？怎么用火来爱人呢？到那个时候神的性情就是以烈火的状态出现。那个时候神的爱就是用烈火烧，没有悔改的余地了。参见：来12∶29。 根本枝条一无存留：经文所说的意思就是指大罪人敌基督以及他所属的大小罪人。悟性中肯定树根树干要多烧一会的。参见：启19：17-18。（经文用吃肉表明赴喜乐的宴席，从火烧恶人中享受喜乐。）2节：但向你们敬畏我名的人，必有公义的日头出现，其光线（或作“翅膀”）有医治之能。你们必出来跳跃如圈里的肥犊：你们是什么人呢？敬畏耶和华的人或者敬畏耶稣基督的人。对于这些人来讲，有造就、加工、光照的这么一套工序。这些人还不是完全的人，需要接受光照。圣经上写到： 有公义的日头出现：用公义的日头表明了必有属基督的人或者是那些活着就是基督的人。他们表现出来的性情如公义的日头，光照这些敬畏神的人。圣经在这里用日头的公义普照，来表明在基督里的人要面对各种人物和环境。特意的提说一下这光要产生生命里的作用。可以从耶稣和约翰的身上，看清晨的日光从高天临到我们，要照亮坐在黑暗中死荫里的人。这样的义人在复活前后都有相同的功用。进入复活以后，太阳也要产生变异，他的亮度就要加七倍的大。参见：路1：78-79、太5：45、太13：43、赛30：26。 其光线有医治之能：光线原文作翅膀。他的翅膀有医治之能。光线和翅膀这两个概念能并列起来吗？若是把这两个概念合而为一看一下，光线就是面对黑暗，是指光照人、责备人的意思，有全方位的能力表现出来。翅膀也是象征能力，用处是安慰人、劝勉人或者保护人。象母鸡保护小鸡一样。翅膀就有这个保护的功用。（此时肯定没有剪除、毁灭、咒诅、烈火） 那么对于神家里的子民用光线、翅膀这两个概念，表明出在神家里这些人身上，要用一种特别的能力加工你、造就你、让你进入圣洁没有瑕疵。既然提到医治之能，这话就是说在那敬畏耶和华的人身上，存在肉体的病、灵里的病、各样的病症。所以这里一提到医治之能就侧面的告诉我们，属神的儿女身上的一切疾病都要得到医治。参见：赛35：5－10.我们可以接近生活的说一下，有一些外伤或者从胎里带来的疾病都要得到医治，关键是灵里的病要得到医治。 你们必出来跳跃，象圈里的肥犊：没见过牛圈里肥牛犊出来跳跃的样子，就想办法去看看。那么肥犊跳跃是什么意思呢？是吃饱了撑的消化食吗？不，就是高兴的意思，高兴的蹦两下，无论蹦的怎么丑都是指无法形容的喜乐语言。用牛犊的生活现象，反射出那时义人的侍奉状态，这是一件必然的事情。 这个动作怎么形容一下呢？我们可以把情感投入到米利暗当年跳舞的现场直播里。法老的军兵在红海里淹死了，在米利暗的视线中，瞪着眼看着他们在挣扎中淹死了，米利暗在那一蹦一个高，不知道嘴咧的有多大。那时候蹦几个高跌几个倒，这都不是个丑态。就是那么一个喜乐的样子。其实下文就把这个意思给衬托出来了。要看看这个肥牛犊蹄子底下践踏的是什么东西？ 参见：出15：4。我们就设身处地的进入到当时的现场直播里面，以后讲这段经文最好能设身处地的去领会一下。抛在海里：拿起来又抛下，是一会上、一会下的镜头。而且这一切是在以色列民的视线底下，或五十米之内。大家想想米利暗他们高兴的是什么样？难到光唱歌吗？还能不能跳舞？一高兴跳舞也没了节奏、步骤，就是表达喜乐的心情，能跳两下，也能叫两下。就象牛圈里的肥犊，而且埃及那些特选的军长肯定是特别有争战能力的人。看着他们如同小蚂蚁掉在水里一样，脑袋一会出来，一会下沉，在水中挣扎。看到这情形，回想从前那些法老军兵怎样对待以色列军民，怎样叫他们烧砖又不给柴和……。这是过去的一些事，在当时就全给化解了。神给拉清单、算总帐了，所以这个事情就可以与米利暗相提并论，当时米利暗……。 3节：你们必践踏恶人，在我所定的日子，他们好象灰尘在你们脚掌之下。这是万军之耶和华说的：你们必践踏恶人这话是很准确的，这是万军之耶和华签字盖章的，丝毫都不能更改。玛拉基不说：“我是奉主的名说的”。乃是说：“这是万军之耶和华说的”。放在这里肯定是准确的。在这里我们把第二节读一下，配合跳跃的牛犊。乃是叫属神的人在后来必定高高兴兴的践踏恶人如同践踏灰尘。（反射出属黑暗之人的作为） 我所定的日子：不是指所定永远的日子，肯定是有一个时间段。而且践踏恶人也不是往死里去践踏。肯定在这之前有一个特别的审判。你们敬畏神的人病好了，让他们在那里唉哼。有的时候我们想怎样治那些恶人，治那些狂傲的人。叫他起来好一会，再叫他躺一会；起来再叫他躺一会。神说要践踏他们。参见：诗91：13。 他们必如灰尘在你们的脚掌之下：从前以色列人把亚衲族人看成是高大的,把自己看成是小蚱蜢。参见：民13：33。神说，到那个时候他们在你们脚下象灰尘、微粒、蚂蚁。相差的那么悬殊？这是谁说的？是耶和华说的。这不是谎言，是真实的应许，是将来必要成的事。（拉清单反射出他们闹的欢） 4节：你们要记念我仆人摩西的律法……典章：我们的情感要进入到摩西当年的现场直播里，才能明白末世神在我们身上的要求，否则纪念的焦点问题就错位。参见：申9：8－10（读）这是摩西因为以色列民犯罪的缘故，他在以色列人和神之间作了中保，作了代求、救赎的工作。参见：徒7：35。以色列人面对神要灭绝他们的时候，摩西在这里作了一个中间人。摩西在这里干的工作确实干的好。参见：申9：11－20节（读）大略的把刚才读的两段经文给总结一下。以色列人又惹耶和华发怒，至少已经惹了两回，这是再一次惹神发怒。神要灭绝他们。灭绝对不对？有没有理？神作事能没有理吗？就为了这个缘故，摩西就作了代求的、救赎的。于是就上了山，也不吃饭也不喝水，就在那里苦苦的向神求。神就给他两块法版，让他回去把以色列人圈在罪里。可是摩西拿法版去的时候，以色列人又犯罪，造了金牛犊。神说：你赶紧回去吧，以色列人又拜金牛犊了。摩西回去一看结果就把法版摔了。就仿佛老师把坏学生的书本撕了一样。摩西在神和人之间作代求的，有些时候在摩西身上，十分生气上火的事情表现出来了。回过头来他还得苦苦的向神求四十昼夜。那么这四十昼夜是怎么个情形呢？参见：申9：25－29节（读）我们把这段经文大略的说一下：摩西照旧俯伏四十昼夜。肯定是不吃饭不喝水。在这段经文里的代求加大了语气。代求的，救赎的人就好像是律师，那张嘴总是向着百姓说话。达到的目的是什么？就是前言中所说的第三个内容，就是把神的心给转化过来，使神的心转向儿女。他用估计的思路讲说，外邦人能说的话：“耶和华因为不能将这百姓领进他所应许之地，又因恨他们，所以领他们出去，要在旷野杀他们。”参见：申9：28-29。这是在加大力度讲说道理。摩西的目的是把神的心意转回过来，把神的忿怒化解一下。有的时候我们说话要达到目的，就在某些环节上加大力度。但是不能用无理的说法，摩西这种估计是合乎情理的。 我们在这里也当确定百姓的顽梗、邪恶、罪过。顺着这个意思把出埃及记32章31－33节读一下，摩西把自己列在那些灭亡的人中间。我们看看代求的人容易吗？他若是单单表白自己说：“主耶和华啊，我是好人你留着我，把他们杀掉，我和你一帮。”这样的祷告说的也是实话。摩西却换一个说法祷告：“你把我也杀了吧？在生命册上涂抹我吧？我也和那灭亡的百姓一同灭亡吧？”神说：谁得罪我，我就涂抹谁的名字！这样的心怀意念是好的，我们多请这样的律师，替我们老百姓说话。在神面前给犯罪的百姓争个理，得到神的宽容。在神与人之间摩西是一个好的中间人。耶稣更是一个好救赎、好中保。（我们中间的义人要不要为犯罪的弟兄舍命？参见：约一3：16。） 就是我在何烈山为以色列众人所吩咐他的律例典章：第四节我们讲说神的律法，特特的提到在何烈山上吩咐他的律例典章。原是叫我们能按着何列山上的原则，处理当代那些顽梗、邪恶、犯罪的会众。 5节：看哪！耶和华大而可畏之日未到之前……：这话是神说的，是神借着玛拉基讲说了一个加大语气的言语。“看哪”，这句话和主降生，主再来的那句话有一样并列的力度。看哪神的羔羊……。看哪他驾云降临……。这是一个很重要的时间段。 大而可畏之日未到以前：大而可畏的日子很多很多，就是火烧恶人的日子、复活显现的日子、水灭世界、洪水泛滥、山洪爆发、火山爆发、大地震、这都是耶和华行大而可畏的事情。不过在这里说的大而可畏，就是火烧恶人、火烧狂傲的人这日子之前，应当说前三年半，再往前提四年五年到现在也行。提前到耶稣那个时候也对，神要作一件事。要差遣以利亚到神的儿女那里去。 在我们这个历史时期以前，有个名叫以利亚的先知来了。确实作了一个使人与神相和的工作。不但以利亚，摩西也作了一个使人与神和好的工作，耶稣更是标准型。当时的约翰也是当来的以利亚。那么到底几个以利亚？世界末了还有这么些以利亚兴起来，从事着历史上那个以利亚所从事的实质性的工作。以利亚是个大先知是可以与耶稣干的工作相提并论。在耶稣给门徒看的异像里提到以利亚和摩西。参见：路9：30。 6节：他必使父亲的心转向儿女，儿女的心转向父亲：以利亚来干什么呢？他工作的中心目的要达到“父亲的心转向儿女”。在历史上的先知都是以个人的身份出现在圣经上的。例如：摩西、以利亚……、约翰、耶稣。其实是以个人的名字代表了一个整体。等到世界末了的时候呢？就不用人的名字来作代表，乃是从一个整体的观念出现的，神要差遣有以利亚心志的这么一帮人，作一个心态转换的工作。让父亲的心转向儿女。必须有这么一帮中间人。若没有这个环节，父亲的心就不能转向儿女，儿女的心就不能转向父亲。这里面的父亲是指着神说的，儿女是指着神的百姓。中间得有一个中保，就是奉差遣的人干以利亚所干的事，这么一帮人就要落实在世界的末了。在末世一两个以利亚乘坐直升飞机传道，也不可能在短时间内作好全世界的圣工。 下面我们先讲一讲耶稣是怎样使父亲的心向儿女。我们知道耶稣是个好人、是个义人。耶稣在耶路撒冷付出舍己舍命的代价。耶和华看在耶稣的份上，看在耶稣的情面上，把心转向以色列人。这里告诉我们耶稣的代求必有功用。参见：路23：34。 经上记着摩西作了救赎的、耶稣是救赎的、以西结是担罪的、以利亚是救赎的。参见：徒7：35、结4：5-6。世界末了在基督里的人，也应当干一种属于担罪、救赎性质的工作。在基督里的人若要维持住自己仅仅得救，列祖还用得着付出那么大的舍己吗？还用往来奔跑吗？神啊：“我仅仅得救就行了。我该做的我都做了。我大罪不犯，小错误不断。凑合着仅仅得救行不行？”只要你有这个想法，就不可能多付出代价。 ※这里提到的是一个整体或者一个人物，作救赎、中保、代求的工作，让父亲的心转向儿女。 回过头来再讲摩西，他使父亲的心转向儿女。摩西就这么设身处地的往那些灭亡的人中间一站，向神献上祷告：“你把我的名涂抹掉吧！以色列人不能进迦南到应许之地，都灭亡在这里是我的责任，你看那魔鬼怎么说你吧”。摩西带着一种责任感加大语气的替百姓争理，让父亲的心转向儿女。父亲心里的火那么一消，心回转过来就有死亡线以外的一部分救恩，去拯救一部分狂傲、悖逆、犯罪的百姓，决不是全部百姓。参见：出32：31－33。 儿女的心转向父亲：怎么能使儿女的心转向父亲呢？付出了舍己舍命的代价。这些犯罪的百姓一看，“我们犯罪他受神这么击打，他是个好人哪！哎呀……”叫儿女们良心发现，回转过来。再者神也给人一些更多更大的智慧，神也配合这方面的工作，让儿女的心转向父亲。具体点来说就是把好人钉十字架，那个强盗所代表的人心能不感动吗？“本来我是该死的怎么回事呢？把我放了叫他钉十字架。真不公平。”这样就在良心里发现自己是个亏欠的。 以色列人拜金牛犊，招惹神的忿怒，摩西在神的山上四十昼夜也不吃饭也不喝水。（这件事落实在我们今天，讲出来的意思就是禁食、祷告在基督里灵修，或是在魂游象外的异像中，或是在生产之苦的环境中）你就瞪眼看着不吃饭不喝水，你心里是什么滋味？还不转向父亲吗？在这里我们提说，有一件不合理的事情摆在你面前，把不合理变成合理，把不合理的事情放在你心里，使你心里久久不能平静。能不能听懂这话？把不合理的事情变成合理的，把这个不合理的观念放在众人里面，软化众人的良心。在众人的良心上控告，对付众人的良心。还不转向父亲吗？本来是你杀的人，有人替你顶罪去了，你说说你能活的平安吗？你是该受责打，该死的，让别人去代替了。你活的时候肯定为那个替你死的人去出力，为他作奴仆。好好报答他对你的舍己。这样来见证儿女的心转向父亲，就有这么一层道理。好了，只要有这么一个耶稣或一群效法基督这样的中间人，神就能作成了这么一项救人的工作。 免得我来咒诅遍地：神能在忿怒的节骨眼上咒诅遍地，就是指咒诅大面积上的人。从这件事上我们看到神的性情，一股火上来是相当厉害的。在这个咒诅没有来到之先，尽可能的减少被咒诅的人群。借着在基督里的人代求，就能把这股火压下去。圣经上不是有这话吗？耶稣想把无花果树砍了，就有求情的说“别砍，留着吧。好不容易栽了一棵无花果树，浇上水加上粪留着吧？不就是半年的时间吗？若不结果子再把它砍掉。”耶稣看这人的情面和他的责任感就答应，这就是代求的功用。 那么从配得代求的人身上看，他们总应当有敬畏神的心。亵渎圣灵的还为他代求吗？参见：约一5：16。摩西的代求也是有范围的，不是说所有的人都给他代求，他代求的对象是神家里的那些听过道理的人，他们所作的事都是在狂傲、悖逆中直奔的人。参见：路23：34。这样的救法肯定的讲没有第二次。 至于说外邦人，没有敬畏神的心，又狂傲、悖逆、犯罪、所代求的内容也就不同了。参见：约3：36。他们爱怎样就怎样吧，目前就这样了。到看见复活以后再不信就灭亡。在一个时间段里天诛地不灭，到时候天诛地也灭了。有断定罪名，不立刻施刑的这个法度就是了。参见：传8：11。这章圣经讲完了，我们总结一下： 总结：弟兄姐妹们万物的结局近了，也是神咒诅遍地的时候近了。在玛拉基书4章中用六节经文见证了两个日子。⑴那日临近。⑵大而可畏之日。并且讲说了在这两个日子的前后，有一些事情要发生。借着先知告诉我们要施行神的计划，重点指出了以利亚的工作，就是要使父亲的心转向儿女，儿女的心转向父亲。 圣经在这里借着以利亚默示出世界的末了，在基督里整体的工作中心。历史上是借以利亚这个人，作成了耶路撒冷周围的工作。世界的末了在基督里的人，应当把全世界中当办的事都办妥了。这是一个在基督里的教会整体，应当承担起来的使命。使儿女的心转向父亲，使父亲的心转向儿女。神借着圣经告诉我们这么三件事情： ⑴属神的人若狂傲、行恶的，自始至终不悔改人，他将来的结局是咒诅、焚烧。 ⑵属血气教会里敬畏神的人，当尽的义务是更新自己，成为圣洁没有瑕疵，因摩西的律法而战兢。都有一线得胜的指望。有份内的喜乐就是跳跃象肥犊。 ⑶更重要的是如何效法以利亚、约翰、耶稣、摩西，营造出基督里的整体，完成这项历史使命。祝愿神的话语兑现出生命胜过死亡的大能！营造出在基督里属以利亚的整体，使儿女的心转向父亲，使父亲的心转向儿女。免得耶和华来咒诅遍地。阿们。"
+  },
+  {
+   "itemid": 13,
+   "title": "十三.基督徒还会因为祖宗犯罪而被神咒诅吗？",
+   "hit_keywords": [
+    "咒诅"
+   ],
+   "source": "福音影视网·信仰文库",
+   "chars": 3527,
+   "body": "当门徒看见一个生来就是瞎眼的人之后，就感到很大的困惑。认为这个人这么不幸，到底是怨谁呢？如果说是怨他自己犯罪吧，他是生来就瞎眼的，也就是说，他还不能有犯罪的行为的时候，就已经瞎眼了；如果说是怨他父母犯罪吧，那也不公平，他父母犯罪应该审判他父母，而不应该让一个无辜的婴孩（他生下来就瞎）来承担父母犯的罪。所以，门徒想不通这个问题，就问主耶稣。但是，他们同时已经给主耶稣限定了答案的范围，那就是他瞎眼一定是由于和犯罪有关的某种原因遭到了报应。 这种认为‘因果报应’导致受苦的观念，不但犹太人有，在其他不同的国家、民族里也都有。人都相信‘善有善报、恶有恶报’、‘好人有平安’的道理。很多人当受到极大地苦难的时候，都会说：“到底怨我哪辈子做了孽呀”？世人这么认为，基督徒里面不少也这么认为，他们认为‘信了耶稣就应该平平安安，如果又是有病、又是受苦的，一定就怨你犯罪了’。要解释这个问题，我们需要分析两个问题： （1）.神会不会因为父母的罪，让报应临到他的儿女身上。 对于这个问题是很有争论的，之所以造成争论的原因就是圣经两方面的支持依据好像都有： （反对）【耶17:10】我耶和华是鉴察人心，试验人肺腑的，要照各人所行的和他作事的结果报应他。 （支持）【耶32:18】你施慈爱与千万人，又将父亲的罪孽报应在他后世子孙的怀中，是至大全能的神，万军之耶和华是你的名。 （反对）【结18:2-3】你们在以色列地怎么用这俗语说父亲吃了酸葡萄，儿子的牙酸倒了呢？主耶和华说，我指着我的永生起誓，你们在以色列中，必不再有用这俗语的因由。 （支持）【出20:5】不可跪拜那些像，也不可事奉它，因为我耶和华你的神是忌邪的神。恨我的，我必追讨他的罪，自父及子，直到三四代， 第一处经文说，“神是按照每个人自己所行的的罪孽报应在他们各人自己头上”；第二处经文说：“神将父亲的罪孽报应在他后世子孙身上”； 第三处经文说，“以前有父亲吃酸葡萄儿子倒牙的俗语，今后不再有用这俗语的，也就是说，谁吃酸葡萄，谁就自己倒牙，别人不会再承担该他倒牙的结果”。第四处经文说：“神要追讨某人的罪，会延及三四代”。 两方面道理看似都有圣经根据，于是，有些人就随意抓住其中一个有利于自己其他理论的说法加以坚持与发挥，完全不顾圣经中有清清楚楚记载的另一面真理。那么，怎样平衡这些看似观点矛盾的经文呢？我们今天到底还会不会因为父母、乃至先人所犯的罪恶，神要报应在我们身上呢？这个问题要区分来看： ※父母的加害与神的报应不一样： 有些孩子生来就受罪，不是神给他们的报应，而是来自于他自己父母对他们的加害，这种加害有可能是出于无知的缘故无意识地加害，也有可能是父母明知会加害后代，可是为了自己享乐或犯罪加害后代。比如，母亲吸烟，孩子生下来就有先天缺陷，这个孩子一辈子都要在痛苦中度过。我们不能说，这是神要报应在这个孩子身上，只能说是他父母亲害了他。有的孩子生下来就得了艾/滋/病，也是一样的道理。 ※信主的和不信主的结果不一样： 因为父亲（上代人）犯罪，神会报应在他后世子孙身上，这确实是圣经真理。有人认为神这样作不公平，就好像也有很多人认为是亚当犯罪，而神却让我们全人类为此活在苦难的世界里不公平一样。其实，神是公平的，不是神要让我们受苦，而是亚当给我们制造了痛苦。我打个比方，如果一个人因为作乱杀人被枪毙了，他的儿子生下来就没有父亲，这个孩子受苦能怪法院做错了吗？到底是法院制造了他的痛苦，还是他自己的父亲一手制造了他的痛苦？ 可能还会有人说，父亲杀人，法院只能追讨他父亲的罪，只是不得不间接形成了孩子的痛苦，法院不能直接抓孩子坐牢。可是，上帝为什么要直接报应在亚当的子孙后代身上？这里面有一个我们容易忽略的道理，就是上代与后代之间的关系与不相干的人之间关系是不一样的。上代与下代之间有【包含的关系】，也就是说，父亲犯罪的时候，他的后代虽然可能还没有出生，但是，在他的犯罪里也已经有份了。我们虽然没有犯亚当吃善恶树果子的罪，但是，只要我们是亚当的后人，我们就在他里面有份与这罪。比如，亚伯拉罕向麦基洗德奉献十分之一的时候，利未虽然还没有出生，但是，因为他在亚伯拉罕腰中，也视同他向麦基洗德献了礼物。所以，前人犯罪，后人受到报应也没有不公平。 但是，上帝是非常不愿意看到恶人的后代遭到报应的，祂的心愿是盼望恶人的后代悔改，不遭报应。 【结18:14-20】他若生一个儿子，见父亲所犯的一切罪便惧怕，不照样去作。……就不因父亲的罪孽死亡，定要存活。至于他父亲。因为欺人太甚，抢夺弟兄，在本国的民中行不善，他必因自己的罪孽死亡。你们还说，儿子为何不担当父亲的罪孽呢？儿子行正直与合理的事，谨守遵行我的一切律例，他必定存活。惟有犯罪的，他必死亡。儿子必不担当父亲的罪孽，父亲也不担当儿子的罪孽。义人的善果必归自己，恶人的恶报也必归自己。 今天凡是在基督里的人，都是新造的人，【林后5:17】若有人在基督里，他就是新造的人。旧事已过，都变成新的了。咒诅祂受、祝福我享，只要在耶稣基督里，主耶稣就已经完全担当他所有的咒诅了，并不会遗留一些给神的儿女。即使在旧约，那些本该被咒诅的人，若是他们愿意归向神，他们就不再被咒诅反而成为有福的人。比如，在约书亚记里面，神吩咐约书亚要灭尽一切的迦南人，因为他们的罪恶满盈，是神所憎恶的。但是，我们却看到其中有一位**喇合，她和她的家人却蒙恩了。她蒙恩的原因不是因为她在那个城里是最好的一个大善人。相反，在那城里她或许还是一位明显不及别人的人，是个**。她蒙恩的原因只有一个——就是她信以色列的神，并且还有行为验证了她的信心是真的。本来是被咒诅的，因着信心咒诅解除了，反倒蒙大恩。连主耶稣的家谱里也提到了这个**的名字。 主耶稣的家谱里另外还记了一个女人的名字叫‘路得’。路得本是摩押女子，而摩押人也是被神咒诅的。他们就算是过了十代人，也永不可入耶和华的会。但是，就是这样的一位被咒诅的摩押人的女子，她的后代大卫不但入了耶和华的会，而且还为神预备建圣殿。是什么令她咒诅解除的呢？还是因为——她弃绝了摩押的神，转而相信了以色列的神。得1:16路得说：“……你的神就是我的神。”只要人一相信上帝，他一切都咒诅便自动解除了，因为在基督里没有咒诅。 但是，现在有不少出现偏差的教会，他们仍在宣讲基督徒也会被神咒诅的理论。他们认为基督的担当不够完全。他们不但说，犯罪会给自己带来咒诅；而且还说，你只要说了一句消极的话，就会给自己带来咒诅；还说，就算是你不犯罪，就算你在遵行神的话，可是神还会因你前面祖先犯下的罪也会咒诅在你身上。所以，他们还需要常常做破除咒诅的宣告。他们将基督徒遇到的疾病、患难、贫穷等都归到了‘因神咒诅’的范围里。这些理论不是纯正的圣经真理，而是有异教思想成分的掺杂。圣经告诉我们，耶稣基督在十字架上已经担当了我们一切的咒诅，咒诅祂受、祝福我享。在基督里，一切的咒诅自动解除。因为我们不再是神的仇敌，而是神的儿女了。神不会再将我们前面不知道哪代祖宗犯的罪，报应在我们身上。我们无需做什么消除咒诅的宣告，只要在基督里，就绝不可能被神咒诅。 注：那么，基督徒是否还要认自己祖宗所犯的罪呢？其实圣经中从来就没有一处经文是认某些教派所私自定义的‘自己祖宗的罪’。他们说，圣经中不是有这么一节经文吗【尼9:2】以色列人（人原文作种类）就与一切外邦人离绝，站着承认自己的罪恶和列祖的罪孽。这些异端、极端宗派很会偷换概念，圣经中这里承认祖宗的罪，是指笼统的整个以色列人的祖宗中的、某段时间（被掳前）的主流光景，而不是具体的你自己的祖宗的罪。虽然这二者都可以说是承认自己祖宗的罪，所以，很容易被别有用心的人偷换概念。但是其内容完全是不同的。而且认罪的目的也不同。以色列人回归故土之后，面对满目疮痍的土地，他们彻底向神悔改，承认自己的罪与列祖的罪，希望神医治这地从新眷顾这地，不是求自己的好处而且求整个国家民族的好处。和今天某些教派让人认自己祖宗的罪，其目的是为了解除所谓你的癌症、关节炎……的咒诅也完全不同。 圣经中的这种‘认自己祖宗的罪’我们每个教会其实都在如此祷告。在教会的祷告会中，一般都会有一项是为自己国家祷告的。我们自然而然就会祷告说“我们是无神论国家，我们得罪了上帝，求主赦免我们的国家”、“我们祖宗千百来拜偶像、求主赦免”、“我们的祖宗杀人流血的罪求主赦免，求主现在因我们的悔改怜悯这块土地”……等等等等。这样在神面前承认自己的罪与祖宗的罪，目的就是表明我们愿意在神面前彻底悔改的心愿，目的是求神祝福我们的同胞与祝福这块土地上生活的百姓，而不是为了医治我们身上所谓关节炎的咒诅。"
+  },
+  {
+   "itemid": 2511,
+   "title": "如何看待神的愤怒和咒诅？",
+   "hit_keywords": [
+    "咒诅"
+   ],
+   "source": "福音影视网·信仰文库",
+   "chars": 2989,
+   "body": "编者注：我们做事工，是被呼召要在别人生命中见证神恩典的作为，但我们中很多人需要重新思考一下的是，我们对神的愤怒的看法。有时候我们会把神的愤怒看作是一件尴尬的事情，努力想把神的这种态度隐藏起来。你是否曾私下担心过，神的愤怒会给信心的大家庭带来不适当的尴尬呢？我们会被诱惑，去表现得好像愤怒是神品格中的黑暗面一样。神没有黑暗面！约翰说，“神就是光，在他毫无黑暗。”（约翰一书1:5）神里面不可能有任何邪恶。神也不可能有任何不义的感觉或行为。他在每个方面都是完全圣洁的。他在所做的每件事情上都是完全良善的。他不是恶的，也不被恶试探，并且不诱惑任何人去行恶。他是完全圣洁，永远圣洁，百般圣洁。 读圣经的人都有一个感觉，就是读新约与读旧约感觉明显不同。旧约多让我们看到一个易怒、残暴、善变、难以取悦、报复心强的神的形象，经常说到神发怒、咒诅、攻击、报仇、毁灭，等等。事实上，从人起初犯罪开始，神的咒诅也随着开始了： [1]耶和华神对蛇说：“你既作了这事，就必受咒诅，比一切的牲畜野兽更甚；你必用肚子行走，终身吃土”……又对女人说：“我必多多加增你怀胎的苦楚，你生产儿女必多受苦楚”……又对亚当说：“你既听从妻子的话，吃了我所吩咐你不可吃的那树上的果子，地必为你的缘故受咒诅；你必终身劳苦，才能从地里得吃的。”（创3:14,16,17） [2]众百姓发怨言，他们的恶语达到耶和华的耳中。耶和华听见了就怒气发作，使火在他们中间焚烧，直烧到营的边界。（民11:1） [3]耶和华因你行恶离弃他，必在你手里所办的一切事上，使咒诅、扰乱、责罚临到你，直到你被毁灭，速速地灭亡。（申28:20） [4]耶和华的怒气与愤恨要向他发作，如烟冒出，将这书上所写的一切咒诅都加在他身上。（申29:20） [5]在我怒中有火烧起，直烧到极深的阴间，把地和地的出产尽都焚烧，山的根基也烧着了。（申32:2） [6]他们却不听从，不侧耳而听，竟随从自己顽梗的恶心去行，所以我使这约中一切咒诅的话临到他们身上。（耶11:8） [7]我要在怒气、忿怒和大恼恨中，用伸出来的手并大能的膀臂，亲自攻击你们（耶21:5） 以上经文只是随意选取的几个例子，类似的话在旧约圣经随处可见。所以有人说旧约的神不是真神，也有人说圣经充满暴力，等等。对此，我们基督徒该作何理解并给予答复呢？我们暂且先听听另一种声音。尽管如上令人压抑的话语随处可见，如下经文却像暗夜的星光，给人以安慰和希望： [1]耶和华在他面前宣告说：“耶和华，耶和华，是有怜悯有恩典的神，不轻易发怒，并有丰盛的慈爱和诚实。”（出34:6） [2]耶和华不轻易发怒，并有丰盛的慈爱，赦免罪孽和过犯。（民14:18） [3]主啊，你是有怜悯有恩典的神，不轻易发怒，并有丰盛的慈爱和诚实。（诗86:15） [4]他没有按我们的罪过待我们，也没有照我们的罪孽报应我们。天离地何等的高，他的慈爱向敬畏他的人也是何等的大。（诗103:10-11） [5]耶和华善待万民，他的慈悲覆庇他一切所造的。（诗145:9） 两种声音同时并存，所以人们相信对于犯罪作恶的人，神的愤怒、恼恨、咒诅就加在他身上，而对于听从神命令、遵行神旨意的人，神的慈爱、怜悯、恩典就施在他身上，并称其为神的公义。或者，当我们犯罪作恶的时候，神就发怒惩罚我们，而当我们悔改行善的时候，神就施恩怜恤我们： [1]我的怒气涨溢，顷刻之间向你掩面，却要以永远的慈爱怜恤你。（赛54:8） [2]我曾发怒击打你，现今却施恩怜恤你。（赛60:10） [3]来吧，我们归向耶和华！他撕裂我们，也必医治；他打伤我们，也必缠裹。（何6:1） [4]慈爱的人，你以慈爱待他。完全的人，你以完全待他。清洁的人，你以清洁待他。乖僻的人，你以弯曲待他。（撒下22:26-27；诗18:25-26） 或许很多人认为这是合宜的解释，相信这确是出于神的公义。但也有很多人不能接受这种所谓的公义，转而寻求更合情合理的解释。一方面，旧约着实让人看到一个易怒、残暴、善变、难以取悦、报复心强的神的形象，这是无可否认的。另一方面，他们相信，即使百姓发再多的怨言，神也不至于怒气发作，即使人们犯再大的过错，神也不至于咒诅攻击。将其简单地解释为公义，摆脱不了易怒、残忍的暴君形象。 那么，我们究竟该如何理解，才能真正令人心满意足呢？我们一开始就说到，读新约和读旧约给人明显不同的感觉和印象。虽然新约仍然有少许与旧约类似的话，而且主的一些话也遭到了误解，但总的来说，读新约是轻松的，而读旧约是令人压抑的。不管怎样，主在世间的生活让我们清楚看到神爱的形象，即使遭到不公正的对待，受尽无知、邪恶、狂妄之人的嗤笑、讥诮、谩骂、戏弄、鞭打，直到被残酷地钉在十字架上，他依然在饶恕。“父啊，赦免他们，因为他们所作的，他们不晓得。”（路23:34）这哪是一位易怒、残暴的神？哪是诅咒人、攻击人、毁灭人的神？ 新约和旧约为何有如此显著的差别？是神变了吗？当然不是！“各样美善的恩赐和各样全备的赏赐都是从上头来的，从众光之父那里降下来的，在他并没有改变，也没有转动的影儿。”（雅1:17）“耶稣基督，昨日、今日一直到永远是一样的。”（来13:8）神永不改变，但人的认知能力提高了。从旧约圣经我们不难看出，那时以色列民的信仰是非常原始愚昧的。在他们眼中，神就是这样一幅易怒、残暴、善变、难以取悦的形象。但到了新约时代，人们已经开始有能力更清楚地认识神，因为主已经将神的形象表明出来。当然，这不是说门徒的认识一下子提高了很多，事实上，他们依然有很多不能明白，正如主说：“我还有好些事要告诉你们，但你们现在担当不了。”（约16:12）主还需要继续等待，等到人类有能力接受更高的启示，那时他要引导我们进入一切的真理（约16:13）。“时候将到，我不再用比喻对你们说，乃要将父明明地告诉你们。”（约16:25） 有些人不明白，为何同是神的启示，却要受限于人的领受能力，以致不同时期的启示会显出如此显著的差异。其实这道理不难明白。神的启示是为了人得到益处，自然得根据当时人的领受能力而定。教孩子和教小学生、中学生、大学生的方法各不相同，事实上，旧约时代的以色列人在信仰上不过是个孩子。孩子在理性上尚不成熟，稍微深一点的道理他们就听不懂。听都听不懂，又如何得到益处呢？教孩子不妨用简单的故事，他们喜欢听，也能从故事中得到教训。倘若神在旧约时代赐予更高的启示，对当时的人来说，能让他们得到什么益处呢？ 这样看来，不是神怀怒、残暴、喜欢咒诅，而是人在信仰愚昧、道德低落、性情邪恶的情况下，将属于自己的恶加在了神身上。在他们看来，幸运是神的祝福和赏赐，灾难是神的咒诅和惩罚。因为在信仰上，他们无异于孩子，只有简单的思维，无法作更多的分析和思考。事实上，我们每个人都是根据自己的认知程度来看待神，在人生不同时期，我们对神会有不同程度的认识。随着我们在智慧、悟性、爱心上不断成长，神的形象也将逐渐清晰。“清心的人有福了，因为他们必得见神。”（太5:8） 从旧约易怒的神到新约“神就是爱”，这是一个质的飞跃。而且根据主的应许，当时机成熟的时候，主还要赐下更丰富、全面、深刻的启示，引我们进入一切的真理，将父明明地告诉我们。可想而知，新的启示能让我们在新约启示的基础上，更“近距离”地瞻仰神的荣美。"
+  },
+  {
+   "itemid": 3491,
+   "title": "只要祝福，不可咒诅",
+   "hit_keywords": [
+    "咒诅"
+   ],
+   "source": "福音影视网·信仰文库",
+   "chars": 2090,
+   "body": "在罗马书十二章开始就告诉我们，一个献上自己成为活祭的人该有什么生活态度。紧接着他在3-8节告诉我们，在教会里中运用恩赐的原则。更进一步在9-13节提到在神的家中应当如何彼此真诚相爱。最后进入本段经文14-21节，我们活在大部分的人都不信的时代中，如何面对敌对的环境，与他人和谐相处。保罗训诲的对像是罗马教会的弟兄姊妹，他们正面对着外在环境的逼 -/迫。罗马书写成的年代是在公元57年初，那时整体的外邦社会对基督徒是不友善的。在这种环境下，基督徒当如何面对？ 化咒诅为祝福 「14逼 -/迫你们的，要给他们祝福；只要祝福，不可咒诅。15与喜乐的人要同乐；与哀哭的人要同哭。」 本段经文提到两个命令语气的动词，祝福与咒诅。对象是逼 -/迫你们的人。保罗要求他们只要祝福、不可咒诅。这是与我们的本性相反的作法。在遭受伤害的时候，许多负面的情感会自然涌现：痛苦、无助、担忧、愤怒、惧怕、憎恨、埋怨。在这种情感的影响下，我们对于逼 -/迫我们的人，会发出咒诅，用恶毒的话语攻击、咒骂。但是保罗却要我们不但不要咒诅，反而要祝福他们。这里所有的命令句的时态都是用用现式，这种否定词加上现在式命令语气，是指对现在进行的行为作出禁止的命令。也就是说他们中可能有这种咒诅仇敌的行为发生，保罗要他们不要再继续下去，反要把咒诅的怒气转为祝福。 要实现这教训谈何容易？以恨报恨、以怨还怨，这是人之常情。要把怨恨的心压下来本身就是极为困难的事，如果还要在被欺负之后，还对欺负的人祝福。按我们的本性，就是做不到。如果照着去做，更可能还会被人笑是傻子、是懦弱。我们要知道保罗之所以这样教训他们，绝不是保罗懦弱。他自己曾经面对多少逼 -/迫、陷害，多次被苦待、几乎死亡。他仍然勇敢地走向险恶的环境，继续传扬基督的福音。他不只忍耐辱骂和逼 -/迫，还给逼 -/迫他的人祝福。保罗写道：「并且劳苦，亲手作工。被人咒骂，我们就祝福﹔被人逼 -/迫，我们就忍受。被人毁谤﹐我们就善劝。」（林前4:12-13） 他要基督徒不要咒诅、只要祝福。是出于基督对世人宽容的爱。他知道陷在罪中的人都被罪所蒙蔽，他们需要福音的拯救。在他们还没听到福音之时，因为罪性的影响对基督徒所作的逼 -/迫，是出于无知。如果以咒诅来回报，只能把自己降到与逼 -/迫的人犯一样的错误当中。我们既然不愿遭到恶待，也不该用这种方式对待别人。 保罗这里的教训与主耶稣的教训完全相合。主耶稣曾经在登山宝训中教训门徒:「你们听见有话说：『当爱你的邻舍，恨你的仇敌。』只是我告诉你们，要爱你们的仇敌，为那逼 -/迫你们的祷告。这样就可以作你们天父的儿子。」（马太5：43-44）主耶稣自己活出了他所教导的，他经过的逼 -/迫比我们遭遇的更大。但是他打不还手、骂不还口。甚至在十字架上还为害死他的人求赦免：「父啊！赦免他们。因为他们所做的他们不晓得。」这不是演戏、不是假惺惺。他已经被极大的逼 -/迫苦待，剩下最后一口气了，还有什么好虚假的。他之所以如此做，是出于何等大的怜悯与慈爱。这爱在主耶稣的心中源源不绝流出，即使受尽冤屈、忍受极端痛苦也一直不变。 我们觉得困难，是因为我么们的爱不够。除非我们有了主耶稣的生命，有主所赐给我们的圣灵在我们心中，不断涌出爱来。否则我们决不可能做到这个教训。 有一位苗族的王志明牧师，是一位为信仰殉道的仆人。他生前忠心牧养教会。在云南北部武定县洒普山地区积极传扬福音，建立教会，成为当地苗族总堂会长。解放后，外国传教士被驱逐出中国，王志明继续负责当地教会。他虽然忠于国家，但拒绝参加当地的批斗地主活动。不久，教堂被关闭，尽管聚会被禁止，他仍带领信徒秘密聚会。在当时严酷的环境下，聚会很快被取缔，王志明被逮捕。文 革开始后，1969年，包括王志明牧师在内的当地21名基督教领袖因反对信徒参加「三忠于」活动被逮捕，在狱中遭受非人的虐待。 1973年12月29日，66岁的王志明被判处死刑，在当地万人批斗会上被枪决，枪决时舌头已被刺刀绞碎。 当他被带到刑场时，面色红光，极其的喜乐；他面带微笑，面对众人。这样的一位爱主的仆人。为何能够从容就义，不对逼 -/迫的人发泄他心中的仇恨。因为他知道主的教训。主从不叫我们咒诅那些敌对我们的人，而是以祝福代替咒诅。 改变的力量不是出自从自己心中发出的咒诅，而是从神来的祝福。王志明虽然死了，害死他的四人帮在三年后倒台，七年后z /-府公开给他平反，宣布他的死是冤假错案。在英国西敏寺教堂里西边门上，矗立了十个廿世纪殉道人物的雕像，其中唯一的一位中国人就是他。 这世上还有许多像他一样在迫害的环境中从容就义的基督徒，带着平安的心接受主所预备的一切。圣经的话给我们极大的安慰：「只要祝福，不可咒诅」。求主给我们力量顺服他的命令。 【作者简介】阿斗，50岁，电机专业，罗格斯大学毕业。原为信号处理高级工程师，现已退休，全心服侍主。20岁读本科时在团契信主，一直在团契及教会带职侍奉。八年前接受神学装备，之后一直参与圣经教导的工作、担任华神地区联络人、并在多家教会讲道。作品发表于网上博客《阿斗杂记》。"
+  },
+  {
+   "itemid": 10913,
+   "title": "3、怎么样靠神的恩典来操练事工性的恩赐（指医病、赶鬼……等等)?",
+   "hit_keywords": [
+    "赶鬼"
+   ],
+   "source": "福音影视网·信仰文库",
+   "chars": 1850,
+   "body": "答：请大家注意，圣经里面“医病”列在恩赐里面，“赶鬼”却从来没有列在恩赐里面，全本圣经从来没有“赶鬼的恩赐”这句话。因为“医病是恩赐，赶鬼是权柄”。上帝给我们权柄，我们就有权柄把鬼赶出去。所以“赶鬼”不在恩赐的范围，而是在权柄的范围。那么谁有这个权柄呢？严格的说，每一个神的儿女都已经在神的国度里面有这个权柄，只是你不知道，你不察觉，也不使用这个权柄而已。我十七岁的时候，就靠着神的大能，把一些的鬼赶出去了。十七岁那一年正月的时候，我全心将一生奉献给主。其实十二时岁我奉献过，十七岁是我清楚肯定自己的奉献，随即在三月份的时候，我开始站讲台，今年三月我刚好满四十年。那年九月份发生一件事情，我去医院为一个人祷告时，我奉主的名叫撒旦离开那个人，求主洁净他，求主拯救他。我不知道，我一讲出来，神真的就赐恩给他了，在我进那个房间以前，有几十个鬼在里面，我如果知道我是不会进去了，就因为不知道，傻傻地做，神就赐福。所以许多时候你知道太多是不太好的，但是知道那不应当知道的更不好，不知道应当知道的也不好。神那时候就让我不知道，就冲进去祷告：“主啊，求你吩咐撒旦离开他，求主给他能力，与他同在……”，祷告以前他们在那里看到好多鬼，祷告之后第二天，我妈妈告诉我：“你知道吗?你昨天去的时候发生一件很大的事情。”我说：“什么事啊?”“你去以前整个病房里面都是鬼，后来他跟你祷告，祷告到一半的时候，你说奉耶稣的名，那些鬼就全部跑掉了。他说耶稣这样的一个名字，怎么有这么大的能力?”我才发觉那个权柄已经在我们身上了，我从前没有察觉。感谢主！赶鬼不是“恩赐挑旺”而是“使用权柄”的问题。 今天很多教会的毛病是什么?是因为喜欢看得见的人为的权柄，所以就混乱了。有些作执事的仗着自己有钱有势，就随便讲话。随便处理。越用属世组织上的权柄，教会就越败坏。请你注意这句话：“越用神国度里面属灵的权柄”。撒旦的工作能使教会败坏，就是这样简单。我今天强调的不是组织上的权柄，不是形式上的权柄．不是作威作福的权柄．那些我一点也不羡慕，我羡慕是的震动地狱的门，使撒旦魔鬼一切的工作没办法施行的那个权柄，那个属灵的权柄是我一生要追求的。所以你们作传道、作神学生的一生都要记得，那个属灵的权柄就是你的份量，而世界上、形式组织上的权柄不一定是你的祝福。不是说那个不必要，那个也有需要的时候，但是如果只有那个权柄却没有属灵权柄的实质来掌管的话，你的权柄就变成空头支票，那是很可怕的事情。 我年轻的时候，祷告说：“主啊，当我责备人的时候，求你使他们感受到你的审判台的威严，当我讲你的爱的时候，求主使他们感受到你的恩典直接流露出来；当我安慰人的时候．求主你使他们亲自觉得你就在他们身边。”那是我要的权柄，我年轻的时候为这些事祷告，我盼望我言语发出去，与言语中间用词相称的力量也一起发出去，那么人就得着造就了。最可怕的是台上说：“很奇妙!很奇妙!”台下确莫明其妙；上面说：“很有能力!”下面的人却很软弱、一点也没有感到有能力，那就没有意思了，对不对?所以，“与言语相称的属灵能力”要成为你事奉的权柄和你事奉的本钱，那是很要紧的。我们凭什么服事?我们只有一个血肉的身体站在各地方为主工作，我们有什么后盾呢?我们没有经济后盾，没有军事后盾，没有政治后盾，但我们有比经济、政治、权势更大的后盾—创造天地的上帝差遣我到你们中间来！那个权柄，就是耶稣说的：“因为天上地下一切的权柄都赐给我了，所以你们要去，使万民作我的门徒。”那个权柄不是指组织上的，而是属灵的。如果你己经有医病或赶鬼的经历，你要继续祷告，求主使你有对病人的爱心和真正愿意关怀别人的心志，继续为他们祷告，主会使你感觉到主的同在，主要使你在爱心帮助人的中间，感到事奉的喜乐，于是你就继续操练。 “操练恩赐”这四个字在圣经里没有出现过，“挑旺恩赐”是出现过的。圣经出现过“操练敬虔”—“要在敬虔上操练自己，操练身体益处还少，惟独操练敬虔，凡事都有益处。”(提前四8)所以你们要操练敬虔。圣经虽然没有“操练恩赐”这四个字，但是你说把恩赐“操练”起来有没有错?我觉得没有错，因为，比如说你有“口才”的恩赐，你讲话能便人得造就，那你的口才就已经圣化被主用了，如果你的动机是为了把神的真理讲清楚，你就多多地讲，这就变成操练了。 我对“宣道学”有一些疑点，我不是说不要宣道学，我是不相信去学一套宣道学的技巧就能宣道，我只相信顺服圣灵的引导，然后神把智能放在你里面，又真又活马上应用，这是神同在的宣道学，是我的看法。"
+  },
+  {
+   "itemid": 975,
+   "title": "卷一之管理喉舌的重要 九 当弃绝咒诅的言语说祝福的话",
+   "hit_keywords": [
+    "咒诅"
+   ],
+   "source": "福音影视网·信仰文库",
+   "chars": 1272,
+   "body": "\"我们用舌头颂赞那为主为父的，又用舌头咒诅那照着神的形像被造的人，颂赞和咒诅从一个口里出来，我的弟兄们，这是不应当的。泉源从一个眼里能发出甜苦两样的水么？我的弟兄们，无花果树能生橄榄么？葡萄树能结无花果么？苦水里也不能发出甜水来。”(雅三章九至十二节)。\"逼迫你们的，要给他们祝福：只要祝福，不可咒诅。”(罗十二章十四节)。 咒诅的言语是从怨恨的泉源里所发出来的一种极有毒的苦水。我们听见一个人说出咒诅的话来，便知道他的心中已经充满了怨毒恶意。假使他有机会，有权柄，必要向他所恨恶的人施行毒辣的手段，苦待杀害他所恨恶的人。无奈他得不着这种机缘，就是得着这种机会能施行他的毒手又因碍于别人的眼目，畏惧法律的制裁，不敢去作他心里所要作的。但这种怨毒恶意积于胸中终不能不寻个机会发泄，于是便说出咒诅的话来了。咒诅的言语与杀人的行为同是从怨恨的心里发出来的。不过一样是使人实际受了损害，一样是未曾实际损害别人。因为有这一点的分别，所以一个人有了杀人的行为，在法律上便成为罪犯，但说了咒诅的言语却可以不受法律的裁制。许多人看罪恶不从动机上着眼，只看结果如何，自然很容易看咒诅的话算不了什么罪。再加上受了法律的暗示，便更不以说咒诅的话为罪恶了。但在神的眼中看却绝不是这样。神看罪不只看结果，更注重它的动机。神不但看人的行为，更注重他的思想与意志。“因为耶和华不像人看人，人是看外貌，耶和华是看内心。”人看一个人行了**才是犯罪，神看一个人动了淫念就犯了**。(太五章廿七，廿八节)人看一个人戕害了别人的性命才是犯罪，神看一个人存了怨恨的心就是杀了人。(约壹三章十五节)咒诅的话既是从怨恨的心里发出来的，神便看一个说咒诅的话的人为杀人的凶犯，也要照着他的罪报应他。我们岂可不因此大受警教，完全弃绝咒诅的言语呢？ 或有人问说，“不可说咒诅的话我已经明白了。但是若有人无故加害于我，苦待我，我没有方法伸诉，也没有能力抵抗，只有咒诅他，愿神降祸在他身上。我这样咒诅他，实在是他自取其咎。这种咒诅按公道说也是他所当受的。这样作可以不可以呢？”圣经中对于这个问题已经给了我们一个很好的答案：“逼迫你们的，要给他们祝福：只要祝福，不可咒诅。”按公道说，逼迫人的实在当受咒诅。但神要他的儿女学习一样更好的功课。“以恩慈相待，存怜悯的心，彼此饶恕，正如神在基督里饶恕了你们一样。所以你们该效法神，好像蒙慈爱的儿女一样。”(弗四章卅二节；五章一节)。慈爱的神“没有按我们的罪过待我们，也没有照我们的罪恶报应我们，”，却“在基督里饶恕了我们，”“将我们的罪孽踏在脚下，又将我们的一切罪投于深海。”神没有照我们当受的咒诅咒诅我们，却使基督“为我们受了咒诅。”神不按公道咒诅我们这当受咒诅的罪人，却向我们大施怜悯，赦免我们，拯救我们，又将各样福祉加给我们。得了神这样多的恩典，我们是否应当去讲公道，咒诅那逼迫我们的人呢？绝不应当。神用恩慈待了我们这些与他为敌的人，他也要我们用恩慈去待那些与我们为敌的人，因此他借着他的仆人教训我们说“逼迫你们的，要给他们祝福：只要祝福，不可咒诅。”"
+  },
+  {
+   "itemid": 3040,
+   "title": "耶稣为什么咒诅无花果树",
+   "hit_keywords": [
+    "咒诅"
+   ],
+   "source": "福音影视网·信仰文库",
+   "chars": 1253,
+   "body": "引言 以色列有许多无花果树，在该撒利亚腓立比就有一些，为甚么耶稣咒诅无花果树？又不是收获的时候。因为耶稣见树上只有叶子而无果子，所以咒诅他。原来无花果树有个特性：有叶就有果。现在是春天，叶子小果子也小。到了夏天收获的时候，叶子大果子也很大。只有叶子而无果子，就好比虚有其表的基督徒，他爸爸是长老或执事，徒有知识而无生命的信徒，所以受主的咒诅。 事件的经过 这事件只有马太福音廿二章十八至廿二节和马可福音十一章十二至十四节有记载，两处经文大同小异，综合两段经文有下面五点： （一）第二天清早耶稣从伯大尼出来，他饿了，这一天是棕树节的第二日，是礼拜一。他饿了，这里可以看见耶稣人性的一面，他有肉体的需要和软弱，并且也贫寒，缺乏供应。 （二）「远远的看见一棵无花果树，树上有叶子，就往那里去。」（可十一13）耶稣若不晓得无花果树的特性，他不会走往无花果树，因为不是收获的时候。正因为他知道无花果树的特性，所以看见树叶而且远远的距离，看不大清楚，「就往那里去。」写得传神而且合情合理。 （三）只有叶子。耶稣走去树下当然期望有果子来解决他肚子饿的需要，竟找不着，只有叶子。无花果树与葡萄树一样，除了结果子之外，一无是处，叶子是生命的活力吸收阳光、水份和肥料，目的只有一个，要结果子。无花果树代表了宗教上的领袖，扩大为以色列民族，看来好像很兴旺，实质虚伪、装作。他们拒绝基督，敌挡福音。 （四）咒诅。咒诅是这事件的中心，主的咒诅就是审判，乃公义的，在这里没有宽恕和怜悯，不似慈爱的救赎主。是否衪一时的激动呢？不是的。在路加福音十二章六至九节不结实的无花果树的比喻只有路加福音才有，补充了咒咀无花果树的比喻。「一个人有一棵无花果树，栽在葡萄园里，他来到树前找果子，却找不着。」那人代表天父，葡萄园象征神的国，无花果树代表以色列人。「就对管园的说。」管园人就是耶稣。「看哪！我这三年来，到这无花果树前找果子，竟找不着。」两节经文重复强调找不着果子。「把他砍了罢，何必白占地土呢？！」三年是主开始工作已有三年了！犹太人不接待他，并且越来越硬心、瞎眼、嫉妒。「管园的说，主啊！今年且留着，等我......」主耶稣恳求宽容再多一年，但不到一年他便受难。当犹太人要求彼拉多把耶稣钉十字架的时候，「彼拉多在众人面前洗手，说，流这义人的血罪不在我，你们承当罢，众人都回答说，他的血归到我们和我们的子孙身上。」学者认为咒咀就在这时临到他们。 （五）信与不信。综合马太、马可、路加三卷福音书，因他们不相信，结局受咒诅灭亡，跟着这三段经文的下面都讲及信心的能力。是正面的教训，前面记载了负面的，是实地反面的教材。主耶稣曾叱责哥拉泛、伯赛大和迦百农，因为他在他们中行了许多异能，他们仍不悔改，不相信（太十一20-24），这些地方成为废墟直至今日，在和暖的春风吹拂中，废墟的石头依旧作见证，主的话语仍然在春风之中对我们说话，但有谁从那些残破的废墟中，听到主的声音呢？还是拍下了「到此一游」的照片，匆匆上车，有如过客的人生呢！ 【来源】我要祝福网"
+  },
+  {
+   "itemid": 3346,
+   "title": "挪亚为何咒诅迦南？",
+   "hit_keywords": [
+    "咒诅"
+   ],
+   "source": "福音影视网·信仰文库",
+   "chars": 1217,
+   "body": "挪亚作起农夫来，栽了一个葡萄园。他喝了园中的酒便醉了，在帐棚里赤着身子。迦南的父亲含，看见他父亲赤身，就到外边告诉他两个弟兄。于是闪和雅弗，拿件衣服搭在肩上，倒退着进去，给他父亲盖上，他们背着脸就看不见父亲的赤身。挪亚醒了酒，知道小儿子向他所作的事，就说：“迦南当受咒诅，必给他弟兄作奴仆的奴仆。”又说：“耶和华闪的上帝，是应当称颂的，愿迦南作闪的奴仆。愿上帝使雅弗扩张，使他住在闪的帐棚里，又愿迦南作他的奴仆。” ——创九：20-27 看了这段经文，许多不不解：含所犯的罪真的很大吗？竟用得着要咒诅？是的，含确实犯了很大的罪，搬弄是非的事是上帝所厌恶的。在今日的人群中，一旦有了是非事，就传说得很快，反之，那些能造就人助人为善的事，却不大有人去传讲。弟兄姊妹可要谨慎啊，不要把听到的是非事拿来传舌，这只能增加自己的罪，甚至像含一样导致严重的结局。 那么，为什么含犯罪，受咒诅的却是他的儿子迦南？挪亚为什么不咒诅含？律法不是说不可因父杀子、也不可因子杀父吗？为什么含犯罪，他儿子顶上这个罪的咒诅？有人说：是迦南首先看见了祖父赤裸着上身，然后告诉他父亲的。可是这样的说法没有圣经根据，纯粹是猜测。 这件事，我们首先得明白受咒诅是什么意义！当时挪亚的咒诅，并不使受咒诅的人本身受什么损失，而是关乎他的子孙后代。正像祝福一样，以撒对雅各的祝福、雅各对众子的祝福，都不是他们本人来承受的，而是传延至后代。这样，我们就知道了挪亚咒诅迦南的意义了：挪亚宣布审判之时，他因着爱，把咒诅的范围缩小了。 如果挪亚咒诅的是含，那么迦南同样不能幸免，因为他是含的儿子，并且是长子。挪亚咒诅了迦南，他因着爱，保护了含其他的儿子，使他们脱离咒诅。这本是上帝慈爱的体现，可是许多人不理解。今天上帝同样用这样的爱来爱我们，祂使我们足享祂的恩典。我们犯罪何其多，受到的惩罚何其少！可是这不是上帝忘记我们的罪，不是祂不知道我们的罪有多大，而是祂的慈爱，祂无条件地减免我们的处罚，为要我们更加体验祂的恩典，更懂得感恩。 这段经文另有三个需要强调的地方： 1，挪亚醉酒：挪亚是人类第一个酿酒的人，他不知道酒的烈性，以致喝醉了酒，并且赤着上身在园中躺卧。在这件事上，挪亚也有过失，这个过失导致了他的儿子含以轻泼的态度把他的丑态说出去，这也是迦南受咒诅的一个原因。 2，闪与雅弗受祝福：不要以为如果没有迦南受咒诅的事闪与雅弗就不会受祝福。祝福早晚要来到的，挪亚必须在自己离开世界之前给儿子祝福，因为他领受了上帝的福，这个福必须传给后代。如果当时没有含的轻佻，他们兄弟三人都会受到祝福；只是含犯了罪，他失去了父亲的祝福，他的两个兄弟则仍然得着祝福。在这个祝福中，闪的福分比雅弗大，因为他是长子。 3，含所犯的罪，我们可能会以为很轻，可是却是大罪。因为他不能认真对待一件严肃的事，以泼皮般的态度对待尊长，以别人的过失作笑柄。这种事社会上很多人都会犯，教会里也不例外。我们必须谨防！"
+  },
+  {
+   "itemid": 9586,
+   "title": "真道百问：耶稣竟然为我们成了“咒诅”？！",
+   "hit_keywords": [
+    "咒诅"
+   ],
+   "source": "福音影视网·信仰文库",
+   "chars": 489,
+   "body": "理解耶稣在十字架上大声呼喊的关键在于使徒保罗写给加拉太教会的那句话，“基督既为我们受了咒诅（‘受’原文作‘成’），就赎出我们脱离律法的咒诅，因为经上记着：‘凡挂在木头上都是被咒诅的。’”（加3:13） 被咒诅意味着从神的面前被驱逐，被拉到营外，与上帝的祝福完全断绝。在十字架上，耶稣承受了咒诅。犹太民族违背了与上帝之间的约定，应该受到咒诅本应是他们。但是，耶稣代替犹太民族，将他们本应受到的咒诅彻彻底底放在了自己的身上。作为神的羔羊，背负世人罪孽的那位，耶稣在上帝面前彻底地被弃绝。 在十字架上，耶稣代表我们被上帝遗弃，上帝不再看顾祂，并且撤去祂所有的祝福，断绝祂一切的支持，挪去祂全部的恩典，粉碎祂任何的平安。 上帝完全圣洁，容不得一点点罪恶。当祂的独生子被挂在十字架上的时候，上帝不仅转身不再顾念祂，并且将咒诅加在祂的身上，将祂下入地狱的深坑之中。这就是圣子的“堕入地狱”。在这里，神的忿怒加在祂的身上；在这时，耶稣大声喊叫是因为祂承受了上帝的咒诅。这一切，都是为了我们。 让我们一起反省，耶稣在各各他山上为我们做了什么。让我们向上帝的羔羊献上感恩，因为祂担当了我们的罪孽。"
+  },
+  {
+   "itemid": 9613,
+   "title": "复活节50问：耶稣为什么咒诅无花果树？",
+   "hit_keywords": [
+    "咒诅"
+   ],
+   "source": "福音影视网·信仰文库",
+   "chars": 486,
+   "body": "无花果树就是要结果子的。 这非常简单，真的。我们种苹果树，因为想收获苹果，种桃树，想收获桃子，种橘子树，想收获橘子，种无花果树，想收获无花果。我们不妨思考下有不结果子的好苹果树吗？你最好把它砍掉了，或者就像耶稣对待无花果树那样，来咒诅它。 耶稣是怎么知道这个无花果树是不结果的呢？因为无花果树的叶子和果子通常是同时出现的，如果一颗无花果树长满了叶子，却不见果子，很明显，它是不结果子的无花果树。 下面的三个见解会让我们更好的理解这个故事。一、在旧约，无花果树象征着以色列国家（耶8:13;何9:10）。二、我们注意到，咒诅无花果树发生在耶稣受难周的周一，也就是钉十字架的前四天。三、这个故事紧挨着被安排在耶稣洁净圣殿之后（太21:12-17）。做买卖之人将父的殿变成了贼窝。他们兑换银钱和卖动物给从远方来献祭的朝圣者。他们很狡猾的利用这种策略，赚取很高的利润，狠狠地宰朝圣者一笔。这情景让耶稣大为生气，因为这殿本应该是万民祷告的殿。 通过咒诅无花果树的方式，耶稣要表达的是，整个国家灵性上变得非常贫瘠。他们有敬虔的外貌，却背了敬虔的实意。他们嘴唇上尊敬上帝，心却远离上帝。"
   }
  ]
 }
