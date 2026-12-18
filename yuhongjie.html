@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>于宏洁专栏 · 福音爬取站</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:12px 12px 190px;background:#f7f5f0;color:#222}
+header{position:sticky;top:0;background:#f7f5f0;padding:8px 0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:1.3em;margin:4px 0}.card{background:#fff;border-radius:12px;padding:14px;margin:12px 0;box-shadow:0 1px 4px #0002}
+button{background:#8a3324;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:1em;cursor:pointer}
+button.ghost{background:#eee;color:#222}input,select{font-size:1em;padding:10px;border-radius:8px;border:1px solid #bbb}
+#searchRow{display:flex;gap:8px}#searchRow input{flex:1;min-width:0}
+video{width:100%;max-height:55vh;background:#000;border-radius:12px}audio{width:100%}
+.ep{padding:8px;border-bottom:1px solid #eee;cursor:pointer}.ep.cur{background:#fdeeda;font-weight:bold}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:8px;z-index:9999}
+#bar .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#bar button{padding:12px 2px;font-size:.92em;white-space:nowrap;overflow:hidden}
+#prog{text-align:center;font-size:.85em;margin-bottom:6px}.pbar{height:6px;background:#eee;border-radius:3px}.pbar i{display:block;height:100%;background:#8a3324;border-radius:3px}
+.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0;flex-wrap:wrap}
+footer{color:#888;font-size:12px;text-align:center;margin-top:24px}.tag{background:#fdeeda;border-radius:6px;padding:2px 8px;font-size:.85em}
+img.thumb{width:100%;max-height:180px;object-fit:cover;border-radius:10px}
+.ctrls{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+</style></head><body>
+<header><h1>于宏洁专栏</h1><div>
+<select id="fontSel" aria-label="字体大小"><option value="16">字 小</option><option value="19" selected>字 大</option><option value="23">字 特大</option></select>
+<button id="topBtn">↑ TOP</button></div></header>
+<p><a href="./">← 回福音爬取站</a></p>
+<div class="card" id="speakerCard">加载中…</div>
+
+<div class="card"><div id="searchRow">
+<input id="kw" placeholder="只搜于宏洁的讲道，如：祷告 / 诗篇 / 十字架" aria-label="搜索词"><button id="searchBtn">搜索</button>
+<button class="ghost" id="clearBtn">全部</button></div>
+<p><span class="tag">只搜于宏洁讲道</span> 搜索范围只限本专栏合集与分集标题，不搜其他讲员。</p>
+<div id="searchMsg"></div></div>
+
+<div class="card"><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
+<video id="playerV" controls playsinline referrerpolicy="no-referrer" style="display:none"></video>
+<div class="ctrls"><button id="listenAlbumBtn">🎧 听合集</button><button id="modeBtn">视频</button>
+<button class="ghost" id="nextSegBtn">下一段</button><button class="ghost" id="nextHitBtn">下一个命中</button>
+<button class="ghost" id="nextLessonBtn">下一课</button>
+<span class="tag">默认音频播放，点「视频」切同集视频，再点切回音频；播完自动连续播放下一个命中</span></div>
+<div id="now">尚未播放。点合集「🎧 听合集」开始连续播放（默认音频）。</div></div>
+
+<h2>全部讲道合集</h2><div id="albums"></div>
+<div class="pager" id="albumPager"></div>
+
+<h2>播放列表</h2><div id="playlist"></div>
+<div class="pager" id="plPager"></div>
+
+<footer>本页内容整理自合法公开来源，版权归原作者及原媒体所有；本站仅整理展示获准使用的内容，准确性与可用性以原始来源为准，不代表原始发布者立场。如有侵权请联系删除。</footer>
+
+<div id="bar"><div id="prog"></div><div class="pbar"><i id="pbarFill" style="width:0%"></i></div>
+<div class="keys">
+<button id="resumeBtn">回到进度</button><button id="watchedBtn">常驻已看</button>
+<button id="playBtn">▶ 播放</button><button id="bottomBtn">底部↓</button>
+</div></div>
+
+<script>
+let M=null,V=[],cur={album:-1,ep:-1},albumPage=1,plPage=1;const PER=5;
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('gospel-yu-'+k))??d}catch(e){return d}},
+ set(k,v){localStorage.setItem('gospel-yu-'+k,JSON.stringify(v))}};
+let playlist=store.get('playlist',[]),watched=store.get('watched',{}),bp=store.get('bp',null);
+document.body.style.fontSize=store.get('font',19)+'px';$('fontSel').value=store.get('font',19);
+$('fontSel').onchange=e=>{document.body.style.fontSize=e.target.value+'px';store.set('font',+e.target.value)};
+$('topBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$('bottomBtn').onclick=()=>scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+const esc=t=>(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function pager(el,page,total,fn){const pages=Math.max(1,Math.ceil(total/PER));
+ el.innerHTML=`<button class="ghost" ${page<=1?'disabled':''} data-p="${page-1}">上一页</button>
+ <span>第 ${page}/${pages} 页</span><input type="number" min="1" max="${pages}" value="${page}" style="width:64px">
+ <button class="ghost" data-go>跳转</button><button class="ghost" ${page>=pages?'disabled':''} data-p="${page+1}">下一页</button>`;
+ el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>fn(+b.dataset.p));
+ el.querySelector('[data-go]').onclick=()=>fn(Math.min(pages,Math.max(1,+el.querySelector('input').value||1)));}
+
+function applySearch(){const kw=$('kw').value.trim();
+ if(!kw){V=M.albums.map(a=>({a,eps:a.episodes}));
+  $('searchMsg').innerHTML=`全部于宏洁讲道：${M.album_count} 合集 · ${M.episode_count} 集（年度讲道集已剔除他人 ${M.excluded_other_speaker} 集）。`;}
+ else{V=[];
+  for(const a of M.albums){const hitEps=a.episodes.filter(e=>e.title.includes(kw));
+   if(hitEps.length)V.push({a,eps:hitEps});
+   else if(a.title.includes(kw)||(a.intro||'').includes(kw))V.push({a,eps:a.episodes});}
+  const n=V.reduce((t,x)=>t+x.eps.length,0);
+  $('searchMsg').innerHTML=`「${esc(kw)}」在于宏洁讲道中命中 ${V.length} 合集 · ${n} 集。点「下一个命中」按顺序逐条听。`;}
+ albumPage=1;renderAlbums();}
+function renderAlbums(){const s=(albumPage-1)*PER;
+ $('albums').innerHTML=V.slice(s,s+PER).map((x,ii)=>{const i=s+ii,a=x.a;return `<div class="card" id="album-${i}">
+ ${a.thumb?`<img class="thumb" src="${a.thumb}" alt="">`:''}
+ <h3>${esc(a.title)}</h3><p>讲员：${esc(a.speaker)} · 来源机构：${esc(a.source)} · ${esc(a.language)}<br>
+ 本专栏收 ${x.eps.length} 集${a.excluded_other_speaker?`（原合集 ${a.total_episodes} 集，剔除他人 ${a.excluded_other_speaker} 集）`:''}</p>
+ <p>${esc(a.intro||'')}</p>
+ <button onclick="playAlbum(${i},0)">🎧 听合集</button>
+ <button class="ghost" onclick="addPlaylist(${i})">${playlist.includes(a.movid)?'已在播放列表':'加入播放列表'}</button>
+ <details ${cur.album===i?'open':''}><summary>分集列表（${x.eps.length} 集，点集播放）</summary>
+ ${x.eps.map((e,j)=>`<div class="ep ${cur.album===i&&cur.ep===j?'cur':''}" onclick="playAlbum(${i},${j})">
+ ${watched[a.movid+'-'+e.urlid]?'✓ ':''}${esc(e.title)}</div>`).join('')}</details>
+ </div>`}).join('')||'<p>无结果，只搜于宏洁讲道。</p>';
+ pager($('albumPager'),albumPage,V.length,p=>{albumPage=p;renderAlbums()});renderProg();}
+function renderPlaylist(){playlist=playlist.filter(mv=>M.albums.some(a=>a.movid===mv));const s=(plPage-1)*PER;
+ $('playlist').innerHTML=playlist.length?playlist.slice(s,s+PER).map((mv,ii)=>{const i=s+ii;
+  const a=M.albums.find(x=>x.movid===mv);
+  return `<div class="card"><b>${esc(a.title)}</b>（${esc(a.speaker)}）
+  <button onclick="playMovid(${mv})">🎧 听合集</button>
+  <button class="ghost" onclick="movePl(${i},-1)">↑</button><button class="ghost" onclick="movePl(${i},1)">↓</button>
+  <button class="ghost" onclick="removePl(${i})">移除</button></div>`}).join(''):'<p>播放列表为空，点合集「加入播放列表」。</p>';
+ pager($('plPager'),plPage,playlist.length,p=>{plPage=p;renderPlaylist()});}
+function addPlaylist(i){const mv=V[i].a.movid;if(!playlist.includes(mv)){playlist.push(mv);store.set('playlist',playlist)}renderAlbums();renderPlaylist()}
+function removePl(i){playlist.splice(i,1);store.set('playlist',playlist);renderAlbums();renderPlaylist()}
+function movePl(i,d){const j=i+d;if(j<0||j>=playlist.length)return;[playlist[i],playlist[j]]=[playlist[j],playlist[i]];store.set('playlist',playlist);renderPlaylist()}
+function playMovid(mv){let i=V.findIndex(x=>x.a.movid===mv);
+ if(i<0){$('kw').value='';applySearch();i=V.findIndex(x=>x.a.movid===mv);}
+ if(i>=0)playAlbum(i,0);}
+
+let hls=null,mode='audio',navLock=0;
+const activeEl=()=>mode==='audio'?$('playerA'):$('playerV');
+async function freshUrl(a,e){
+ try{const t=mode==='audio'?4:3;
+  const r=await fetch(`https://service.sanmanuela.net/api/tv.movie/url?movid=${a.movid}&urlid=${e.urlid}&type=${t}`);
+  const d=await r.json();const u=d&&d.data&&d.data.url;
+  if(u)return encodeURI(u);}catch(err){}
+ return '';}
+async function playAlbum(ai,ei,seek=0,autoplay=true){const x=V[ai];if(!x||!x.eps[ei])return;
+ cur={album:ai,ep:ei};const a=x.a,e=x.eps[ei];
+ albumPage=Math.floor(ai/PER)+1;
+ $('now').textContent=`正在播放（${mode==='audio'?'音频':'视频'}）：${a.title} · ${e.title}（第${ei+1}/${x.eps.length}集）`;
+ const v=activeEl(),other=mode==='audio'?$('playerV'):$('playerA');
+ other.pause();$('playerA').style.display=mode==='audio'?'':'none';
+ $('playerV').style.display=mode==='video'?'':'none';
+ $('modeBtn').textContent=mode==='audio'?'视频':'音频';
+ const url=await freshUrl(a,e);
+ if(!url){$('now').textContent+='（取播放链失败，请点「下一个命中」或重试）';return;}
+ if(hls){hls.destroy();hls=null}
+ if(mode==='video'&&url.includes('.m3u8')&&!v.canPlayType('application/vnd.apple.mpegurl')
+    &&window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(url);hls.attachMedia(v);
+  hls.on(Hls.Events.ERROR,(ev,d)=>{if(d.fatal)$('now').textContent+='（视频播放受限，可切回音频）'})}
+ else v.src=url;
+ v.playbackRate=1;v.muted=false;v.volume=1;
+ if(seek)v.addEventListener('loadedmetadata',()=>{try{v.currentTime=seek}catch(err){}},{once:true});
+ if(autoplay)v.play().catch(err=>{$('now').textContent+='（未能自动出声：'+err.name+'，请点底部「▶ 播放」）'});
+ bp={movid:a.movid,urlid:e.urlid,time:seek};store.set('bp',bp);
+ renderAlbums();updateResume();}
+$('modeBtn').onclick=()=>{
+ const v=activeEl(),t=v.currentTime||0,wasPlaying=!v.paused&&cur.album>=0;
+ mode=mode==='audio'?'video':'audio';
+ if(cur.album>=0)playAlbum(cur.album,cur.ep,t,wasPlaying);
+ else{$('playerA').style.display=mode==='audio'?'':'none';
+  $('playerV').style.display=mode==='video'?'':'none';
+  $('modeBtn').textContent=mode==='audio'?'视频':'音频';
+  $('now').textContent=mode==='audio'?'已切回音频（默认）。点合集「🎧 听合集」播放。':'已切到视频。点合集「🎧 听合集」播放。'}};
+
+/* 命中队列 = 当前搜索视图 V 按原始顺序展开；手动与自动共用同一索引 */
+function queuePos(){let n=0;for(let i=0;i<cur.album;i++)n+=V[i].eps.length;return n+cur.ep;}
+function queueTotal(){return V.reduce((t,x)=>t+x.eps.length,0);}
+function playQueueIndex(n){for(let i=0;i<V.length;i++){if(n<V[i].eps.length)return playAlbum(i,n);n-=V[i].eps.length;}
+ $('now').textContent='没有下一个命中，全部命中内容已播放完毕。';bp=null;store.set('bp',null);updateResume();}
+function guard(){const t=Date.now();if(t-navLock<600)return true;navLock=t;return false;}
+function markWatched(){const x=V[cur.album];if(x&&x.eps[cur.ep]){
+ watched[x.a.movid+'-'+x.eps[cur.ep].urlid]=1;store.set('watched',watched);}}
+$('nextSegBtn').onclick=()=>{if(guard()||cur.album<0)return;const x=V[cur.album];
+ if(cur.ep+1<x.eps.length)playAlbum(cur.album,cur.ep+1);
+ else $('now').textContent='本合集已播放完毕。';};
+$('nextHitBtn').onclick=()=>{if(guard())return;
+ if(cur.album<0)return playQueueIndex(0);
+ activeEl().pause();playQueueIndex(queuePos()+1);};
+$('nextLessonBtn').onclick=()=>{if(guard())return;
+ if(cur.album<0)return playQueueIndex(0);
+ if(cur.album+1<V.length){activeEl().pause();playAlbum(cur.album+1,0);}
+ else $('now').textContent='没有更多合集。';};
+function autoNext(){markWatched();playQueueIndex(queuePos()+1);}
+$('playerA').addEventListener('ended',autoNext);
+$('playerV').addEventListener('ended',autoNext);
+let lastSave=0;['playerA','playerV'].forEach(id=>$(id).addEventListener('timeupdate',e=>{const t=Date.now();
+ if(t-lastSave>3000&&cur.album>=0){lastSave=t;
+  bp={movid:V[cur.album].a.movid,urlid:V[cur.album].eps[cur.ep].urlid,time:e.target.currentTime};
+  store.set('bp',bp);updateResume()}}));
+function updateResume(){$('resumeBtn').textContent=!bp?'回到进度':
+ `回到进度 ${bp.movid===undefined?'':''}${cur.album>=0?(cur.album+1)+'·'+(cur.ep+1):''}`;}
+$('resumeBtn').onclick=()=>{if(bp){let ai=V.findIndex(x=>x.a.movid===bp.movid);
+  if(ai<0){$('kw').value='';applySearch();ai=V.findIndex(x=>x.a.movid===bp.movid);}
+  if(ai>=0){let ei=V[ai].eps.findIndex(e=>e.urlid===bp.urlid);if(ei<0)ei=0;
+   return playAlbum(ai,ei,bp.time||0);}}
+ if(V.length)playAlbum(0,0);};
+$('listenAlbumBtn').onclick=()=>{const ai=cur.album>=0?cur.album:0;const x=V[ai];if(!x)return;
+ let ei=x.eps.findIndex(e=>!watched[x.a.movid+'-'+e.urlid]);if(ei<0)ei=0;
+ playAlbum(ai,ei);};
+$('watchedBtn').onclick=()=>{if(cur.album>=0){markWatched();playQueueIndex(queuePos()+1);}};
+$('playBtn').onclick=()=>{const v=activeEl();if(!v.src&&bp)return $('resumeBtn').onclick();
+ v.paused?v.play():v.pause();};
+['playerA','playerV'].forEach(id=>{$(id).addEventListener('play',()=>$('playBtn').textContent='⏸ 暂停');
+ $(id).addEventListener('pause',()=>$('playBtn').textContent='▶ 播放');
+ $(id).addEventListener('error',()=>{const v=$(id);if(v.src)$('now').textContent+='（加载失败 code='+(v.error?v.error.code:'?')+'，请点底部播放键重试或换一集）'},true);});
+function renderProg(){if(!M)return;let total=0,done=0;
+ M.albums.forEach(a=>a.episodes.forEach(e=>{total++;if(watched[a.movid+'-'+e.urlid])done++;}));
+ const pct=total?Math.round(done/total*100):0;
+ $('prog').textContent=`已播完 ${done}/${total} 集 · ${pct}% · 还剩 ${total-done} 集`;
+ $('pbarFill').style.width=pct+'%';}
+$('searchBtn').onclick=applySearch;
+$('kw').addEventListener('keydown',e=>{if(e.key==='Enter')applySearch();});
+$('clearBtn').onclick=()=>{$('kw').value='';applySearch();};
+fetch('yuhongjie-manifest.json').then(r=>r.json()).then(m=>{M=m;
+ $('speakerCard').innerHTML=`<h2>${esc(M.speaker.name)}牧师</h2>
+ ${M.speaker.thumb?`<img class="thumb" src="${M.speaker.thumb}" alt="">`:''}
+ <p>${esc(M.speaker.intro)}</p>
+ <p><span class="tag">福音TV讲员库</span> 全部讲道 ${M.album_count} 合集 · ${M.episode_count} 集，默认音频，点视频按钮切换。</p>`;
+ applySearch();renderPlaylist();updateResume();});
+</script></body></html>
