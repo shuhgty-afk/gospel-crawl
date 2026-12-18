@@ -9,7 +9,7 @@ h1{font-size:1.3em;margin:4px 0}.card{background:#fff;border-radius:12px;padding
 button{background:#8a3324;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:1em;cursor:pointer}
 button.ghost{background:#eee;color:#222}input,select{font-size:1em;padding:10px;border-radius:8px;border:1px solid #bbb}
 #searchRow{display:flex;gap:8px}#searchRow input{flex:1;min-width:0}
-video{width:100%;max-height:55vh;background:#000;border-radius:12px}
+video{width:100%;max-height:55vh;background:#000;border-radius:12px}audio{width:100%}
 .ep{padding:8px;border-bottom:1px solid #eee;cursor:pointer}.ep.cur{background:#fdeeda;font-weight:bold}
 #bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:8px;z-index:9999}
 #bar .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#bar button{padding:12px 2px;font-size:.92em;white-space:nowrap;overflow:hidden}
@@ -27,8 +27,10 @@ img.thumb{width:100%;max-height:180px;object-fit:cover;border-radius:10px}
 <p><span class="tag">福音TV站内搜索（非AI）</span> 输入搜索词触发采集/搜索流程；样板预置「咒术」，可换词。静态样板内搜索已采集数据，新词记录为待采集任务。</p>
 <div id="searchMsg"></div></div>
 
-<div class="card"><video id="player" controls playsinline></video>
-<div id="now">尚未播放。点合集「一键听合集」开始连续播放。</div></div>
+<div class="card"><audio id="playerA" controls preload="metadata"></audio>
+<video id="playerV" controls playsinline style="display:none"></video>
+<div style="margin:8px 0"><button id="modeBtn">视频</button> <span class="tag">默认音频播放，点「视频」切同集视频，再点切回音频</span></div>
+<div id="now">尚未播放。点合集「一键听合集」开始连续播放（默认音频）。</div></div>
 
 <h2>专辑合集</h2><div id="albums"></div>
 <div class="pager" id="albumPager"></div>
@@ -58,7 +60,7 @@ document.body.style.fontSize=store.get('font',19)+'px';$('fontSel').value=store.
 $('fontSel').onchange=e=>{document.body.style.fontSize=e.target.value+'px';store.set('font',+e.target.value)};
 $('topBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 $('bottomBtn').onclick=()=>scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
-$('fullBtn').onclick=()=>{const el=document.querySelector('.card video')?.closest('.card');el&&el.scrollIntoView({behavior:'smooth'})};
+$('fullBtn').onclick=()=>{const el=$('playerA').closest('.card');el&&el.scrollIntoView({behavior:'smooth'})};
 
 function pager(el,page,total,fn){const pages=Math.max(1,Math.ceil(total/PER));
  el.innerHTML=`<button class="ghost" ${page<=1?'disabled':''} data-p="${page-1}">上一页</button>
@@ -87,17 +89,38 @@ function renderPlaylist(){const s=(plPage-1)*PER;
 function addPlaylist(i){if(!playlist.includes(i)){playlist.push(i);store.set('playlist',playlist)}renderAlbums();renderPlaylist()}
 function removePl(i){playlist.splice(i,1);store.set('playlist',playlist);renderAlbums();renderPlaylist()}
 function movePl(i,d){const j=i+d;if(j<0||j>=playlist.length)return;[playlist[i],playlist[j]]=[playlist[j],playlist[i]];store.set('playlist',playlist);renderPlaylist()}
-let hls=null;
-function playAlbum(ai,ei,seek=0){cur={album:ai,ep:ei};const a=M.albums[ai],e=a.sample_episodes[ei];if(!e)return;
- const v=$('player');$('now').textContent=`正在播放：${a.title} · ${e.title}`;
+let hls=null,mode='audio'; // 默认音频；点「视频」切视频，再点切回音频
+const activeEl=()=>mode==='audio'?$('playerA'):$('playerV');
+async function freshUrl(a,e){ // 播放时实时取新签名链（接口CORS:*），失败用manifest兜底链
+ try{const t=mode==='audio'?2:1;
+  const r=await fetch(`https://service.sanmanuela.net/api/tv.movie/url?movid=${a.movid}&urlid=${e.urlid}&type=${t}`);
+  const d=await r.json();const u=d&&d.data&&d.data.url;
+  if(u)return encodeURI(u);}catch(err){}
+ return mode==='audio'?(e.audio_url||e.stream):e.stream;}
+async function playAlbum(ai,ei,seek=0,autoplay=true){cur={album:ai,ep:ei};const a=M.albums[ai],e=a.sample_episodes[ei];if(!e)return;
+ $('now').textContent=`正在播放（${mode==='audio'?'音频':'视频'}）：${a.title} · ${e.title}`;
+ const v=activeEl(),other=mode==='audio'?$('playerV'):$('playerA');
+ other.pause();$('playerA').style.display=mode==='audio'?'':'none';
+ $('playerV').style.display=mode==='video'?'':'none';
+ $('modeBtn').textContent=mode==='audio'?'视频':'音频';
+ const url=await freshUrl(a,e);
  if(hls){hls.destroy();hls=null}
- if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=e.stream}
- else if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(e.stream);hls.attachMedia(v);
-  hls.on(Hls.Events.ERROR,(ev,d)=>{if(d.fatal)$('now').textContent+='（播放受限：签名流跨域/已过期，需刷新采集或服务端代理）'})}
- else v.src=e.stream;
- v.playbackRate=1;v.play().catch(()=>{});
- if(seek)v.addEventListener('loadedmetadata',()=>v.currentTime=seek,{once:true});
+ if(mode==='video'&&url.includes('.m3u8')&&!v.canPlayType('application/vnd.apple.mpegurl')
+    &&window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(url);hls.attachMedia(v);
+  hls.on(Hls.Events.ERROR,(ev,d)=>{if(d.fatal)$('now').textContent+='（视频播放受限：签名流跨域/已过期，可切回音频）'})}
+ else v.src=url;
+ v.playbackRate=1;
+ if(seek)v.addEventListener('loadedmetadata',()=>{try{v.currentTime=seek}catch(err){}},{once:true});
+ if(autoplay)v.play().catch(()=>{});
  bp={album:ai,ep:ei,time:seek};store.set('bp',bp);renderAlbums();updateResume();}
+$('modeBtn').onclick=()=>{ // 同集切换音/视频，尽量保留进度与播放状态
+ const v=activeEl(),t=v.currentTime||0,wasPlaying=!v.paused&&cur.album>=0;
+ mode=mode==='audio'?'video':'audio';
+ if(cur.album>=0)playAlbum(cur.album,cur.ep,t,wasPlaying);
+ else{$('playerA').style.display=mode==='audio'?'':'none';
+  $('playerV').style.display=mode==='video'?'':'none';
+  $('modeBtn').textContent=mode==='audio'?'视频':'音频';
+  $('now').textContent=mode==='audio'?'已切回音频（默认）。点合集「一键听合集」播放。':'已切到视频。点合集「一键听合集」播放。'}};
 function nextEp(mark){const a=M.albums[cur.album];if(!a)return;
  if(mark){watched[a.movid+'-'+a.sample_episodes[cur.ep].urlid]=1;store.set('watched',watched)}
  if(cur.ep+1<a.sample_episodes.length)return playAlbum(cur.album,cur.ep+1);
@@ -106,16 +129,16 @@ function nextEp(mark){const a=M.albums[cur.album];if(!a)return;
   const j=na.sample_episodes.findIndex(e=>!watched[na.movid+'-'+e.urlid]);
   if(j>=0)return playAlbum(order[k],j);}
  $('now').textContent='已全部播完，不重播不回绕。';bp=null;store.set('bp',null);renderAlbums();}
-$('player').addEventListener('ended',()=>nextEp(true));
-let lastSave=0;$('player').addEventListener('timeupdate',e=>{const t=Date.now();
- if(t-lastSave>3000&&cur.album>=0){lastSave=t;bp={album:cur.album,ep:cur.ep,time:e.target.currentTime};store.set('bp',bp);updateResume()}});
+['playerA','playerV'].forEach(id=>$(id).addEventListener('ended',()=>nextEp(true)));
+let lastSave=0;['playerA','playerV'].forEach(id=>$(id).addEventListener('timeupdate',e=>{const t=Date.now();
+ if(t-lastSave>3000&&cur.album>=0){lastSave=t;bp={album:cur.album,ep:cur.ep,time:e.target.currentTime};store.set('bp',bp);updateResume()}}));
 function updateResume(){$('resumeBtn').textContent=bp?`回到进度 ${bp.album+1}·${bp.ep+1}`:'回到进度'}
 $('resumeBtn').onclick=()=>{if(bp)playAlbum(bp.album,bp.ep,bp.time||0);else if(M.albums.length)playAlbum(0,0)};
 $('watchedBtn').onclick=()=>{if(cur.album>=0)nextEp(true)};
-$('playBtn').onclick=()=>{const v=$('player');if(!v.src&&bp)return $('resumeBtn').onclick();
+$('playBtn').onclick=()=>{const v=activeEl();if(!v.src&&bp)return $('resumeBtn').onclick();
  v.paused?v.play():v.pause()};
-$('player').addEventListener('play',()=>$('playBtn').textContent='⏸ 暂停');
-$('player').addEventListener('pause',()=>$('playBtn').textContent='▶ 播放');
+['playerA','playerV'].forEach(id=>{$(id).addEventListener('play',()=>$('playBtn').textContent='⏸ 暂停');
+ $(id).addEventListener('pause',()=>$('playBtn').textContent='▶ 播放')});
 function renderProg(){if(!M)return;let total=0,done=0;
  M.albums.forEach(a=>a.sample_episodes.forEach(e=>{total++;if(watched[a.movid+'-'+e.urlid])done++}));
  const pct=total?Math.round(done/total*100):0;
