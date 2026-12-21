@@ -64,13 +64,18 @@ body.home #srcInfo{display:none!important}
 .hitFloat button{padding:8px 12px;border-radius:999px;min-height:40px}
 .hitFloat span{font-size:.9em;min-width:64px;text-align:center}
 .hit-ctx{border-top:1px dashed #e5d9c8;padding:6px 0}
+.searchProg{display:none;background:#fdf6ec;border:1px solid #e8d5b5;border-radius:10px;padding:10px 12px;margin:10px 0;line-height:1.7}
+.searchProg .sp-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.searchProg .sp-bar{height:10px;background:#eee;border-radius:5px;overflow:hidden;margin:6px 0}
+.searchProg .sp-bar i{display:block;height:100%;background:#8a3324;transition:width .25s}
+.searchProg .sp-log{color:#555;font-size:.9em;white-space:pre-line}
 </style></head><body><a class="homeFloat" href="index.html" aria-label="⌂ 回主页">⌂ 回主页</a>
 <header><h1>短篇集</h1><div>
 <select id="fontSel"><option value="16">字 小</option><option value="19" selected>字 大</option><option value="23">字 特大</option></select>
 <button id="topBtn">↑ TOP</button></div></header>
 <div class="card" style="display:flex;gap:8px;flex-wrap:wrap"><a href="yuhongjie.html" style="background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">于宏洁专栏</a><a href="syllabus.html" style="background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">课表</a><a href="#readingSection" style="background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">阅读栏目</a></div>
 <div class="card"><div id="searchRow"><input id="kw" value="祷告"><button id="searchBtn">搜索</button></div><div class="hist" id="mainHist"></div>
-<div class="resultMode" role="group" aria-label="搜索结果显示方式"><span>搜索范围：</span><button type="button" data-rmode="all" onclick="setResultMode('all')">标题+正文</button><button type="button" data-rmode="title" onclick="setResultMode('title')">仅标题</button><button type="button" data-rmode="body" onclick="setResultMode('body')">仅正文</button></div><div id="searchMsg"></div><div id="gsReport"></div><div id="hits"></div><div class="pager" id="hitPager"></div></div>
+<div class="resultMode" role="group" aria-label="搜索结果显示方式"><span>搜索范围：</span><button type="button" data-rmode="all" onclick="setResultMode('all')">标题+正文</button><button type="button" data-rmode="title" onclick="setResultMode('title')">仅标题</button><button type="button" data-rmode="body" onclick="setResultMode('body')">仅正文</button></div><div id="searchMsg"></div><div id="searchProg" class="searchProg" aria-live="polite"></div><div id="gsReport"></div><div id="hits"></div><div class="pager" id="hitPager"></div></div>
 <div class="card" id="playerCard"><div id="srcInfo" class="srcInfo" style="display:none"></div><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
 <video id="playerV" controls playsinline preload="metadata" referrerpolicy="no-referrer" style="display:none"></video>
 <div class="navgroup"><div class="btngrid"><button id="listenAlbumBtn">🎧 听合集</button><button id="modeBtn" style="display:none">视频</button><button id="prevSegBtn">上一段</button><button id="nextSegBtn">下一段</button><button id="nextHitBtn">下一个命中</button><button id="nextLessonBtn">下一课</button></div></div>
@@ -722,10 +727,12 @@ function bsParseShard(buf,key){const u=new Uint8Array(buf),dv=new DataView(buf);
 async function bsPostings(kind,key){const meta=await bsLoadMeta(kind);const sn=bsFnv(key)%meta.shards;const ck=kind+'-'+sn;
  if(!bsShardCache[ck])bsShardCache[ck]=fetch('bodysearch/'+kind+'-idx-'+sn+'.json').then(r=>{if(!r.ok)throw new Error('正文索引分片 '+r.status);return r.arrayBuffer()});
  return bsParseShard(await bsShardCache[ck],key)}
-async function bsSearch(kind,terms){let result=null;
+async function bsSearch(kind,terms,onProg){let result=null;
+ const allKeys=terms.flatMap(term=>term.length===1?[term]:Array.from({length:term.length-1},(_,i)=>term.slice(i,i+2)));
+ let shardDone=0;const shardTotal=allKeys.length;
  for(const term of terms){
   const keys=term.length===1?[term]:Array.from({length:term.length-1},(_,i)=>term.slice(i,i+2));
-  const lists=await Promise.all(keys.map(k=>bsPostings(kind,k)));
+  const lists=await Promise.all(keys.map(async k=>{const r=await bsPostings(kind,k);shardDone++;if(onProg)onProg(shardDone,shardTotal,k);return r}));
   let set=new Set(lists[0]||[]);
   for(const l of lists.slice(1)){const s=new Set(l);set=new Set([...set].filter(x=>s.has(x)))}
   result=result===null?set:new Set([...result].filter(x=>set.has(x)));
@@ -737,10 +744,11 @@ async function bsBody(kind,docIdx){const ck=kind+':'+docIdx;if(bsBodyCache.has(c
  const r=await fetch(meta.src+loc[0]+'.json',{headers:{Range:'bytes='+loc[1]+'-'+(loc[1]+loc[2]-1)},signal:ctrl.signal});
  if(r.status!==206){ctrl.abort();throw new Error('Range不支持 '+r.status)}
  const text=JSON.parse('"'+await r.text()+'"');bsBodyCache.set(ck,text);return text}
-async function bsVerify(kind,docSet,terms){if(!terms.some(t=>t.length>2))return docSet;if(docSet.size>240&&!terms.some(t=>/^[a-z0-9 ]+$/i.test(t)))return docSet;
+async function bsVerify(kind,docSet,terms,onProg){if(!terms.some(t=>t.length>2)){if(onProg)onProg(docSet.size,docSet.size);return docSet}if(docSet.size>240&&!terms.some(t=>/^[a-z0-9 ]+$/i.test(t))){if(onProg)onProg(docSet.size,docSet.size);return docSet}
  const arr=[...docSet],out=new Set();
- for(let i=0;i<arr.length;i+=24)await Promise.all(arr.slice(i,i+24).map(async di=>{
+ for(let i=0;i<arr.length;i+=24){await Promise.all(arr.slice(i,i+24).map(async di=>{
   try{const text=await bsBody(kind,di);if(terms.every(t=>text.includes(t)))out.add(di)}catch(e){out.add(di)}}));
+  if(onProg)onProg(Math.min(arr.length,i+24),arr.length)}
  return out}
 function bsHl(text,terms){let h=esc(text);(terms||[]).forEach(t=>{if(!t)return;
  const k=esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp(k,'gi'),m=>'<mark class="kwhl">'+m+'</mark>')});return h}
@@ -805,6 +813,26 @@ function bsPreviewDiv(kind,docIdx,terms,urlid){return '<div class="hit-body" dat
  +'"'+(urlid?' data-bs-urlid="'+urlid+'"':'')+' data-bs-terms="'+esc(JSON.stringify(terms))+'">正文预览加载中…</div>'}
 let artById=null,artDocIdx=null;
 
+
+/* 搜索过程/进度显示：阶段+分片+扩展词+命中数，搜完显示完成统计 */
+let spState=null;
+function spStart(seq,kw,scopeName){spState={seq,t0:performance.now(),pct:2,stage:'准备搜索',detail:'原词「'+kw+'」· 范围「'+scopeName+'」',log:[],done:false};spRender(seq)}
+function spRender(seq){const el=$('searchProg');if(!el||!spState||spState.seq!==seq)return;
+ const sec=((performance.now()-spState.t0)/1000).toFixed(1);
+ el.style.display='block';
+ el.innerHTML='<div class="sp-head"><b>'+(spState.done?'✅ 搜索完成':'🔎 搜索中')+' · '+esc(spState.stage)+'</b><span>'+Math.round(spState.pct)+'% · 已用 '+sec+' 秒</span></div>'
+ +'<div class="sp-bar"><i style="width:'+Math.max(2,Math.min(100,spState.pct))+'%"></i></div>'
+ +'<div>'+esc(spState.detail)+'</div>'
+ +(spState.log.length?'<div class="sp-log">'+spState.log.slice(-10).map(esc).join('\n')+'</div>':'');}
+function spUpdate(seq,pct,stage,detail,log){if(!spState||spState.seq!==seq)return;
+ if(pct!==undefined&&pct!==null)spState.pct=Math.max(spState.pct,Math.min(100,pct));
+ if(stage)spState.stage=stage;if(detail)spState.detail=detail;
+ if(log)spState.log.push(log);spRender(seq)}
+function spDone(seq,detail,log){if(!spState||spState.seq!==seq)return;
+ spState.done=true;spState.pct=100;spState.stage='完成统计';spState.detail=detail;
+ if(log)spState.log.push(log);spRender(seq)}
+function spHide(){const el=$('searchProg');if(el)el.style.display='none';spState=null}
+
 /* 全局搜索六层扩展（global-search.js）：扩展词在选定范围内搜，仅正文只认正文；结果保留出处/关联度 */
 async function gsExpandMain(o){
  const titles=searchIndex?searchIndex.articles.map(a=>a[1]):[];
@@ -816,6 +844,9 @@ async function gsExpandMain(o){
  o.idxArts.forEach(a=>directKeys.add('article-'+a[0]));
  o.bodyHits.forEach(([id])=>directKeys.add('article-'+id));
  const found=new Map(),termStats={};
+ let extDone=0;const extTotal=[1,2,3].reduce((t,l)=>t+(layers[l]?layers[l].length:0),0);
+ if(o.onProg)o.onProg({pct:62,stage:'六层扩展搜索',detail:'扩展词共 '+extTotal+' 个（同义词/语义/主题），逐词搜标题与正文…',
+  log:'扩展词：'+[1,2,3].flatMap(l=>layers[l]||[]).slice(0,30).join('、')+([1,2,3].flatMap(l=>layers[l]||[]).length>30?'…':'')});
  const meta=o.scope!=='title'?await bsLoadMeta('art').catch(()=>null):null;
  if(meta&&!artDocIdx)artDocIdx=new Map(meta.docs.map((id,i)=>[id,i]));
  if(!artById&&searchIndex)artById=new Map(searchIndex.articles.map(a=>[a[0],a]));
@@ -842,10 +873,17 @@ async function gsExpandMain(o){
     put('article-'+id,{kind:'article',id,title:a?a[1]:('文章 '+id),
      cat:a&&searchIndex?searchIndex.cats[a[2]]:'',src:'阅读栏目（文库文章）',full:true,mp3:'见单篇',docIdx:di})});
   }
-  termStats[term]={layer,hits};return hits;
+  termStats[term]={layer,hits};
+  if(layer>=1&&layer<=3){extDone++;
+   if(o.onProg)o.onProg({pct:62+28*(extTotal?extDone/extTotal:1),stage:'六层扩展搜索（第'+(layer+1)+'层 '+GS.LAYER_NAMES[layer]+'）',
+    detail:'扩展词 '+extDone+'/'+extTotal+'：「'+term+'」命中 '+hits+' 条，延伸已收 '+found.size+' 条'})}
+  else if(o.onProg)o.onProg({pct:92,stage:'六层扩展搜索（第'+(layer+1)+'层 '+GS.LAYER_NAMES[layer]+'）',
+   detail:'「'+term+'」命中 '+hits+' 条，延伸已收 '+found.size+' 条'});
+  return hits;
  }
  for(let layer=1;layer<=3;layer++){
   const terms=layers[layer];
+  if(o.onProg&&terms.length)o.onProg({stage:'六层扩展搜索（第'+(layer+1)+'层 '+GS.LAYER_NAMES[layer]+'）',detail:'本层扩展词 '+terms.length+' 个：'+terms.slice(0,20).join('、')});
   for(let i=0;i<terms.length;i+=6)
    await Promise.all(terms.slice(i,i+6).map(t=>searchTerm(t,layer)));
   if(o.seq!==searchSeq)return null;
@@ -857,6 +895,7 @@ async function gsExpandMain(o){
  const seriesTerms=Object.keys(catFreq).sort((a,b)=>catFreq[b]-catFreq[a]).slice(0,5)
   .map(c=>c.split('·').pop()).filter(t=>t&&!layers.flat().includes(t));
  layers[4]=seriesTerms;
+ if(o.onProg)o.onProg({pct:92,stage:'第五层 系列合集追查',detail:'系列线索 '+(seriesTerms.join('、')||'无')});
  for(const t of seriesTerms)await searchTerm(t,4);
  /* 第六层 遗漏反查：延伸标题共现新词续搜一轮 */
  const newClues=[];let rounds=0;
@@ -865,6 +904,7 @@ async function gsExpandMain(o){
   const batch=clueLayers[2].filter(t=>!layers.flat().includes(t)&&!termStats[t]).slice(0,6);
   if(!batch.length)break;
   newClues.push(...batch);layers[5]=newClues;
+  if(o.onProg)o.onProg({pct:95,stage:'第六层 遗漏反查（第'+rounds+'轮）',detail:'新线索词：'+batch.join('、')});
   for(const t of batch)await searchTerm(t,5);
   if(o.seq!==searchSeq)return null;}
  if(o.seq!==searchSeq)return null;
@@ -909,14 +949,16 @@ async function doSearch(auto){let kwRaw=$('kw').value.trim();
  try{if(!searchIndex)searchIndex=await fetch('search-index.json').then(r=>r.json())}catch(e){}
  const terms=kwTerms(kwRaw),kw=terms.join(' '),scope=resultMode;curKw=kw;
  const seq=++searchSeq;hitList=[];hitPage=1;
- if(!terms.length){renderHits();$('searchMsg').textContent='';return}
+ if(!terms.length){renderHits();$('searchMsg').textContent='';spHide();return}
  try{if(!auto)mainHist.record(kwRaw);else if(!localStorage.getItem('gospel-auto-hist-done')){localStorage.setItem('gospel-auto-hist-done','1');mainHist.record(kwRaw)}}catch(e){}
  const scopeName=scope==='title'?'仅标题':scope==='body'?'仅正文':'标题+正文';
  $('searchMsg').textContent=`正在按「${scopeName}」搜「${kw}」…`;
+ spStart(seq,kw,scopeName);const searchT0=performance.now();
  const rows=[];searchQueue=[];curSearchIdx=-1;
  let tvEps=[],tvAlbums=[],tvErr='',idxArts=[],idxAudios=[],idxErr='',bodyHits=[];
  const metaP=scope!=='title'?bsLoadMeta('art').catch(()=>null):null;
  if(scope!=='body'){
+  spUpdate(seq,12,'第1阶段 标题搜索','查福音TV分集/专辑 + 文库标题索引（10513篇）+ audio栏目（1305条）…');
   try{const [r2,r1]=await Promise.all([
     fetchJsonRetry(`https://service.sanmanuela.net/api/tv.movie/search?kw=${encodeURIComponent(terms[0])}&type=2&page=1&limit=20`),
     fetchJsonRetry(`https://service.sanmanuela.net/api/tv.movie/search?kw=${encodeURIComponent(terms[0])}&type=1&page=1&limit=10`)]);
@@ -933,6 +975,8 @@ async function doSearch(auto){let kwRaw=$('kw').value.trim();
    idxAudios=searchIndex.audios.filter(a=>matchAll(a[1],terms));
   }catch(e){idxErr='标题索引加载失败：'+e.message}
   if(seq!==searchSeq)return;
+  spUpdate(seq,28,'第1阶段 标题搜索完成','TV分集 '+tvEps.length+' 集 · TV专辑 '+tvAlbums.length+' 个 · 文库标题 '+idxArts.length+' 篇 · audio '+idxAudios.length+' 条',
+   '✓ 标题命中：TV '+tvEps.length+' 集 / 专辑 '+tvAlbums.length+' 个 / 文章 '+idxArts.length+' 篇 / audio '+idxAudios.length+' 条');
   tvEps.forEach(e=>{const si=searchQueue.length;searchQueue.push({kind:'tv',data:e,kw});
    rows.push({html:`<div class="ep" onclick="playSearchTv(hitList[${rows.length}].data,'audio','${esc(kw)}',${si})"><span class="tag">标题命中·TV分集</span> 「${esc(e.album)}」<a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?tv=${e.movid}-${e.urlid}&kw=${encodeURIComponent(kw)}">${hlTerms(e.title,terms)}</a>（音频+视频+文稿）<div class="hit-body">「${esc(e.album)}」${hlTerms(e.title,terms)}（点进看文稿全文）</div>
    <button class="small" onclick="event.stopPropagation();playSearchTv(hitList[${rows.length}].data,'audio','${esc(kw)}',${si})">听音频</button>
@@ -956,11 +1000,16 @@ async function doSearch(auto){let kwRaw=$('kw').value.trim();
  if(scope!=='title'){
   /* 仅正文：倒排索引只查正文，不查标题/分类/系列等元数据；只下关键词分片 */
   $('searchMsg').textContent=`正在按「${scopeName}」搜「${kw}」…查正文索引`;
+  spUpdate(seq,32,'第2阶段 正文索引','加载正文索引目录，只下关键词所在分片…');
   const t0=performance.now();
   const meta=await bsLoadMeta('art');
   if(!artDocIdx)artDocIdx=new Map(meta.docs.map((id,i)=>[id,i]));
   if(!artById&&searchIndex)artById=new Map(searchIndex.articles.map(a=>[a[0],a]));
-  const docSet=await bsVerify('art',await bsSearch('art',terms),terms);
+  spUpdate(seq,36,'第2阶段 正文索引','正文索引共 '+meta.docs.length+' 篇 / '+meta.shards+' 分片，查关键词分片…');
+  const candSet=await bsSearch('art',terms,(d,t,k)=>spUpdate(seq,36+14*(t?d/t:1),'第2阶段 正文索引分片','分片 '+d+'/'+t+'（关键词块「'+k+'」）'));
+  spUpdate(seq,52,'第2阶段 正文核实','分片候选 '+candSet.size+' 篇，逐篇核实正文含词…');
+  const docSet=await bsVerify('art',candSet,terms,(d,t)=>spUpdate(seq,52+8*(t?d/t:1),'第2阶段 正文核实','已核实 '+d+'/'+t+' 篇'));
+  spUpdate(seq,60,'第2阶段 正文搜索完成','正文命中 '+docSet.size+' 篇','✓ 正文命中 '+docSet.size+' 篇（候选 '+candSet.size+' 篇核实后）');
   bsMs=Math.round(performance.now()-t0);
   if(seq!==searchSeq)return;
   const titleIds=new Set(idxArts.map(a=>a[0]));
@@ -975,11 +1024,16 @@ async function doSearch(auto){let kwRaw=$('kw').value.trim();
  }
  /* 直达结果先渲染，向量+六层扩展异步追加，不阻塞 */
  hitList=rows;hitPage=1;renderHits();
+ const directCount=rows.length;
  $('searchMsg').textContent=`关键词「${kw}」直达 ${rows.length} 条，${scope==='all'?'向量召回与':''}扩展搜索中…`;
- let gsRep=null;
+ spUpdate(seq,62,'直达结果已显示','直达 '+directCount+' 条已先出，'+(scope==='all'?'向量召回与':'')+'六层扩展继续搜…','✓ 直达 '+directCount+' 条');
+ let gsRep=null,vecAdded=0;
  /* 仅正文只查正文倒排索引、仅标题只查标题索引，不追加向量召回（向量篇目正文/标题未必含词）；标题+正文才向量扩展 */
- const vecP=(scope==='all'?vecExpand(rows,kw,seq):Promise.resolve(0)).then(n=>{if(seq===searchSeq&&n){hitList=rows;renderHits()}});
- try{gsRep=await gsExpandMain({kw,terms,scope,scopeName,rows,seq,tvEps,idxArts,idxAudios,bodyHits,tvErr,idxErr});
+ const vecP=(scope==='all'?vecExpand(rows,kw,seq,(stage,detail)=>spUpdate(seq,64,stage,detail)):Promise.resolve(0))
+  .then(n=>{vecAdded=n;if(seq===searchSeq){if(n){hitList=rows;renderHits()}
+   spUpdate(seq,undefined,undefined,undefined,'✓ 向量召回追加 '+n+' 条')}});
+ try{gsRep=await gsExpandMain({kw,terms,scope,scopeName,rows,seq,tvEps,idxArts,idxAudios,bodyHits,tvErr,idxErr,
+   onProg:u=>spUpdate(seq,u.pct,u.stage,u.detail,u.log)});
   if(seq!==searchSeq)return}catch(e){gsRep=null;tvErr=(tvErr?tvErr+'；':'')+'全局扩展搜索失败：'+e.message}
  await vecP;if(seq!==searchSeq)return;
  hitList=rows;renderHits();
@@ -989,18 +1043,25 @@ async function doSearch(auto){let kwRaw=$('kw').value.trim();
  if(scope!=='title')parts.push(`正文命中：文库文章 ${bodyHits.length} 篇（只查正文，不含标题/分类，正文索引查询 ${bsMs}ms）`);
  $('searchMsg').innerHTML=`关键词「${esc(kw)}」按「${scopeName}」搜索：`+parts.join('；')+`；共显示 ${rows.length} 条（直接+延伸，见检索报告）。`
   +(rows.length===0?'<br><b>无命中（0条）。</b>':'')
-  +(tvErr?`<br>${esc(tvErr)}`:'')+(idxErr?`<br>${esc(idxErr)}`:'')}
+  +(tvErr?`<br>${esc(tvErr)}`:'')+(idxErr?`<br>${esc(idxErr)}`:'');
+ const extCount=gsRep?gsRep.extended:0,extTerms=gsRep?Object.keys(gsRep.termStats).length:0;
+ spDone(seq,'原词「'+kw+'」· 范围「'+scopeName+'」· 用时 '+((performance.now()-searchT0)/1000).toFixed(1)+' 秒 · 共显示 '+rows.length+' 条',
+  '✓ 完成：直达 '+directCount+' 条 + 向量召回 '+vecAdded+' 条 + 六层延伸 '+extCount+' 条（扩展词 '+extTerms+' 个）'
+  +(scope!=='body'?'；标题 TV '+tvEps.length+' 集/专辑 '+tvAlbums.length+' 个/文章 '+idxArts.length+' 篇/audio '+idxAudios.length+' 条':'')
+  +(scope!=='title'?'；正文命中 '+bodyHits.length+' 篇':'')+'；总计 '+rows.length+' 条');}
 
 /* BGE向量召回：doc向量int8静态文件，关键词命中种子平均向量→全库余弦top50，异步追加不阻塞 */
 let vecCache=null;
 async function vecLoad(){if(!vecCache)vecCache=fetch('vectors/doc-vec-int8.bin').then(r=>r.arrayBuffer()).then(b=>new Int8Array(b));return vecCache}
-async function vecExpand(rows,kw,seq){
+async function vecExpand(rows,kw,seq,onProg){
  try{
+  if(onProg)onProg('向量召回','加载向量索引（10513篇），种子平均向量全库比对…');
   const seedIds=[];rows.forEach(r=>{if(Array.isArray(r.data)&&typeof r.data[0]==='number')seedIds.push(r.data[0])});
   if(!seedIds.length||!searchIndex)return 0;
   const pos=new Map(searchIndex.articles.map((a,i)=>[a[0],i]));
   const seeds=seedIds.filter(id=>pos.has(id)).slice(0,30);if(!seeds.length)return 0;
   const V=await vecLoad(),D=512,N=searchIndex.articles.length;
+  if(onProg)onProg('向量召回','向量已加载，种子 '+seeds.length+' 篇，全库 '+N+' 篇余弦比对中…');
   const q=new Float32Array(D);
   seeds.forEach(id=>{const o=pos.get(id)*D;for(let j=0;j<D;j++)q[j]+=V[o+j]});
   let qn=0;for(let j=0;j<D;j++)qn+=q[j]*q[j];qn=Math.sqrt(qn)||1;
@@ -1017,6 +1078,7 @@ async function vecExpand(rows,kw,seq){
    const si=searchQueue.length;searchQueue.push({kind:'article',itemid:a[0],title:a[1],cat,kw});
    rows.push({html:`<div class="ep" onclick="openFullArticle('article',${a[0]},'','','${esc(kw)}',${si})"><span class="tag">向量召回 ${sc.toFixed(2)}</span> <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?item=${a[0]}&kw=${encodeURIComponent(kw)}">${esc(a[1])}</a>（${esc(cat)}）</div>`,data:[a[0],a[1],cat]});
    added++}
+  if(onProg)onProg('向量召回完成','向量召回追加 '+added+' 条（相似度≥0.45，最多50条）');
   return added;
  }catch(e){return 0}}
 
