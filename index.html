@@ -343,7 +343,7 @@ function renderFullAlbums(){const el=$('fullAlbums');if(!FULL){el.innerHTML='';r
   const is=(ip-1)*FULLITEMPER;
   const rows=open?items.slice(is,is+FULLITEMPER).map((it,j)=>{
    const[id,title,chars,f]=it;
-   const tag=(f&2)?'源站空正文':(f&1)?'原文MP3':(window.BOOKAUDIO&&BOOKAUDIO[String(id)])?'已转语音（茉莉）':'待转语音';
+   const tag=(f&2)?'源站空正文':(f&1)?'原文MP3':(window.BOOKAUDIO&&BOOKAUDIO[String(id)])?'已转语音·本地/云盘备份（茉莉）':'待转语音';
    return `<div class="ep">${is+j+1}. <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?item=${id}">${esc(title)}</a>（${chars}字 · ${tag}${chars>3000?' · 长篇':''}）
    <button class="small" onclick="openFullArticle('article',${id},'','')">听/看文稿</button>
    ${(f&4)?`<button class="small" onclick="openFullArticle('article',${id},'','')">▶ 视频</button>`:''}
@@ -672,11 +672,11 @@ async function openFullArticle(kind,itemid,title,cat,kw,searchIdx,autoplay=true)
   const a=await loadArticle(itemid);
   if(a){if(a.bl){$('now').textContent='本篇命中黑名单，不收入。';return true}
    const bk=a.mp3?null:await loadBookAudio(itemid);
-   const it={kind:'article',itemid,audio_source:a.mp3?'native_mp3':(bk?'tts':'none'),title:a.t,
+   const it={kind:'article',itemid,audio_source:a.mp3?'native_mp3':(bk?'local_tts':'none'),title:a.t,
     category:a.c,series:a.c,intro:a.c,body:a.b,chars:(a.b||'').length,voice_name:bk?(bk.voice||'茉莉'):'',
     has_video:!!a.v,video_url:a.v||'',video_source:a.v?'embedded':'',
-    has_full_narration:!!a.mp3||!!bk,manuscript_source:'body',
-    segments:bk?bk.segs:[{text:a.t,audio:a.mp3||'',dur:0}]};
+    has_full_narration:!!a.mp3,manuscript_source:'body',
+    segments:a.mp3?[{text:a.t,audio:a.mp3,dur:0}]:[{text:bk?('本篇语音已转好（'+(bk.segs||0)+'段），音频存本地/云盘备份，GitHub不放音频；原文全文见下方文稿。'):'本篇无原文MP3，原文全文见下方文稿；语音合成待分批补。',audio:'',dur:0}]};
    const p=ensureSearchItem(it);playItem(p.ci,p.ii,0,0,false,'audio',autoplay,kw||'');
    if(!kw)$('playerCard').scrollIntoView({behavior:'smooth'});return true}
  }catch(e){$('now').textContent='全文分片加载失败：'+e.message}
