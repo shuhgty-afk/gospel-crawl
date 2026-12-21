@@ -71,6 +71,11 @@ mark.cur-hit{background:#ff9f1a!important;outline:3px solid #8a3324;border-radiu
 .hitFloat button{padding:8px 12px;border-radius:999px;min-height:40px}
 .hitFloat span{font-size:.9em;min-width:64px;text-align:center}
 .hit-ctx{border-top:1px dashed #e5d9c8;padding:6px 0}
+.searchProg{display:none;background:#fdf6ec;border:1px solid #e8d5b5;border-radius:10px;padding:10px 12px;margin:10px 0;line-height:1.7}
+.searchProg .sp-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.searchProg .sp-bar{height:10px;background:#eee;border-radius:5px;overflow:hidden;margin:6px 0}
+.searchProg .sp-bar i{display:block;height:100%;background:#8a3324;transition:width .25s}
+.searchProg .sp-log{color:#555;font-size:.9em;white-space:pre-line}
 </style></head><body><a class="homeFloat" href="index.html" aria-label="⌂ 回福音主页">⌂ 回福音主页</a>
 <header><h1>于宏洁专栏</h1><div>
 <select id="fontSel" aria-label="字体大小"><option value="16">字 小</option><option value="19" selected>字 大</option><option value="23">字 特大</option></select>
@@ -79,7 +84,7 @@ mark.cur-hit{background:#ff9f1a!important;outline:3px solid #8a3324;border-radiu
 <div class="card"><div id="searchRow">
 <input id="kw" placeholder="搜于宏洁讲道" aria-label="搜索词"><button id="searchBtn">搜索</button>
 <button class="ghost" id="clearBtn">全部</button></div><div class="hist" id="yhHist"></div>
-<div class="resultMode" role="group" aria-label="搜索结果显示方式"><span>搜索范围：</span><button type="button" data-rmode="all" onclick="setResultMode('all')">标题+正文</button><button type="button" data-rmode="title" onclick="setResultMode('title')">仅标题</button><button type="button" data-rmode="body" onclick="setResultMode('body')">仅正文</button></div><div id="searchMsg"></div><div id="gsReport"></div></div>
+<div class="resultMode" role="group" aria-label="搜索结果显示方式"><span>搜索范围：</span><button type="button" data-rmode="all" onclick="setResultMode('all')">标题+正文</button><button type="button" data-rmode="title" onclick="setResultMode('title')">仅标题</button><button type="button" data-rmode="body" onclick="setResultMode('body')">仅正文</button></div><div id="searchMsg"></div><div id="searchProg" class="searchProg" aria-live="polite"></div><div id="gsReport"></div></div>
 
 <div class="card" id="playerCard"><div id="srcInfo" class="srcInfo" style="display:none"></div><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
 <video id="playerV" controls playsinline referrerpolicy="no-referrer" style="display:none"></video>
@@ -188,10 +193,12 @@ function bsParseShard(buf,key){const u=new Uint8Array(buf),dv=new DataView(buf);
 async function bsPostings(kind,key){const meta=await bsLoadMeta(kind);const sn=bsFnv(key)%meta.shards;const ck=kind+'-'+sn;
  if(!bsShardCache[ck])bsShardCache[ck]=fetch('bodysearch/'+kind+'-idx-'+sn+'.json').then(r=>{if(!r.ok)throw new Error('正文索引分片 '+r.status);return r.arrayBuffer()});
  return bsParseShard(await bsShardCache[ck],key)}
-async function bsSearch(kind,terms){let result=null;
+async function bsSearch(kind,terms,onProg){let result=null;
+ const allKeys=terms.flatMap(term=>term.length===1?[term]:Array.from({length:term.length-1},(_,i)=>term.slice(i,i+2)));
+ let shardDone=0;const shardTotal=allKeys.length;
  for(const term of terms){
   const keys=term.length===1?[term]:Array.from({length:term.length-1},(_,i)=>term.slice(i,i+2));
-  const lists=await Promise.all(keys.map(k=>bsPostings(kind,k)));
+  const lists=await Promise.all(keys.map(async k=>{const r=await bsPostings(kind,k);shardDone++;if(onProg)onProg(shardDone,shardTotal,k);return r}));
   let set=new Set(lists[0]||[]);
   for(const l of lists.slice(1)){const s=new Set(l);set=new Set([...set].filter(x=>s.has(x)))}
   result=result===null?set:new Set([...result].filter(x=>set.has(x)));
@@ -203,10 +210,11 @@ async function bsBody(kind,docIdx){const ck=kind+':'+docIdx;if(bsBodyCache.has(c
  const r=await fetch(meta.src+loc[0]+'.json',{headers:{Range:'bytes='+loc[1]+'-'+(loc[1]+loc[2]-1)},signal:ctrl.signal});
  if(r.status!==206){ctrl.abort();throw new Error('Range不支持 '+r.status)}
  const text=JSON.parse('"'+await r.text()+'"');bsBodyCache.set(ck,text);return text}
-async function bsVerify(kind,docSet,terms){if(!terms.some(t=>t.length>2))return docSet;if(docSet.size>240&&!terms.some(t=>/^[a-z0-9 ]+$/i.test(t)))return docSet;
+async function bsVerify(kind,docSet,terms,onProg){if(!terms.some(t=>t.length>2)){if(onProg)onProg(docSet.size,docSet.size);return docSet}if(docSet.size>240&&!terms.some(t=>/^[a-z0-9 ]+$/i.test(t))){if(onProg)onProg(docSet.size,docSet.size);return docSet}
  const arr=[...docSet],out=new Set();
- for(let i=0;i<arr.length;i+=24)await Promise.all(arr.slice(i,i+24).map(async di=>{
+ for(let i=0;i<arr.length;i+=24){await Promise.all(arr.slice(i,i+24).map(async di=>{
   try{const text=await bsBody(kind,di);if(terms.every(t=>text.includes(t)))out.add(di)}catch(e){out.add(di)}}));
+  if(onProg)onProg(Math.min(arr.length,i+24),arr.length)}
  return out}
 function bsHl(text,terms){let h=esc(text);(terms||[]).forEach(t=>{if(!t)return;
  const k=esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp(k,'gi'),m=>'<mark class="kwhl">'+m+'</mark>')});return h}
@@ -269,22 +277,51 @@ function bsWatchPreviews(root){if(!root)return;
  [...els].slice(10).forEach(el=>bsObserver.observe(el))}
 function bsPreviewDiv(kind,docIdx,terms,urlid){return '<div class="hit-body" data-bs-kind="'+kind+'" data-bs-doc="'+docIdx
  +'"'+(urlid?' data-bs-urlid="'+urlid+'"':'')+' data-bs-terms="'+esc(JSON.stringify(terms))+'">正文预览加载中…</div>'}
-let yhDocIdxByUrlid=null;
+
+/* 搜索过程/进度显示：阶段+分片+扩展词+命中数，搜完显示完成统计 */
+let spState=null;
+function spStart(seq,kw,scopeName){spState={seq,t0:performance.now(),pct:2,stage:'准备搜索',detail:'原词「'+kw+'」· 范围「'+scopeName+'」',log:[],done:false};spRender(seq)}
+function spRender(seq){const el=$('searchProg');if(!el||!spState||spState.seq!==seq)return;
+ const sec=((performance.now()-spState.t0)/1000).toFixed(1);
+ el.style.display='block';
+ el.innerHTML='<div class="sp-head"><b>'+(spState.done?'✅ 搜索完成':'🔎 搜索中')+' · '+esc(spState.stage)+'</b><span>'+Math.round(spState.pct)+'% · 已用 '+sec+' 秒</span></div>'
+ +'<div class="sp-bar"><i style="width:'+Math.max(2,Math.min(100,spState.pct))+'%"></i></div>'
+ +'<div>'+esc(spState.detail)+'</div>'
+ +(spState.log.length?'<div class="sp-log">'+spState.log.slice(-10).map(esc).join('\n')+'</div>':'');}
+function spUpdate(seq,pct,stage,detail,log){if(!spState||spState.seq!==seq)return;
+ if(pct!==undefined&&pct!==null)spState.pct=Math.max(spState.pct,Math.min(100,pct));
+ if(stage)spState.stage=stage;if(detail)spState.detail=detail;
+ if(log)spState.log.push(log);spRender(seq)}
+function spDone(seq,detail,log){if(!spState||spState.seq!==seq)return;
+ spState.done=true;spState.pct=100;spState.stage='完成统计';spState.detail=detail;
+ if(log)spState.log.push(log);spRender(seq)}
+function spHide(){const el=$('searchProg');if(el)el.style.display='none';spState=null}
+
+let yhDocIdxByUrlid=null,yhSearchSeq=0;
 async function applySearch(){const kwRaw=$('kw').value.trim();
  if(!kwRaw){curTerms=[];bodySnips={};V=M.albums.map(a=>({a,eps:a.episodes}));
   $('searchMsg').innerHTML=`${M.album_count} 合集 · ${M.episode_count} 集`;
-  albumPage=1;$('gsReport').innerHTML='';renderAlbums();return}
+  albumPage=1;$('gsReport').innerHTML='';spHide();renderAlbums();return}
  await loadT2s();
  const terms=toSimpYh(kwRaw).split(/\s+/).filter(Boolean);curTerms=terms;bodySnips={};M.albums.forEach(a=>a.episodes.forEach(e=>delete e._gs));
  const scope=resultMode,scopeName=scope==='title'?'仅标题':scope==='body'?'仅正文':'标题+正文';
+ const seq=++yhSearchSeq,searchT0=performance.now();
+ spStart(seq,terms.join(' '),scopeName);
  const matchAll=t=>terms.every(x=>(t||'').includes(x));
  let bodyDocSet=new Set(),bsMs=0;
  if(scope!=='title'){$('searchMsg').textContent=`正在按「${scopeName}」搜「${terms.join(' ')}」…查正文索引`;
+  spUpdate(seq,15,'第1阶段 正文索引','加载AI文稿正文索引，只下关键词所在分片…');
   const t0=performance.now();
   const meta=await bsLoadMeta('yh');
   if(!yhDocIdxByUrlid)yhDocIdxByUrlid=new Map(meta.docs.map((id,i)=>[id,i]));
-  bodyDocSet=await bsVerify('yh',await bsSearch('yh',terms),terms);
-  bsMs=Math.round(performance.now()-t0);}
+  spUpdate(seq,20,'第1阶段 正文索引','文稿索引共 '+meta.docs.length+' 集 / '+meta.shards+' 分片，查关键词分片…');
+  const candSet=await bsSearch('yh',terms,(d,t,k)=>spUpdate(seq,20+20*(t?d/t:1),'第1阶段 正文索引分片','分片 '+d+'/'+t+'（关键词块「'+k+'」）'));
+  spUpdate(seq,42,'第1阶段 正文核实','分片候选 '+candSet.size+' 集，逐集核实文稿含词…');
+  bodyDocSet=await bsVerify('yh',candSet,terms,(d,t)=>spUpdate(seq,42+10*(t?d/t:1),'第1阶段 正文核实','已核实 '+d+'/'+t+' 集'));
+  bsMs=Math.round(performance.now()-t0);
+  spUpdate(seq,54,'第1阶段 正文搜索完成','文稿正文命中 '+bodyDocSet.size+' 集','✓ 正文命中 '+bodyDocSet.size+' 集（候选 '+candSet.size+' 集核实后）');}
+ if(seq!==yhSearchSeq)return;
+ spUpdate(seq,56,'第2阶段 标题与合集整理','整理标题命中与正文命中到合集…');
  V=[];let titleN=0,bodyN=0;
  for(const a of M.albums){
   const eps=a.episodes.filter(e=>{
@@ -295,6 +332,8 @@ async function applySearch(){const kwRaw=$('kw').value.trim();
    return inTitle||inBody;});
   if(eps.length)V.push({a,eps});}
  const directN=V.reduce((t,x)=>t+x.eps.length,0);
+ spUpdate(seq,60,'直达结果已整理','直达 '+directN+' 集（标题 '+titleN+' 集 · 正文 '+bodyN+' 集），六层扩展继续搜…',
+  '✓ 直达 '+directN+' 集：标题 '+titleN+' 集 / 正文 '+bodyN+' 集');
  /* 全局搜索六层扩展：扩展词在选定范围内搜，仅正文只认AI文稿 */
  let gsRep=null;
  try{
@@ -304,6 +343,9 @@ async function applySearch(){const kwRaw=$('kw').value.trim();
   GS.libTerms(kw).forEach(t=>{if(!layers.flat().includes(t)&&t!==kw)layers[2].push(t)});
   const directIds=new Set(V.flatMap(x=>x.eps.map(e=>e.urlid)));
   const found=new Map(),termStats={};
+  let extDone=0;const extTotal=[1,2,3].reduce((t,l)=>t+(layers[l]?layers[l].length:0),0);
+  spUpdate(seq,62,'六层扩展搜索','扩展词共 '+extTotal+' 个，逐词搜标题与文稿…',
+   '扩展词：'+[1,2,3].flatMap(l=>layers[l]||[]).slice(0,30).join('、')+([1,2,3].flatMap(l=>layers[l]||[]).length>30?'…':''));
   const meta=scope!=='title'?await bsLoadMeta('yh'):null;
   if(meta&&!yhDocIdxByUrlid)yhDocIdxByUrlid=new Map(meta.docs.map((id,i)=>[id,i]));
   async function searchTerm(term,layer){
@@ -318,15 +360,23 @@ async function applySearch(){const kwRaw=$('kw').value.trim();
     hits++;if(directIds.has(e.urlid))continue;
     const old=found.get(e.urlid);
     if(!old||rel>old.rel)found.set(e.urlid,{a,e,term,layer,rel,di:inBody?di:undefined});}
-   termStats[term]={layer,hits};}
-  for(let layer=1;layer<=3;layer++)
-   for(const t of layers[layer])await searchTerm(t,layer);
+   termStats[term]={layer,hits};
+   if(layer>=1&&layer<=3){extDone++;
+    spUpdate(seq,62+28*(extTotal?extDone/extTotal:1),'六层扩展搜索（第'+(layer+1)+'层 '+GS.LAYER_NAMES[layer]+'）',
+     '扩展词 '+extDone+'/'+extTotal+'：「'+term+'」命中 '+hits+' 集，延伸已收 '+found.size+' 集')}
+   else spUpdate(seq,92,'六层扩展搜索（第'+(layer+1)+'层 '+GS.LAYER_NAMES[layer]+'）',
+    '「'+term+'」命中 '+hits+' 集，延伸已收 '+found.size+' 集');}
+  for(let layer=1;layer<=3;layer++){
+   if(layers[layer].length)spUpdate(seq,undefined,'六层扩展搜索（第'+(layer+1)+'层 '+GS.LAYER_NAMES[layer]+'）',
+    '本层扩展词 '+layers[layer].length+' 个：'+layers[layer].slice(0,20).join('、'));
+   for(const t of layers[layer])await searchTerm(t,layer);}
   const catFreq={};
   [...found.values()].forEach(x=>{catFreq[x.a.title]=(catFreq[x.a.title]||0)+1});
   V.forEach(x=>{catFreq[x.a.title]=(catFreq[x.a.title]||0)+x.eps.length});
   const seriesTerms=Object.keys(catFreq).sort((a,b)=>catFreq[b]-catFreq[a]).slice(0,3)
    .filter(t=>!layers.flat().includes(t));
   layers[4]=seriesTerms;
+  spUpdate(seq,92,'第五层 系列合集追查','系列线索 '+(seriesTerms.join('、')||'无'));
   for(const t of seriesTerms)await searchTerm(t,4);
   const newClues=[];let rounds=0;
   while(rounds<5){rounds++;
@@ -334,6 +384,7 @@ async function applySearch(){const kwRaw=$('kw').value.trim();
    const batch=clueLayers[2].filter(t=>!layers.flat().includes(t)&&!termStats[t]).slice(0,6);
    if(!batch.length)break;
    newClues.push(...batch);layers[5]=newClues;
+   spUpdate(seq,95,'第六层 遗漏反查（第'+rounds+'轮）','新线索词：'+batch.join('、'));
    for(const t of batch)await searchTerm(t,5);}
   const ext=[...found.values()].sort((a,b)=>b.rel-a.rel);
   ext.forEach(x=>{x.e._gs={term:x.term,layer:x.layer,rel:x.rel};
@@ -355,6 +406,9 @@ async function applySearch(){const kwRaw=$('kw').value.trim();
   +(scope!=='title'?`${scope!=='body'?'，':''}正文命中 ${bodyN} 集，只查AI文稿内容）`:'）')
   +(scope!=='title'?`（正文索引查询 ${bsMs}ms）`:'')
   +(n===0?'。<b>无命中。</b>':'。');
+ const extCount=gsRep?gsRep.extended:0,extTerms=gsRep?Object.keys(gsRep.termStats).length:0;
+ spDone(seq,'原词「'+terms.join(' ')+'」· 范围「'+scopeName+'」· 用时 '+((performance.now()-searchT0)/1000).toFixed(1)+' 秒 · 共 '+V.length+' 合集 · '+n+' 集',
+  '✓ 完成：直达 '+directN+' 集 + 六层延伸 '+extCount+' 集（扩展词 '+extTerms+' 个）；标题 '+titleN+' 集 / 正文 '+bodyN+' 集；总计 '+n+' 集');
  albumPage=1;renderAlbums();}
 function renderAlbums(){const s=(albumPage-1)*PER;$('albums').className=(resultMode==='title'?'title-only':resultMode==='body'?'body-only':'')+(curTerms.length?' searching':'');
  $('albums').innerHTML=V.slice(s,s+PER).map((x,ii)=>{const i=s+ii,a=x.a;return `<div class="card" id="album-${i}">
