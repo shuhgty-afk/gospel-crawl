@@ -60,7 +60,7 @@ body.home{padding-bottom:40px}
 .seriesList .ep.cur{background:#fdeeda;font-weight:bold}
 body.home #srcInfo{display:none!important}
 
-.hitFloat{position:fixed;right:8px;bottom:118px;z-index:10001;display:flex;gap:6px;align-items:center;background:#fff;border:2px solid #8a3324;border-radius:999px;padding:6px;box-shadow:0 2px 10px #0005}
+.hitFloat{position:fixed;right:8px;bottom:118px;z-index:10001;display:flex;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 16px);gap:6px;align-items:center;background:#fff;border:2px solid #8a3324;border-radius:18px;padding:6px;box-shadow:0 2px 10px #0005}
 .hitFloat button{padding:8px 12px;border-radius:999px;min-height:40px}
 .hitFloat span{font-size:.9em;min-width:64px;text-align:center}
 .hit-ctx{border-top:1px dashed #e5d9c8;padding:6px 0}
@@ -92,7 +92,7 @@ body.home #srcInfo{display:none!important}
 <h2 id="readingSection">阅读合集</h2><div id="fullMsg">加载中…</div><div style="margin:8px 0"><button class="small" onclick="setFullFilter('all')">全部</button> <button class="small" onclick="setFullFilter('over')">超3000字</button> <button class="small" onclick="setFullFilter('short')">200–3000字</button> <button class="small" onclick="setFullFilter('under')">不足200字</button> <button class="small" onclick="setFullFilter('mp3')">有原文MP3</button></div><div id="fullAlbums"></div><div class="pager" id="fullPager"></div>
 <h2>我的列表</h2><div id="playlist"></div><div class="pager" id="plPager"></div>
 <footer>本页内容整理自合法公开来源，版权归原作者及原媒体所有；本站仅整理展示获准使用的内容，准确性与可用性以原始来源为准，不代表原始发布者立场。如有侵权请联系删除。</footer>
-<div id="hitFloat" class="hitFloat" style="display:none"><button type="button" id="hitFloatPrev">上一处</button><span id="hitFloatCount"></span><button type="button" id="hitFloatNext">下一处</button></div>
+<div id="hitFloat" class="hitFloat" style="display:none"><button type="button" id="hitFloatSeriesPrev">上一系列</button><button type="button" id="hitFloatPrev">上一处</button><span id="hitFloatCount"></span><button type="button" id="hitFloatNext">下一处</button><button type="button" id="hitFloatSeriesNext">下一系列</button></div>
 <div id="bar"><div id="prog"></div><div class="pbar"><i id="pbarFill" style="width:0%"></i></div>
 <div class="keys"><button id="resumeBtn">回到进度</button><button id="watchedBtn">常驻已看</button>
 <button id="playBtn">▶ 播放</button><button id="bottomBtn">底部↓</button></div></div>
@@ -518,8 +518,8 @@ function hlNav(dir){const ms=hlMarks();if(!ms.length){hlShow(0);return}
 let floatMarks=[],floatIdx=-1;
 function floatUpdate(msg){const f=$('hitFloat');if(!f)return;
  const vis=floatMarks.filter(m=>m.isConnected&&m.offsetParent!==null);
- if(!vis.length){f.style.display='none';return}
- f.style.display='flex';$('hitFloatCount').textContent=msg||((floatIdx>=0?floatIdx+1:0)+'/'+floatMarks.length+'处')}
+ if(!vis.length&&!(cur.ci>=0)){f.style.display='none';return}
+ f.style.display='flex';$('hitFloatPrev').disabled=!vis.length;$('hitFloatNext').disabled=!vis.length;$('hitFloatCount').textContent=msg||(vis.length?((floatIdx>=0?floatIdx+1:0)+'/'+floatMarks.length+'处'):'0处')}
 function floatSet(marks){floatMarks=marks||[];floatIdx=-1;floatUpdate()}
 function floatShow(i){if(!floatMarks.length){floatUpdate();return false}
  if(i<0){floatUpdate('已是第一处');return false}
@@ -531,10 +531,12 @@ function floatNav(dir){if(!floatMarks.length)return;
  floatShow(floatIdx<0?(dir>0?0:floatMarks.length-1):floatIdx+dir)}
 $('hitFloatPrev').onclick=e=>{e.stopPropagation();floatNav(-1)};
 $('hitFloatNext').onclick=e=>{e.stopPropagation();floatNav(1)};
+$('hitFloatSeriesPrev').onclick=e=>{e.stopPropagation();navGuard(()=>seriesJump(-1))};
+$('hitFloatSeriesNext').onclick=e=>{e.stopPropagation();navGuard(()=>seriesJump(1))};
 function previewActivate(el){const ms=[...el.querySelectorAll('mark.kwhl')];
  el.onclick=e=>{e.stopPropagation();if(ms.length){floatSet(ms);floatShow(0)}};
  if(ms.length&&!floatMarks.some(m=>m.isConnected))floatSet(ms)}
-function hlFocusFirst(tries){tries=tries||0;const ms=hlMarks();
+function hlFocusFirst(tries){tries=tries||0;const ms=hlMarks();floatUpdate();
  if(ms.length){hlShow(0);return}
  if(tries<12)setTimeout(()=>hlFocusFirst(tries+1),500)}
 function queueSeriesKey(s){return s.kind==='tv'?'tv:'+(s.data.album||s.data.movid):'cat:'+(s.cat||s.kind)}
