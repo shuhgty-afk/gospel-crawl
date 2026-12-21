@@ -213,11 +213,36 @@ function bsPreviewHtml(text,terms){let idx=-1;
  return (prev?'<span class="bs-ctx">'+bsHl(prev,terms)+'</span>':'')
   +'<span class="bs-hit">'+bsHl(hit,terms)+'</span>'
   +(next?'<span class="bs-ctx">'+bsHl(next,terms)+'</span>':'')}
+/* 用户爬取包方法：字幕直链实时取文稿（data-api.sanmanuela.net/subtitle/<urlid>/zh.srt，
+   源自系列清单->分集接口 /api/url/index?movid= 的 subtitle 字段），句级前后句预览 */
+function bsParseSrt(txt){const out=[];
+ for(const block of txt.replace(/\r\n/g,'\n').split(/\n\s*\n/)){
+  const lines=block.split('\n').filter(l=>l.trim());if(!lines.length)continue;
+  const ti=lines.findIndex(l=>l.includes('-->'));if(ti<0)continue;
+  const body=lines.slice(ti+1).join(' ').replace(/<[^>]+>/g,'').trim();
+  if(body)out.push(body)}
+ return out}
+function bsSegPreviewHtml(segs,terms){let si=segs.findIndex(t=>(terms||[]).some(k=>k&&t.includes(k)));
+ if(si<0)return '';
+ const prev=si>0?segs[si-1]:'',next=si+1<segs.length?segs[si+1]:'';
+ return (prev?'<span class="bs-ctx">'+bsHl(prev,terms)+'</span>':'')
+  +'<span class="bs-hit">'+bsHl(segs[si],terms)+'</span>'
+  +(next?'<span class="bs-ctx">'+bsHl(next,terms)+'</span>':'')}
+async function bsSrtPreview(urlid,terms){
+ const r=await fetch('https://data-api.sanmanuela.net/subtitle/'+urlid+'/zh.srt');
+ if(!r.ok)throw new Error('字幕直链 '+r.status);
+ const txt=await r.text();
+ if(txt.length<50)throw new Error('字幕为空');
+ return bsSegPreviewHtml(bsParseSrt(txt),terms)}
 let bsObserver=null;
 function bsWatchPreviews(root){if(!root)return;
  const load=async el=>{if(el.dataset.bsDone)return;el.dataset.bsDone='1';
-  try{const text=await bsBody(el.dataset.bsKind,+el.dataset.bsDoc);
-   el.innerHTML=bsPreviewHtml(text,JSON.parse(el.dataset.bsTerms||'[]'))}
+  const terms=JSON.parse(el.dataset.bsTerms||'[]');
+  try{if(el.dataset.bsKind==='yh'&&el.dataset.bsUrlid){
+     const html=await bsSrtPreview(el.dataset.bsUrlid,terms);
+     if(html){el.innerHTML=html;return}}
+   const text=await bsBody(el.dataset.bsKind,+el.dataset.bsDoc);
+   el.innerHTML=bsPreviewHtml(text,terms)}
   catch(e){el.textContent='正文预览加载失败（'+e.message+'），点标题看全文。'}};
  const els=root.querySelectorAll('.hit-body[data-bs-kind]:not([data-bs-done])');
  if(!('IntersectionObserver' in window)){els.forEach(load);return}
@@ -225,8 +250,8 @@ function bsWatchPreviews(root){if(!root)return;
   if(e.isIntersecting){bsObserver.unobserve(e.target);load(e.target)}}),{rootMargin:'800px'});
  [...els].slice(0,10).forEach(load);
  [...els].slice(10).forEach(el=>bsObserver.observe(el))}
-function bsPreviewDiv(kind,docIdx,terms){return '<div class="hit-body" data-bs-kind="'+kind+'" data-bs-doc="'+docIdx
- +'" data-bs-terms="'+esc(JSON.stringify(terms))+'">正文预览加载中…</div>'}
+function bsPreviewDiv(kind,docIdx,terms,urlid){return '<div class="hit-body" data-bs-kind="'+kind+'" data-bs-doc="'+docIdx
+ +'"'+(urlid?' data-bs-urlid="'+urlid+'"':'')+' data-bs-terms="'+esc(JSON.stringify(terms))+'">正文预览加载中…</div>'}
 let yhDocIdxByUrlid=null;
 async function applySearch(){const kwRaw=$('kw').value.trim();
  if(!kwRaw){curTerms=[];bodySnips={};V=M.albums.map(a=>({a,eps:a.episodes}));
@@ -269,7 +294,7 @@ function renderAlbums(){const s=(albumPage-1)*PER;$('albums').className=resultMo
  <button class="ghost" onclick="addPlaylist(${i})">${playlist.includes(a.movid)?'已在列表':'加入列表'}</button>
  <details ${cur.album===i||resultMode!=='all'?'open':''}><summary>分集列表（${x.eps.length} 集，点集播放）</summary>
  ${x.eps.map((e,j)=>`<div class="ep ${cur.album===i&&cur.ep===j?'cur':''}" onclick="playAlbum(${i},${j})">
- ${watched[a.movid+'-'+e.urlid]?'✓ ':''}<a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="yuhongjie.html?tv=${a.movid}-${e.urlid}${curTerms.length?'&kw='+encodeURIComponent(curTerms.join(' ')):''}">${hl(e.title)}</a><button class="ghost tbtn" onclick="event.stopPropagation();openTranscript(${i},${j})">文字稿</button>${bodySnips[e.urlid]!==undefined?bsPreviewDiv('yh',bodySnips[e.urlid],curTerms):''}</div>`).join('')}</details>
+ ${watched[a.movid+'-'+e.urlid]?'✓ ':''}<a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="yuhongjie.html?tv=${a.movid}-${e.urlid}${curTerms.length?'&kw='+encodeURIComponent(curTerms.join(' ')):''}">${hl(e.title)}</a><button class="ghost tbtn" onclick="event.stopPropagation();openTranscript(${i},${j})">文字稿</button>${bodySnips[e.urlid]!==undefined?bsPreviewDiv('yh',bodySnips[e.urlid],curTerms,e.urlid):''}</div>`).join('')}</details>
  </div>`}).join('')||'<p>无结果，只搜于宏洁讲道。</p>';
  pager($('albumPager'),albumPage,V.length,p=>{albumPage=p;renderAlbums()});renderProg();bsWatchPreviews($('albums'));}
 function renderPlaylist(){playlist=playlist.filter(mv=>M.albums.some(a=>a.movid===mv));const s=(plPage-1)*PER;
