@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221slim"><meta name="viewport" content="width=device-width,initial-scale=1"><title>短篇集 · 福音站阅读栏目全篇幅</title>
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221hitfloat"><meta name="viewport" content="width=device-width,initial-scale=1"><title>短篇集 · 福音站阅读栏目全篇幅</title>
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:12px 12px 190px;background:#f7f5f0;color:#222}
 header{position:sticky;top:0;background:#f7f5f0;padding:8px 0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -60,6 +60,10 @@ body.home{padding-bottom:40px}
 .seriesList .ep.cur{background:#fdeeda;font-weight:bold}
 body.home #srcInfo{display:none!important}
 
+.hitFloat{position:fixed;right:8px;bottom:118px;z-index:10001;display:flex;gap:6px;align-items:center;background:#fff;border:2px solid #8a3324;border-radius:999px;padding:6px;box-shadow:0 2px 10px #0005}
+.hitFloat button{padding:8px 12px;border-radius:999px;min-height:40px}
+.hitFloat span{font-size:.9em;min-width:64px;text-align:center}
+.hit-ctx{border-top:1px dashed #e5d9c8;padding:6px 0}
 </style></head><body><a class="homeFloat" href="index.html" aria-label="⌂ 回主页">⌂ 回主页</a>
 <header><h1>短篇集</h1><div>
 <select id="fontSel"><option value="16">字 小</option><option value="19" selected>字 大</option><option value="23">字 特大</option></select>
@@ -69,11 +73,11 @@ body.home #srcInfo{display:none!important}
 <div class="resultMode" role="group" aria-label="搜索结果显示方式"><span>搜索范围：</span><button type="button" data-rmode="all" onclick="setResultMode('all')">标题+正文</button><button type="button" data-rmode="title" onclick="setResultMode('title')">仅标题</button><button type="button" data-rmode="body" onclick="setResultMode('body')">仅正文</button></div><div id="searchMsg"></div><div id="gsReport"></div><div id="hits"></div><div class="pager" id="hitPager"></div></div>
 <div class="card" id="playerCard"><div id="srcInfo" class="srcInfo" style="display:none"></div><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
 <video id="playerV" controls playsinline preload="metadata" referrerpolicy="no-referrer" style="display:none"></video>
-<div class="navgroup"><p class="glabel">播放</p><div class="btngrid"><button id="listenAlbumBtn">🎧 听合集</button><button id="modeBtn" style="display:none">视频</button><button id="prevSegBtn">上一段</button><button id="nextSegBtn">下一段</button><button id="nextHitBtn">下一个命中</button><button id="nextLessonBtn">下一课</button></div></div>
+<div class="navgroup"><div class="btngrid"><button id="listenAlbumBtn">🎧 听合集</button><button id="modeBtn" style="display:none">视频</button><button id="prevSegBtn">上一段</button><button id="nextSegBtn">下一段</button><button id="nextHitBtn">下一个命中</button><button id="nextLessonBtn">下一课</button></div></div>
 <div class="navgroup"><p class="glabel">搜索结果导航</p><div class="btngrid two"><button id="searchPrevBtn">搜索结果命中上一集</button><button id="searchNextBtn">搜索结果命中下一集</button></div></div>
 <div class="navgroup"><p class="glabel">同系列导航</p><div class="btngrid two"><button id="seriesPrevBtn">同系列上一集</button><button id="seriesNextBtn">同系列下一集</button></div></div>
-<div class="navgroup"><p class="glabel">回看</p><div class="btngrid"><button id="replayBtn" class="wide">回看这集</button></div></div>
-<div class="navgroup"><p class="glabel">高亮导航</p><div class="btngrid two"><button id="hlPrevBtn">上一处</button><button id="hlNextBtn">下一处</button><button id="seriesJumpPrevBtn">上一系列</button><button id="seriesJumpNextBtn">下一系列</button></div><div id="hlCount" style="text-align:center;font-size:.9em;margin-top:6px"></div></div>
+<div class="navgroup"><div class="btngrid"><button id="replayBtn" class="wide">回看这集</button></div></div>
+<div class="navgroup"><p class="glabel">高亮导航</p><div class="btngrid two"><button id="seriesJumpPrevBtn">上一系列</button><button id="seriesJumpNextBtn">下一系列</button></div><div id="hlCount" style="text-align:center;font-size:.9em;margin-top:6px"></div></div>
 <div id="now">尚未播放。</div><div id="segs"></div><div id="manuscript"></div></div>
 <div class="card"><h2 style="margin:4px 0">阅读分类</h2><div id="cats"></div></div>
 <h2>精选合集</h2><div id="albums"></div><div class="pager" id="albumPager"></div>
@@ -83,10 +87,11 @@ body.home #srcInfo{display:none!important}
 <h2 id="readingSection">阅读合集</h2><div id="fullMsg">加载中…</div><div style="margin:8px 0"><button class="small" onclick="setFullFilter('all')">全部</button> <button class="small" onclick="setFullFilter('over')">超3000字</button> <button class="small" onclick="setFullFilter('short')">200–3000字</button> <button class="small" onclick="setFullFilter('under')">不足200字</button> <button class="small" onclick="setFullFilter('mp3')">有原文MP3</button></div><div id="fullAlbums"></div><div class="pager" id="fullPager"></div>
 <h2>我的列表</h2><div id="playlist"></div><div class="pager" id="plPager"></div>
 <footer>本页内容整理自合法公开来源，版权归原作者及原媒体所有；本站仅整理展示获准使用的内容，准确性与可用性以原始来源为准，不代表原始发布者立场。如有侵权请联系删除。</footer>
+<div id="hitFloat" class="hitFloat" style="display:none"><button type="button" id="hitFloatPrev">上一处</button><span id="hitFloatCount"></span><button type="button" id="hitFloatNext">下一处</button></div>
 <div id="bar"><div id="prog"></div><div class="pbar"><i id="pbarFill" style="width:0%"></i></div>
 <div class="keys"><button id="resumeBtn">回到进度</button><button id="watchedBtn">常驻已看</button>
 <button id="playBtn">▶ 播放</button><button id="bottomBtn">底部↓</button></div></div>
-<script src="global-search.js?v=20261221slim"></script>
+<script src="global-search.js?v=20261221hitfloat"></script>
 <script>
 let M=null,queue=[],qIndex=-1,cur={ci:-1,ii:-1,seg:-1,useTts:false,mode:'audio'},navLock=false,albumPage=1,plPage=1,hitPage=1,hitList=[],searchIndex=null,searchSeq=0,searchQueue=[],curSearchIdx=-1,curKw='';
 let FULL=null,fullPage=1,fullFilter='all',fullOpen={},fullItemPage={};const FULLPER=5,FULLITEMPER=20;
@@ -365,7 +370,7 @@ function renderPlaylist(){playlist=playlist.filter(id=>M.collections.some(c=>c.i
  $('playlist').innerHTML=playlist.length?playlist.slice(s,s+PER).map((id,ii)=>{const i=s+ii,ci=M.collections.findIndex(c=>c.id===id),c=M.collections[ci];
   return `<div class="card"><b>${esc(c.title)}</b>（${c.items.length}篇/集） <button onclick="playItem(${ci},0,0)">🎧 听合集</button>
   <button class="ghost" onclick="movePl(${i},-1)">↑</button><button class="ghost" onclick="movePl(${i},1)">↓</button>
-  <button class="ghost" onclick="removePl(${i})">移除</button></div>`}).join(''):'<p>列表为空，点合集「加入列表」。</p>';
+  <button class="ghost" onclick="removePl(${i})">移除</button></div>`}).join(''):'';
  pager($('plPager'),plPage,playlist.length,PER,p=>{plPage=p;renderPlaylist()})}
 function addPlaylist(id){if(!playlist.includes(id)){playlist.push(id);store.set('playlist',playlist)}renderAlbums();renderPlaylist()}
 function removePl(i){playlist.splice(i,1);store.set('playlist',playlist);renderAlbums();renderPlaylist()}
@@ -498,17 +503,32 @@ $('seriesNextBtn').onclick=()=>navGuard(()=>seriesNav(1));
 /* 高亮导航：上一处/下一处在当前篇命中高亮间跳转（不回绕）；上一系列/下一系列切搜索结果系列 */
 let hlIdx=-1;
 function hlMarks(){return [...document.querySelectorAll('#manuscript mark')]}
-function hlCountText(){const n=hlMarks().length;
+function hlCountText(){const n=hlMarks().length;if(n&&floatMarks!==hlMarks()){floatMarks=hlMarks();floatIdx=hlIdx;floatUpdate()}
  $('hlCount').textContent=n?`本篇关键词命中 ${n} 处${hlIdx>=0?` · 当前第 ${hlIdx+1}/${n} 处`:''}`:''}
-function hlShow(i){const ms=hlMarks();if(!ms.length){$('hlCount').textContent='本篇暂无关键词高亮（先带关键词打开单篇）。';return false}
- if(i<0){$('hlCount').textContent=`已是第一处（共 ${ms.length} 处），不回绕。`;return false}
- if(i>=ms.length){$('hlCount').textContent=`已是最后一处（共 ${ms.length} 处），不回绕。`;return false}
- ms.forEach(m=>m.classList.remove('cur-hit'));hlIdx=i;ms[i].classList.add('cur-hit');
- ms[i].scrollIntoView({block:'center',behavior:'smooth'});hlCountText();return true}
+function hlShow(i){floatMarks=hlMarks();if(!floatMarks.length){$('hlCount').textContent='暂无关键词高亮。';floatUpdate();return false}return floatShow(i)}
 function hlNav(dir){const ms=hlMarks();if(!ms.length){hlShow(0);return}
  hlShow(hlIdx<0?(dir>0?0:ms.length-1):hlIdx+dir)}
-$('hlNextBtn').onclick=()=>hlNav(1);
-$('hlPrevBtn').onclick=()=>hlNav(-1);
+
+/* 悬浮命中框：一集/一篇/预览多处命中，上一处/下一处跳高亮，无命中不显示 */
+let floatMarks=[],floatIdx=-1;
+function floatUpdate(msg){const f=$('hitFloat');if(!f)return;
+ const vis=floatMarks.filter(m=>m.isConnected&&m.offsetParent!==null);
+ if(!vis.length){f.style.display='none';return}
+ f.style.display='flex';$('hitFloatCount').textContent=msg||((floatIdx>=0?floatIdx+1:0)+'/'+floatMarks.length+'处')}
+function floatSet(marks){floatMarks=marks||[];floatIdx=-1;floatUpdate()}
+function floatShow(i){if(!floatMarks.length){floatUpdate();return false}
+ if(i<0){floatUpdate('已是第一处');return false}
+ if(i>=floatMarks.length){floatUpdate('已是最后一处');return false}
+ document.querySelectorAll('mark.cur-hit').forEach(m=>m.classList.remove('cur-hit'));
+ floatIdx=i;hlIdx=i;floatMarks[i].classList.add('cur-hit');
+ floatMarks[i].scrollIntoView({block:'center',behavior:'smooth'});floatUpdate();return true}
+function floatNav(dir){if(!floatMarks.length)return;
+ floatShow(floatIdx<0?(dir>0?0:floatMarks.length-1):floatIdx+dir)}
+$('hitFloatPrev').onclick=e=>{e.stopPropagation();floatNav(-1)};
+$('hitFloatNext').onclick=e=>{e.stopPropagation();floatNav(1)};
+function previewActivate(el){const ms=[...el.querySelectorAll('mark.kwhl')];
+ el.onclick=e=>{e.stopPropagation();if(ms.length){floatSet(ms);floatShow(0)}};
+ if(ms.length&&!floatMarks.some(m=>m.isConnected))floatSet(ms)}
 function hlFocusFirst(tries){tries=tries||0;const ms=hlMarks();
  if(ms.length){hlShow(0);return}
  if(tries<12)setTimeout(()=>hlFocusFirst(tries+1),500)}
@@ -727,21 +747,21 @@ function bsHl(text,terms){let h=esc(text);(terms||[]).forEach(t=>{if(!t)return;
 function bsSentences(text){const out=[];let start=0;
  for(let i=0;i<text.length;i++)if('。！？!?；;\n'.includes(text[i])){out.push([start,i+1]);start=i+1}
  if(start<text.length)out.push([start,text.length]);return out}
-function bsPreviewHtml(text,terms){let idx=-1;
- for(const t of terms||[]){const i=text.indexOf(t);if(i>=0&&(idx<0||i<idx))idx=i}
- const sents=bsSentences(text);
- if(idx<0){const s=sents.slice(0,2).map(([a,b])=>text.slice(a,b).trim()).join('');
-  return bsHl(s.slice(0,240),terms)+(s.length>240?'…':'')}
- let si=sents.findIndex(([a,b])=>idx>=a&&idx<b);if(si<0)si=0;
- const cap=(s,max,fromEnd)=>{s=s.trim();return s.length<=max?s:(fromEnd?'…'+s.slice(-max):s.slice(0,max)+'…')};
- let hit=text.slice(sents[si][0],sents[si][1]).trim();
- if(hit.length>220){const rel=idx-sents[si][0]-(text.slice(sents[si][0],sents[si][1]).length-hit.length);
-  const a=Math.max(0,rel-90);hit=(a>0?'…':'')+hit.slice(a,a+220)+(a+220<hit.length?'…':'')}
- const prev=si>0?cap(text.slice(sents[si-1][0],sents[si-1][1]),140,true):'';
- const next=si+1<sents.length?cap(text.slice(sents[si+1][0],sents[si+1][1]),140,false):'';
- return (prev?'<span class="bs-ctx">'+bsHl(prev,terms)+'</span>':'')
-  +'<span class="bs-hit">'+bsHl(hit,terms)+'</span>'
-  +(next?'<span class="bs-ctx">'+bsHl(next,terms)+'</span>':'')}
+function bsPreviewHtml(text,terms){const sents=bsSentences(text);const hitSi=new Set();
+ for(const t of terms||[]){if(!t)continue;let i=text.indexOf(t);
+  while(i>=0){const si=sents.findIndex(([a,b])=>i>=a&&i<b);if(si>=0)hitSi.add(si);i=text.indexOf(t,i+Math.max(1,t.length))}}
+ if(!hitSi.size){const t=sents.slice(0,2).map(([a,b])=>text.slice(a,b).trim()).join('');
+  return bsHl(t.slice(0,240),terms)+(t.length>240?'…':'')}
+ const cap=(x,max,fromEnd)=>{x=x.trim();return x.length<=max?x:(fromEnd?'…'+x.slice(-max):x.slice(0,max)+'…')};
+ return [...hitSi].sort((a,b)=>a-b).map(si=>{
+  const prev=si>0?cap(text.slice(sents[si-1][0],sents[si-1][1]),140,true):'';
+  const next=si+1<sents.length?cap(text.slice(sents[si+1][0],sents[si+1][1]),140,false):'';
+  let hit=text.slice(sents[si][0],sents[si][1]).trim();
+  if(hit.length>300){const rel=Math.min(...(terms||[]).map(t=>hit.indexOf(t)).filter(x=>x>=0));
+   const a=Math.max(0,rel-120);hit=(a>0?'…':'')+hit.slice(a,a+300)+(a+300<hit.length?'…':'')}
+  return '<div class="hit-ctx">'+(prev?'<span class="bs-ctx">'+bsHl(prev,terms)+'</span>':'')
+   +'<span class="bs-hit">'+bsHl(hit,terms)+'</span>'
+   +(next?'<span class="bs-ctx">'+bsHl(next,terms)+'</span>':'')+'</div>'}).join('')}
 /* 用户爬取包方法：字幕直链实时取文稿（data-api.sanmanuela.net/subtitle/<urlid>/zh.srt，
    源自系列清单->分集接口 /api/url/index?movid= 的 subtitle 字段），句级前后句预览 */
 function bsParseSrt(txt){const out=[];
@@ -751,14 +771,16 @@ function bsParseSrt(txt){const out=[];
   const body=lines.slice(ti+1).join(' ').replace(/<[^>]+>/g,'').trim();
   if(body)out.push(body)}
  return out}
-function bsSegPreviewHtml(segs,terms){let si=segs.findIndex(t=>(terms||[]).some(k=>k&&t.includes(k)));
- if(si<0)return '';
- const prev=si>0?segs[si-1]:'',next=si+1<segs.length?segs[si+1]:'';
- return (prev?'<span class="bs-ctx">'+bsHl(prev,terms)+'</span>':'')
+function bsSegPreviewHtml(segs,terms){const hits=[];
+ segs.forEach((t,si)=>{if((terms||[]).some(k=>k&&t.includes(k)))hits.push(si)});
+ if(!hits.length)return '';
+ return hits.map(si=>'<div class="hit-ctx">'
+  +(si>0?'<span class="bs-ctx">'+bsHl(segs[si-1],terms)+'</span>':'')
   +'<span class="bs-hit">'+bsHl(segs[si],terms)+'</span>'
-  +(next?'<span class="bs-ctx">'+bsHl(next,terms)+'</span>':'')}
+  +(si+1<segs.length?'<span class="bs-ctx">'+bsHl(segs[si+1],terms)+'</span>':'')+'</div>').join('')}
 async function bsSrtPreview(urlid,terms){
- const r=await fetch('https://data-api.sanmanuela.net/subtitle/'+urlid+'/zh.srt');
+ const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),3500);
+ const r=await fetch('https://data-api.sanmanuela.net/subtitle/'+urlid+'/zh.srt',{signal:ctrl.signal});
  if(!r.ok)throw new Error('字幕直链 '+r.status);
  const txt=await r.text();
  if(txt.length<50)throw new Error('字幕为空');
@@ -768,10 +790,10 @@ function bsWatchPreviews(root){if(!root)return;
  const load=async el=>{if(el.dataset.bsDone)return;el.dataset.bsDone='1';
   const terms=JSON.parse(el.dataset.bsTerms||'[]');
   try{if(el.dataset.bsKind==='yh'&&el.dataset.bsUrlid){
-     const html=await bsSrtPreview(el.dataset.bsUrlid,terms);
-     if(html){el.innerHTML=html;return}}
+     try{const html=await bsSrtPreview(el.dataset.bsUrlid,terms);
+     if(html){el.innerHTML=html;previewActivate(el);return}}catch(e){}}
    const text=await bsBody(el.dataset.bsKind,+el.dataset.bsDoc);
-   el.innerHTML=bsPreviewHtml(text,terms)}
+   el.innerHTML=bsPreviewHtml(text,terms);previewActivate(el)}
   catch(e){el.textContent='正文预览加载失败（'+e.message+'），点标题看全文。'}};
  const els=root.querySelectorAll('.hit-body[data-bs-kind]:not([data-bs-done])');
  if(!('IntersectionObserver' in window)){els.forEach(load);return}
