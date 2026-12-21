@@ -20,6 +20,11 @@ mark{background:#ffe58a;padding:0 2px;border-radius:3px}
 #manuscript{margin-top:10px;border-top:1px solid #eee;padding-top:8px;line-height:1.9}
 #manuscript .ms-seg{cursor:pointer;padding:2px 0}
 .title-link{color:#7dd3fc;text-decoration:underline}
+.navgroup{margin:10px 0}.navgroup .glabel{font-size:.85em;color:#888;margin:0 0 6px}
+.btngrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.btngrid button{min-width:0;overflow-wrap:anywhere;min-height:52px;padding:10px 6px;font-size:.95em;line-height:1.3;white-space:normal;word-break:keep-all;border-radius:10px}
+.btngrid .wide{grid-column:1/-1}
+@media(min-width:640px){.btngrid{grid-template-columns:repeat(3,minmax(0,1fr))}.btngrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hist{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
 .hist-label{font-size:.85em;color:#666}
 .hist-chip{display:inline-flex;align-items:stretch;max-width:100%}
@@ -38,8 +43,10 @@ mark{background:#ffe58a;padding:0 2px;border-radius:3px}
 <div id="searchMsg"></div><div id="hits"></div><div class="pager" id="hitPager"></div></div>
 <div class="card" id="playerCard"><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
 <video id="playerV" controls playsinline preload="metadata" referrerpolicy="no-referrer" style="display:none"></video>
-<div style="margin:8px 0"><button id="listenAlbumBtn">🎧 听合集</button> <button id="modeBtn" style="display:none">视频</button> <button id="nextSegBtn">下一段</button> <button id="nextHitBtn">下一个命中</button> <button id="nextLessonBtn">下一课</button></div>
-<div style="margin:8px 0"><button id="searchNextBtn">搜索结果下一集</button> <button id="seriesNextBtn">同系列下一集</button> <button id="prevSegBtn">上一段</button> <button id="prevEpBtn">上一集</button> <button id="replayBtn">回看</button></div>
+<div class="navgroup"><p class="glabel">播放</p><div class="btngrid"><button id="listenAlbumBtn">🎧 听合集</button><button id="modeBtn" style="display:none">视频</button><button id="prevSegBtn">上一段</button><button id="nextSegBtn">下一段</button><button id="nextHitBtn">下一个命中</button><button id="nextLessonBtn">下一课</button></div></div>
+<div class="navgroup"><p class="glabel">搜索结果导航（按搜索顺序，可跨系列）</p><div class="btngrid two"><button id="searchPrevBtn">搜索结果命中上一集</button><button id="searchNextBtn">搜索结果命中下一集</button></div></div>
+<div class="navgroup"><p class="glabel">同系列导航（按系列集数，不跳其他系列）</p><div class="btngrid two"><button id="seriesPrevBtn">同系列上一集</button><button id="seriesNextBtn">同系列下一集</button></div></div>
+<div class="navgroup"><p class="glabel">回看</p><div class="btngrid"><button id="replayBtn" class="wide">回看这集</button></div></div>
 <div id="now">尚未播放。点合集「听合集」开始连续播放（默认音频 MP3，有视频的点「视频」切换）。点搜索结果直接播音频并打开文稿。</div><div id="segs"></div><div id="manuscript"></div></div>
 <div class="card"><h2 style="margin:4px 0">阅读栏目分类</h2><p><a href="#readingSection" style="display:inline-block;background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">阅读栏目 → 进全篇幅合集</a></p><div id="cats"></div></div>
 <h2>精选合集（同系列放一起）</h2><div id="albums"></div><div class="pager" id="albumPager"></div>
@@ -107,7 +114,14 @@ function renderManuscript(it,kw){const el=$('manuscript');if(!it){el.innerHTML='
   if(mk)setTimeout(()=>mk.scrollIntoView({block:'center',behavior:'smooth'}),350)}}
 
 /* TV集AI文字稿：源站字幕SRT实时取，逐句点句跳播、命中高亮 */
-async function loadTvTranscript(it,kw){if(!it||it.kind!=='tv'||it.body||it.transcript||it.sub===0)return;
+async function loadTvTranscript(it,kw){if(!it||it.kind!=='tv'||it.body||it.transcript)return;
+ if(it.sub===0){/* 源站无字幕:用本地AI转录文稿 */
+  try{const r=await fetch('transcripts/'+it.urlid+'.json');if(!r.ok)return;
+   const d=await r.json();if(!d.segments||!d.segments.length)return;
+   it.transcript={segments:d.segments};it.transcript_source='asr';
+   const c=M.collections[cur.ci];
+   if(c&&c.items[cur.ii]===it)renderManuscript(it,kw||curKw);
+  }catch(e){}return}
  try{const r=await fetch('https://data-api.sanmanuela.net/subtitle/'+it.urlid+'/zh.srt');
   if(!r.ok)return;const txt=await r.text();const segs=[];
   txt.split(/\n\s*\n/).forEach(b=>{const lines=b.trim().split('\n');
@@ -241,14 +255,21 @@ function playSearchQueueAt(si){const s=searchQueue[si];if(!s)return false;
  if(s.kind==='tv')playSearchTv(s.data,'audio',s.kw,si);
  else openIndexResult(s.kind,s.itemid,s.title,s.cat,s.kw,si);
  return true}
-$('searchNextBtn').onclick=()=>navGuard(()=>{
- if(!searchQueue.length){$('now').textContent='还没有搜索结果，请先在上方搜索框搜一个词。';return}
- let si=curSearchIdx;
+function curSearchPos(){let si=curSearchIdx;
  if(si<0){const c=M.collections[cur.ci],it=c&&c.items[cur.ii];
   si=searchQueue.findIndex(s=>it&&((s.kind==='tv'&&it.kind==='tv'&&s.data.movid===it.movid&&s.data.urlid===it.urlid)
    ||(s.kind!=='tv'&&it.itemid===s.itemid)))}
- if(si+1>=searchQueue.length){$('now').textContent='已经是最后一条搜索结果。';return}
+ return si}
+$('searchNextBtn').onclick=()=>navGuard(()=>{
+ if(!searchQueue.length){$('now').textContent='还没有搜索结果，请先在上方搜索框搜一个词。';return}
+ const si=curSearchPos();
+ if(si+1>=searchQueue.length){$('now').textContent='已到搜索结果末尾。';return}
  playSearchQueueAt(si+1)});
+$('searchPrevBtn').onclick=()=>navGuard(()=>{
+ if(!searchQueue.length){$('now').textContent='还没有搜索结果，请先在上方搜索框搜一个词。';return}
+ const si=curSearchPos();
+ if(si<=0){$('now').textContent='已到搜索结果开头。';return}
+ playSearchQueueAt(si-1)});
 /* 同系列下一集：TV按movid专辑+集号，文章按合集/系列+顺序；不凭标题相似 */
 function epNumber(it){const t=it.title||'';
  let m=t.match(/^\s*(\d{1,4})/);if(m)return +m[1];
@@ -258,12 +279,12 @@ function epNumber(it){const t=it.title||'';
  m=t.match(/第([一二三四五六七八九十])\s*[集篇讲课]/);if(m)return cn[m[1]];
  m=t.match(/^([一二三四五六七八九十])[、．.]/);if(m)return cn[m[1]];
  return null}
-function findSeriesNext(it,ci,ii){if(!it)return null;
+function findSeriesNeighbor(it,ci,ii,dir){if(!it)return null;
  const curEp=epNumber(it);let best=null;
  const consider=(cand,cci,cii,fromSearch)=>{const ep=epNumber(cand);
-  if(curEp!==null&&ep!==null&&ep<=curEp)return;
+  if(curEp!==null&&ep!==null&&(dir>0?ep<=curEp:ep>=curEp))return;
   const score=ep===null?1e9:ep;
-  if(!best||score<best.score)best={ci:cci,ii:cii,item:cand,score,fromSearch}};
+  if(!best||(dir>0?score<best.score:score>best.score))best={ci:cci,ii:cii,item:cand,score,fromSearch}};
  M.collections.forEach((c,cci)=>c.items.forEach((cand,cii)=>{
   if(cci===ci&&cii===ii)return;
   if(it.kind==='tv'){if(cand.kind==='tv'&&cand.movid===it.movid)consider(cand,cci,cii,false)}
@@ -273,51 +294,50 @@ function findSeriesNext(it,ci,ii){if(!it)return null;
    consider({kind:'tv',movid:s.data.movid,urlid:s.data.urlid,title:s.data.title,album:s.data.album},-1,-1,true)});
  if(best&&best.fromSearch)return{searchData:best.item};
  if(best&&(curEp===null||best.score<1e9))return best;
- /* 无集号时按合集顺序取下一篇（文章系列） */
- if(it.kind!=='tv'&&ci>=0&&ii+1<M.collections[ci].items.length)
-  return{ci,ii:ii+1,item:M.collections[ci].items[ii+1]};
+ /* 无集号时按合集顺序取相邻篇（文章系列） */
+ if(it.kind!=='tv'&&ci>=0&&M.collections[ci].items[ii+dir])
+  return{ci,ii:ii+dir,item:M.collections[ci].items[ii+dir]};
  return null}
-$('seriesNextBtn').onclick=()=>navGuard(async()=>{const c=M.collections[cur.ci],it=c&&c.items[cur.ii];
- if(!it){$('now').textContent='请先播放一篇/集，再找同系列下一集。';return}
- const nxt=findSeriesNext(it,cur.ci,cur.ii);
+async function seriesNav(dir){const c=M.collections[cur.ci],it=c&&c.items[cur.ii];
+ const label=dir>0?'下一集':'上一集';
+ if(!it){$('now').textContent='请先播放一篇/集，再找同系列'+label+'。';return}
+ const nxt=findSeriesNeighbor(it,cur.ci,cur.ii,dir);
  if(nxt){if(nxt.searchData){playSearchTv(nxt.searchData,'audio',curKw);return}
   playItem(nxt.ci,nxt.ii,0,0,false,'audio',true,curKw);return}
- /* 大集补强：TV同专辑拉全集列表，按序号找下一集（标题序号递增即同系列） */
+ /* 大集补强：TV同专辑拉全集列表，按序号找相邻集（标题序号递增即同系列） */
  if(it.kind==='tv'&&it.movid){try{
    const d=await fetchJsonRetry('https://service.sanmanuela.net/api/tv.movie/detail?movid='+it.movid);
    const list=((d.data||{}).url_list)||[];
    const curEp=epNumber(it);
    const cand=list.map(e=>({urlid:e.urlid,title:e.title,ep:epNumber({title:e.title})}))
-     .filter(e=>e.urlid!==it.urlid&&(curEp===null||e.ep===null||e.ep>curEp))
-     .sort((a,b)=>(a.ep??1e9)-(b.ep??1e9))[0];
+     .filter(e=>e.urlid!==it.urlid&&(curEp===null||e.ep===null||(dir>0?e.ep>curEp:e.ep<curEp)))
+     .sort((a,b)=>dir>0?(a.ep??1e9)-(b.ep??1e9):(b.ep??-1)-(a.ep??-1))[0];
    if(cand){playSearchTv({movid:it.movid,urlid:cand.urlid,title:cand.title,album:it.album||c.title},'audio',curKw);return}
   }catch(e){}}
  /* 文章大集：标题前缀相同+序号递增（series.json 预归类，同分类防误合并） */
  if(it.kind!=='tv'&&it.itemid){try{
    if(!FULL)await loadFull();
-   const fnx=FULL&&FULL.next[String(it.itemid)];
-   if(fnx){openFullArticle('article',fnx,'','',curKw);return}
+   const link=dir>0?(FULL&&FULL.next[String(it.itemid)]):(FULL&&FULL.prev[String(it.itemid)]);
+   if(link){openFullArticle('article',link,'','',curKw);return}
    if(!window._series)window._series=await fetch('series.json').then(r=>r.json());
-   const nx=window._series[String(it.itemid)];
+   let nx=null;
+   if(dir>0)nx=window._series[String(it.itemid)];
+   else{const inv=Object.entries(window._series).find(([k,v])=>String(v)===String(it.itemid));nx=inv?+inv[0]:null}
    if(nx){openFullArticle('article',nx,'','',curKw);return}
   }catch(e){}}
- $('now').textContent='未找到同系列下一集。'});
-/* 上一段/上一集/回看（与下一段/搜索下一集/同系列下一集独立） */
+ $('now').textContent='未找到同系列'+label+'。'}
+$('seriesNextBtn').onclick=()=>navGuard(()=>seriesNav(1));
+$('seriesPrevBtn').onclick=()=>navGuard(()=>seriesNav(-1));
+/* 上一段/回看这集（与搜索导航/同系列导航独立） */
 $('prevSegBtn').onclick=()=>navGuard(()=>{const c=M.collections[cur.ci];
  if(!c){$('now').textContent='请先播放一篇/集。';return}
  if(cur.seg>0)playItem(cur.ci,cur.ii,cur.seg-1,0,cur.useTts,cur.mode,true,curKw);
  else $('now').textContent='已是第一段。'});
-$('prevEpBtn').onclick=()=>navGuard(()=>{
- /* 优先搜索结果顺序上一条，其次当前队列上一集；不回绕 */
- if(searchQueue.length&&curSearchIdx>0){playSearchQueueAt(curSearchIdx-1);return}
- if(searchQueue.length&&curSearchIdx===0){$('now').textContent='已是第一集（搜索结果第一条）。';return}
- const _c=M.collections[cur.ci],_it=_c&&_c.items[cur.ii];
- if(_it&&_it.itemid&&FULL&&FULL.prev[String(_it.itemid)]){openFullArticle('article',FULL.prev[String(_it.itemid)],'','',curKw);return}
- if(qIndex>0){const q=queue[qIndex-1];playItem(q.ci,q.ii,0,0,false,'audio',true,curKw);return}
- $('now').textContent='已是第一集。'});
 $('replayBtn').onclick=()=>navGuard(()=>{const c=M.collections[cur.ci];
- if(!c){$('now').textContent='请先播放一篇/集，再回看。';return}
- playItem(cur.ci,cur.ii,0,0,cur.useTts,cur.mode,true,curKw)});
+ if(!c){$('now').textContent='请先播放一篇/集，再回看这集。';return}
+ /* 回看这集：只归零重播当前集，不切换、不改队列/已听记录 */
+ if(cur.seg>0){playItem(cur.ci,cur.ii,0,0,cur.useTts,cur.mode,true,curKw);return}
+ const v=activeEl();try{v.currentTime=0}catch(e){}v.play().catch(()=>{});});
 $('listenAlbumBtn').onclick=()=>{const ci=cur.ci>=0?cur.ci:0,c=M.collections[ci];if(!c)return;
  let ii=c.items.findIndex((it,j)=>!watched[c.id+'-'+j]);if(ii<0)ii=0;playItem(ci,ii,0)};
 function onEnded(){const c=M.collections[cur.ci];if(!c)return;const it=c.items[cur.ii];

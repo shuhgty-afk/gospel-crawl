@@ -12,7 +12,7 @@ button.ghost{background:#eee;color:#222}input,select{font-size:1em;padding:10px;
 video{width:100%;max-height:55vh;background:#000;border-radius:12px}audio{width:100%}
 .ep{padding:8px;border-bottom:1px solid #eee;cursor:pointer}.ep.cur{background:#fdeeda;font-weight:bold}
 #bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:8px;z-index:9999}
-#bar .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#bar button{padding:12px 2px;font-size:.92em;white-space:nowrap;overflow:hidden}
+#bar .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#bar button{padding:10px 2px;font-size:.88em;white-space:normal;line-height:1.25;min-height:44px;word-break:keep-all}
 #prog{text-align:center;font-size:.85em;margin-bottom:6px}.pbar{height:6px;background:#eee;border-radius:3px}.pbar i{display:block;height:100%;background:#8a3324;border-radius:3px}
 .pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0;flex-wrap:wrap}
 footer{color:#888;font-size:12px;text-align:center;margin-top:24px}.tag{background:#fdeeda;border-radius:6px;padding:2px 8px;font-size:.85em}
@@ -24,6 +24,11 @@ mark.kwhl{background:#ffe45c;color:#111;padding:0 2px;border-radius:3px;font-wei
 @media (prefers-color-scheme:dark){mark.kwhl{background:#ffd400;color:#000}}
 #transcriptBody{max-height:55vh;overflow:auto}
 .ep .tbtn{padding:4px 10px;font-size:.85em;margin-left:8px}
+.navgroup{margin:10px 0}.navgroup .glabel{font-size:.85em;color:#888;margin:0 0 6px}
+.btngrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.btngrid button{min-width:0;overflow-wrap:anywhere;min-height:52px;padding:10px 6px;font-size:.95em;line-height:1.3;white-space:normal;word-break:keep-all;border-radius:10px}
+.btngrid .wide{grid-column:1/-1}
+@media(min-width:640px){.btngrid{grid-template-columns:repeat(3,minmax(0,1fr))}.btngrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hist{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
 .hist-label{font-size:.85em;color:#666}
 .hist-chip{display:inline-flex;align-items:stretch;max-width:100%}
@@ -45,10 +50,11 @@ mark.kwhl{background:#ffe45c;color:#111;padding:0 2px;border-radius:3px;font-wei
 
 <div class="card"><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
 <video id="playerV" controls playsinline referrerpolicy="no-referrer" style="display:none"></video>
-<div class="ctrls"><button id="listenAlbumBtn">🎧 听合集</button><button id="modeBtn">视频</button>
-<button class="ghost" id="nextSegBtn">下一段</button><button class="ghost" id="nextHitBtn">下一个命中</button>
-<button class="ghost" id="nextLessonBtn">下一课</button><button class="ghost" id="transcriptBtn">文字稿</button>
-<span class="tag">默认音频播放，点「视频」切同集视频，再点切回音频；播完自动连续播放下一个命中</span></div>
+<div class="navgroup"><p class="glabel">播放</p><div class="btngrid"><button id="listenAlbumBtn">🎧 听合集</button><button id="modeBtn">视频</button><button class="ghost" id="prevSegBtn">上一段</button><button class="ghost" id="nextSegBtn">下一段</button><button class="ghost" id="nextHitBtn">下一个命中</button><button class="ghost" id="nextLessonBtn">下一课</button><button class="ghost wide" id="transcriptBtn">文字稿</button></div>
+<p><span class="tag">默认音频播放，点「视频」切同集视频，再点切回音频；播完自动连续播放下一个命中</span></p></div>
+<div class="navgroup"><p class="glabel">搜索结果导航（按搜索顺序，可跨系列）</p><div class="btngrid two"><button id="searchPrevBtn">搜索结果命中上一集</button><button id="searchNextBtn">搜索结果命中下一集</button></div></div>
+<div class="navgroup"><p class="glabel">同系列导航（按系列集数，不跳其他系列）</p><div class="btngrid two"><button id="seriesPrevBtn">同系列上一集</button><button id="seriesNextBtn">同系列下一集</button></div></div>
+<div class="navgroup"><p class="glabel">回看</p><div class="btngrid"><button id="replayBtn" class="wide">回看这集</button></div></div>
 <div id="now">尚未播放。点合集「🎧 听合集」开始连续播放（默认音频）。</div></div>
 
 <div class="card" id="transcriptCard" style="display:none">
@@ -207,6 +213,33 @@ $('nextLessonBtn').onclick=()=>{if(guard())return;
  if(cur.album<0)return playQueueIndex(0);
  if(cur.album+1<V.length){activeEl().pause();playAlbum(cur.album+1,0);}
  else $('now').textContent='没有更多合集。';};
+/* 五导航：搜索顺序与同系列严格区分；回看只归零 */
+$('searchNextBtn').onclick=()=>{if(guard())return;
+ if(cur.album<0){$('now').textContent='请先播放一集，再用搜索结果导航。';return}
+ if(queuePos()+1>=queueTotal()){$('now').textContent='已到搜索结果末尾。';return}
+ activeEl().pause();playQueueIndex(queuePos()+1);};
+$('searchPrevBtn').onclick=()=>{if(guard())return;
+ if(cur.album<0){$('now').textContent='请先播放一集，再用搜索结果导航。';return}
+ if(queuePos()<=0){$('now').textContent='已到搜索结果开头。';return}
+ activeEl().pause();playQueueIndex(queuePos()-1);};
+function seriesNav(dir){if(guard())return;
+ if(cur.album<0){$('now').textContent='请先播放一集，再找同系列'+(dir>0?'下一集':'上一集')+'。';return}
+ const x=V[cur.album],full=M.albums.find(a=>a.movid===x.a.movid)||x.a;
+ const ei=full.episodes.findIndex(e=>e.urlid===x.eps[cur.ep].urlid);
+ const t=full.episodes[ei+dir];
+ if(!t){$('now').textContent='未找到同系列'+(dir>0?'下一集':'上一集')+'。';return}
+ let ai=V.findIndex(v=>v.a.movid===full.movid),ti=V[ai].eps.findIndex(e=>e.urlid===t.urlid);
+ if(ti<0){$('kw').value='';applySearch();ai=V.findIndex(v=>v.a.movid===full.movid);
+  ti=V[ai].eps.findIndex(e=>e.urlid===t.urlid);}
+ activeEl().pause();playAlbum(ai,ti);}
+$('seriesNextBtn').onclick=()=>seriesNav(1);
+$('seriesPrevBtn').onclick=()=>seriesNav(-1);
+$('prevSegBtn').onclick=()=>{if(guard()||cur.album<0)return;
+ if(cur.ep>0)playAlbum(cur.album,cur.ep-1);
+ else $('now').textContent='已是第一段。';};
+$('replayBtn').onclick=()=>{if(guard())return;
+ if(cur.album<0){$('now').textContent='请先播放一集，再回看这集。';return}
+ const v=activeEl();try{v.currentTime=0}catch(e){}v.play().catch(()=>{});};
 function autoNext(){markWatched();playQueueIndex(queuePos()+1);}
 $('playerA').addEventListener('ended',autoNext);
 $('playerV').addEventListener('ended',autoNext);
@@ -254,7 +287,11 @@ async function openTranscript(ai,ei){const x=V[ai];if(!x||!x.eps[ei])return;
  $('transcriptMeta').textContent='正在取AI文字稿…';$('transcriptBody').innerHTML='';
  $('transcriptCard').scrollIntoView({behavior:'smooth',block:'start'});
  try{const r=await fetch('https://data-api.sanmanuela.net/subtitle/'+e.urlid+'/zh.srt');
-  const txt=await r.text();const segs=parseSrt(txt);
+  const txt=await r.text();let segs=parseSrt(txt);let asr=false;
+  if(!segs.length){/* 源站无字幕:用本地AI转录文稿 */
+   try{const r2=await fetch('transcripts/'+e.urlid+'.json');
+    if(r2.ok){const d=await r2.json();
+     segs=(d.segments||[]).map(s=>({s:s.start,e:s.end,t:s.text}));asr=segs.length>0;}}catch(_){}}
   if(!segs.length){$('transcriptMeta').textContent='这一集暂无AI文字稿（源站字幕未生成）。';return;}
   if(tr.urlid!==e.urlid)return;tr.segs=segs;trCur=-1;
   const chars=segs.reduce((n,s)=>n+s.t.length,0),kw=curKw();
