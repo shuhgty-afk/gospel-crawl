@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221bodypreview"><meta name="viewport" content="width=device-width,initial-scale=1"><title>短篇集 · 福音站阅读栏目全篇幅</title>
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221hljump"><meta name="viewport" content="width=device-width,initial-scale=1"><title>短篇集 · 福音站阅读栏目全篇幅</title>
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:12px 12px 190px;background:#f7f5f0;color:#222}
 header{position:sticky;top:0;background:#f7f5f0;padding:8px 0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -17,6 +17,8 @@ video{width:100%;max-height:55vh;background:#000;border-radius:12px}
 footer{color:#888;font-size:12px;text-align:center;margin-top:24px}.tag{background:#fdeeda;border-radius:6px;padding:2px 8px;font-size:.85em}
 summary{cursor:pointer;font-weight:bold}
 mark{background:#ffe58a;padding:0 2px;border-radius:3px}
+mark.cur-hit{background:#ff9f1a!important;outline:3px solid #8a3324;border-radius:3px}
+.album-intro{margin:6px 0}.album-intro summary{cursor:pointer;color:#8a3324;font-weight:normal}
 #manuscript{margin-top:10px;border-top:1px solid #eee;padding-top:8px;line-height:1.9}
 #manuscript .ms-seg{cursor:pointer;padding:2px 0}
 .title-link{color:#7dd3fc;text-decoration:underline}
@@ -66,6 +68,7 @@ body.home{padding-bottom:40px}
 <div class="navgroup"><p class="glabel">搜索结果导航（按搜索顺序，可跨系列）</p><div class="btngrid two"><button id="searchPrevBtn">搜索结果命中上一集</button><button id="searchNextBtn">搜索结果命中下一集</button></div></div>
 <div class="navgroup"><p class="glabel">同系列导航（按系列集数，不跳其他系列）</p><div class="btngrid two"><button id="seriesPrevBtn">同系列上一集</button><button id="seriesNextBtn">同系列下一集</button></div></div>
 <div class="navgroup"><p class="glabel">回看</p><div class="btngrid"><button id="replayBtn" class="wide">回看这集</button></div></div>
+<div class="navgroup"><p class="glabel">高亮导航（文稿关键词命中处 / 搜索结果系列）</p><div class="btngrid two"><button id="hlPrevBtn">上一处</button><button id="hlNextBtn">下一处</button><button id="seriesJumpPrevBtn">上一系列</button><button id="seriesJumpNextBtn">下一系列</button></div><div id="hlCount" style="text-align:center;font-size:.9em;margin-top:6px"></div></div>
 <div id="now">尚未播放。点合集「听合集」开始连续播放（默认音频 MP3，有视频的点「视频」切换）。点搜索结果直接播音频并打开文稿。</div><div id="segs"></div><div id="manuscript"></div></div>
 <div class="card"><h2 style="margin:4px 0">阅读栏目分类</h2><p><a href="#readingSection" style="display:inline-block;background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">阅读栏目 → 进全篇幅合集</a></p><div id="cats"></div></div>
 <h2>精选合集（同系列放一起）</h2><div id="albums"></div><div class="pager" id="albumPager"></div>
@@ -135,10 +138,13 @@ function renderManuscript(it,kw){const el=$('manuscript');if(!it){el.innerHTML='
  else if(it.transcript&&it.transcript.segments){title=it.transcript_source==='subtitle'?'AI文字稿（源站字幕，点句跳播）':'AI文字稿（源站无文稿，AI转录未校对，点句跳播）';
   html=it.transcript.segments.map(s=>`<div class="ms-seg" onclick="seekManuscript(${s.start})">[${Math.floor(s.start/60)}:${String(Math.floor(s.start%60)).padStart(2,'0')}] ${highlight(s.text,kw)}</div>`).join('')}
  else if(it.kind==='tv'){title='文稿（专辑介绍，源站本集无文字稿）';
-  html=`<p><b>${highlight(it.title,kw)}</b>${it.speaker?' · '+esc(it.speaker):''}</p><p>${highlight(it.album_intro||it.intro||'',kw)}</p>`}
+  const ai=it.album_intro||it.intro||'';
+  html=`<p><b>${highlight(it.title,kw)}</b>${it.speaker?' · '+esc(it.speaker):''}</p>`
+   +(ai.length>300?`<details class="album-intro"><summary>专辑介绍（点开看）</summary><p>${highlight(ai,kw)}</p></details>`
+                   :`<p>${highlight(ai,kw)}</p>`)}
  else if(it.kind==='article'){title='原文文稿';html='<p>源站空正文（源站页面本身无正文文字，已核实，不冒充全文）。</p>'}
  else{el.innerHTML='';return}
- el.innerHTML=`<h3 style="margin:6px 0">${title}</h3>`+html;
+ el.innerHTML=`<h3 style="margin:6px 0">${title}</h3>`+html;hlIdx=-1;if(typeof hlCountText==='function')hlCountText();
  if(kw){const mk=el.querySelector('mark');
   if(mk)setTimeout(()=>mk.scrollIntoView({block:'center',behavior:'smooth'}),350)}}
 
@@ -175,13 +181,14 @@ function renderCats(){$('cats').innerHTML=`<p>文库文章总量级约 <b>${M.to
  M.category_tree.map(g=>`<details><summary>${esc(g.name)}（约${g.total}篇）</summary><p>${g.children.map(c=>esc(c.name)+' '+c.total).join(' · ')}</p></details>`).join('')}
 function renderAlbums(){const s=(albumPage-1)*PER;
  $('albums').innerHTML=M.collections.slice(s,s+PER).map((c,ii)=>{const i=s+ii;return `<div class="card">
- <h3>${esc(c.title)}</h3><p>${esc(c.category)}${c.total_in_source?` · 源站约${c.total_in_source}篇`:''} · 已收 ${c.items.length} 篇/集<br>${esc(c.intro)}</p>
+ <h3>${esc(c.title)}</h3><p>${esc(c.category)}${c.total_in_source?` · 源站约${c.total_in_source}篇`:''} · 已收 ${c.items.length} 篇/集</p>
+ ${c.intro?`<details class="album-intro"><summary>合集简介（点开看）</summary><p>${esc(c.intro)}</p></details>`:''}
  <button onclick="playItem(${i},0,0)">🎧 听合集</button>
  <button class="ghost" onclick="addPlaylist('${c.id}')">${playlist.includes(c.id)?'已在列表':'加入列表'}</button>
  ${c.items.map((it,j)=>`<div class="ep ${cur.ci===i&&cur.ii===j?'cur':''}" onclick="playItem(${i},${j},0)">${watched[c.id+'-'+j]?'✓ ':''}${j+1}. <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="${deepLink(it)}">${esc(it.title)}</a>（${meta(it)}）${it.has_full_narration?' <span class="tag">全文解说</span>':''}
  ${it.has_video?`<button class="small" onclick="event.stopPropagation();playItem(${i},${j},0,0,false,'video')">▶ 视频</button>`:''}
  <button class="small ghost" onclick="event.stopPropagation();copyLink(deepLink(M.collections[${i}].items[${j}]),this)">复制链接</button>
- <br><small>${esc(it.intro||'')}</small></div>`).join('')}</div>`}).join('');
+ ${it.intro?`<br><small>${esc(it.intro.length>60?it.intro.slice(0,60)+'…':it.intro)}</small>`:''}</div>`).join('')}</div>`}).join('');
  pager($('albumPager'),albumPage,M.collections.length,PER,p=>{albumPage=p;renderAlbums()});renderProg()}
 
 /* ---- 全站合集（全篇幅）：分类合集分页 + 合集内篇目分页懒渲染 ---- */
@@ -357,6 +364,41 @@ async function seriesNav(dir){const c=M.collections[cur.ci],it=c&&c.items[cur.ii
   }catch(e){}}
  $('now').textContent='未找到同系列'+label+'。'}
 $('seriesNextBtn').onclick=()=>navGuard(()=>seriesNav(1));
+/* 高亮导航：上一处/下一处在当前篇命中高亮间跳转（不回绕）；上一系列/下一系列切搜索结果系列 */
+let hlIdx=-1;
+function hlMarks(){return [...document.querySelectorAll('#manuscript mark')]}
+function hlCountText(){const n=hlMarks().length;
+ $('hlCount').textContent=n?`本篇关键词命中 ${n} 处${hlIdx>=0?` · 当前第 ${hlIdx+1}/${n} 处`:''}`:''}
+function hlShow(i){const ms=hlMarks();if(!ms.length){$('hlCount').textContent='本篇暂无关键词高亮（先带关键词打开单篇）。';return false}
+ if(i<0){$('hlCount').textContent=`已是第一处（共 ${ms.length} 处），不回绕。`;return false}
+ if(i>=ms.length){$('hlCount').textContent=`已是最后一处（共 ${ms.length} 处），不回绕。`;return false}
+ ms.forEach(m=>m.classList.remove('cur-hit'));hlIdx=i;ms[i].classList.add('cur-hit');
+ ms[i].scrollIntoView({block:'center',behavior:'smooth'});hlCountText();return true}
+function hlNav(dir){const ms=hlMarks();if(!ms.length){hlShow(0);return}
+ hlShow(hlIdx<0?(dir>0?0:ms.length-1):hlIdx+dir)}
+$('hlNextBtn').onclick=()=>hlNav(1);
+$('hlPrevBtn').onclick=()=>hlNav(-1);
+function hlFocusFirst(tries){tries=tries||0;const ms=hlMarks();
+ if(ms.length){hlShow(0);return}
+ if(tries<12)setTimeout(()=>hlFocusFirst(tries+1),500)}
+function queueSeriesKey(s){return s.kind==='tv'?'tv:'+(s.data.album||s.data.movid):'cat:'+(s.cat||s.kind)}
+function seriesJump(dir){const label=dir>0?'下一系列':'上一系列';
+ if(searchQueue.length){const si=curSearchPos();
+  if(si<0){playSearchQueueAt(dir>0?0:searchQueue.length-1);hlFocusFirst();return}
+  const curKey=queueSeriesKey(searchQueue[si]);let t=-1;
+  for(let i=si+dir;i>=0&&i<searchQueue.length;i+=dir)
+   if(queueSeriesKey(searchQueue[i])!==curKey){t=i;break}
+  if(t<0){$('now').textContent=dir>0?'已是搜索结果最后一个系列。':'已是搜索结果第一个系列。';return}
+  if(dir<0){const k=queueSeriesKey(searchQueue[t]);
+   while(t-1>=0&&queueSeriesKey(searchQueue[t-1])===k)t--}
+  playSearchQueueAt(t);hlFocusFirst();return}
+ const ci=cur.ci+dir;
+ if(cur.ci<0||ci<0||ci>=M.collections.length){
+  $('now').textContent=cur.ci<0?'请先打开一篇/集，再切系列。':(dir>0?'已是最后一个系列。':'已是第一个系列。');return}
+ playItem(ci,0,0,0,false,'audio',true,curKw);hlFocusFirst()}
+$('seriesJumpNextBtn').onclick=()=>navGuard(()=>seriesJump(1));
+$('seriesJumpPrevBtn').onclick=()=>navGuard(()=>seriesJump(-1));
+
 $('seriesPrevBtn').onclick=()=>navGuard(()=>seriesNav(-1));
 /* 上一段/回看这集（与搜索导航/同系列导航独立） */
 $('prevSegBtn').onclick=()=>navGuard(()=>{const c=M.collections[cur.ci];

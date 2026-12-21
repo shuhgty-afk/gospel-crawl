@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221bodypreview"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221hljump"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>于宏洁专栏 · 福音爬取站</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <style>
@@ -52,7 +52,10 @@ body.home{padding-bottom:40px}
 #albums.title-only .card{padding:8px 14px}
 #albums.title-only img.thumb,#albums.title-only .card>p,#albums.title-only .card>button{display:none!important}
 #albums.title-only .ep{padding:4px 8px}
-#albums.body-only h3,#albums.body-only img.thumb,#albums.body-only .card>button,#albums.body-only summary{display:none!important}
+#albums.body-only h3,#albums.body-only img.thumb,#albums.body-only .card>button,#albums.body-only summary,#albums.body-only .card>p{display:none!important}
+#albums.searching img.thumb,#albums.searching .album-meta,#albums.searching .album-intro{display:none!important}
+.album-intro{margin:6px 0}.album-intro summary{cursor:pointer;color:#8a3324;font-weight:normal}
+mark.cur-hit{background:#ff9f1a!important;outline:3px solid #8a3324;border-radius:3px}
 #albums.body-only .ep .tbtn{display:inline-block}
 .hit-body{line-height:1.7;margin:4px 0 8px}.bs-ctx{color:#666}.bs-hit{font-weight:600}
 
@@ -76,6 +79,7 @@ body.home{padding-bottom:40px}
 <div class="navgroup"><p class="glabel">搜索结果导航（按搜索顺序，可跨系列）</p><div class="btngrid two"><button id="searchPrevBtn">搜索结果命中上一集</button><button id="searchNextBtn">搜索结果命中下一集</button></div></div>
 <div class="navgroup"><p class="glabel">同系列导航（按系列集数，不跳其他系列）</p><div class="btngrid two"><button id="seriesPrevBtn">同系列上一集</button><button id="seriesNextBtn">同系列下一集</button></div></div>
 <div class="navgroup"><p class="glabel">回看</p><div class="btngrid"><button id="replayBtn" class="wide">回看这集</button></div></div>
+<div class="navgroup"><p class="glabel">高亮导航（文稿关键词命中处 / 搜索结果系列）</p><div class="btngrid two"><button id="hlPrevBtn">上一处</button><button id="hlNextBtn">下一处</button><button id="seriesJumpPrevBtn">上一系列</button><button id="seriesJumpNextBtn">下一系列</button></div><div id="hlCount" style="text-align:center;font-size:.9em;margin-top:6px"></div></div>
 <div id="now">尚未播放。点合集「🎧 听合集」开始连续播放（默认音频）。</div></div>
 
 <div class="card" id="transcriptCard" style="display:none">
@@ -284,12 +288,12 @@ async function applySearch(){const kwRaw=$('kw').value.trim();
   +(scope!=='title'?`（正文索引查询 ${bsMs}ms）`:'')
   +(n===0?'。<b>无命中。</b>':'。');
  albumPage=1;renderAlbums();}
-function renderAlbums(){const s=(albumPage-1)*PER;$('albums').className=resultMode==='title'?'title-only':resultMode==='body'?'body-only':'';
+function renderAlbums(){const s=(albumPage-1)*PER;$('albums').className=(resultMode==='title'?'title-only':resultMode==='body'?'body-only':'')+(curTerms.length?' searching':'');
  $('albums').innerHTML=V.slice(s,s+PER).map((x,ii)=>{const i=s+ii,a=x.a;return `<div class="card" id="album-${i}">
  ${a.thumb?`<img class="thumb" src="${a.thumb}" alt="">`:''}
- <h3>${hl(a.title)}</h3><p>讲员：${esc(a.speaker)} · 来源机构：${esc(a.source)} · ${esc(a.language)}<br>
+ <h3>${hl(a.title)}</h3><p class="album-meta">讲员：${esc(a.speaker)} · 来源机构：${esc(a.source)} · ${esc(a.language)}<br>
  本专栏收 ${x.eps.length} 集${a.excluded_other_speaker?`（原合集 ${a.total_episodes} 集，剔除他人 ${a.excluded_other_speaker} 集）`:''}</p>
- <p>${esc(a.intro||'')}</p>
+ ${a.intro?`<details class="album-intro"><summary>合集简介（点开看）</summary><p>${esc(a.intro)}</p></details>`:''}
  <button onclick="playAlbum(${i},0)">🎧 听合集</button>
  <button class="ghost" onclick="addPlaylist(${i})">${playlist.includes(a.movid)?'已在列表':'加入列表'}</button>
  <details ${cur.album===i||resultMode!=='all'?'open':''}><summary>分集列表（${x.eps.length} 集，点集播放）</summary>
@@ -388,6 +392,30 @@ function seriesNav(dir){if(guard())return;
   ti=V[ai].eps.findIndex(e=>e.urlid===t.urlid);}
  activeEl().pause();playAlbum(ai,ti);}
 $('seriesNextBtn').onclick=()=>seriesNav(1);
+/* 高亮导航：上一处/下一处在当前集文稿命中高亮间跳转（不回绕）；上一系列/下一系列切搜索结果合集 */
+let hlIdx=-1;
+function hlMarks(){return [...document.querySelectorAll('#transcriptBody mark.kwhl')]}
+function hlCountText(){const n=hlMarks().length;
+ $('hlCount').textContent=n?`本集关键词命中 ${n} 处${hlIdx>=0?` · 当前第 ${hlIdx+1}/${n} 处`:''}`:''}
+function hlShow(i){const ms=hlMarks();if(!ms.length){$('hlCount').textContent='本集暂无关键词高亮（先带关键词打开文字稿）。';return false}
+ if(i<0){$('hlCount').textContent=`已是第一处（共 ${ms.length} 处），不回绕。`;return false}
+ if(i>=ms.length){$('hlCount').textContent=`已是最后一处（共 ${ms.length} 处），不回绕。`;return false}
+ ms.forEach(m=>m.classList.remove('cur-hit'));hlIdx=i;ms[i].classList.add('cur-hit');
+ ms[i].scrollIntoView({block:'center',behavior:'smooth'});hlCountText();return true}
+function hlNav(dir){const ms=hlMarks();if(!ms.length){hlShow(0);return}
+ hlShow(hlIdx<0?(dir>0?0:ms.length-1):hlIdx+dir)}
+$('hlNextBtn').onclick=()=>hlNav(1);
+$('hlPrevBtn').onclick=()=>hlNav(-1);
+function hlFocusFirst(tries){tries=tries||0;const ms=hlMarks();
+ if(ms.length){hlShow(0);return}
+ if(tries<12)setTimeout(()=>hlFocusFirst(tries+1),500)}
+function seriesJump(dir){if(cur.album<0){$('now').textContent='请先播放一集，再切系列。';return}
+ const ai=cur.album+dir;
+ if(ai<0||ai>=V.length){$('now').textContent=dir>0?'已是搜索结果最后一个系列。':'已是搜索结果第一个系列。';return}
+ playAlbum(ai,0);openTranscript(ai,0);hlFocusFirst()}
+$('seriesJumpNextBtn').onclick=()=>{if(!guard())seriesJump(1)};
+$('seriesJumpPrevBtn').onclick=()=>{if(!guard())seriesJump(-1)};
+
 $('seriesPrevBtn').onclick=()=>seriesNav(-1);
 $('prevSegBtn').onclick=()=>{if(guard()||cur.album<0)return;
  if(cur.ep>0)playAlbum(cur.album,cur.ep-1);
@@ -454,8 +482,9 @@ async function openTranscript(ai,ei){const x=V[ai];if(!x||!x.eps[ei])return;
   const hitN=kw?segs.filter(s=>kwHit(s.t)).length:0;
   $('transcriptMeta').textContent=`共 ${segs.length} 句 · ${chars} 字${asr?' · AI转录未校对':''} · 点任意一句跳到那一句播放，播放时自动高亮当前句。`
    +(kw?` 搜索词「${kw}」本集命中 ${hitN} 句，命中原文已黄色高亮${hitN?'并定位到第一处':''}。`:'');
-  $('transcriptBody').innerHTML=segs.map((s,j)=>
+  hlIdx=-1;$('transcriptBody').innerHTML=segs.map((s,j)=>
    `<div class="tline" data-j="${j}" onclick="seekTranscript(${j})"><small>${fmtT(s.s)}</small>${hl(s.t)}</div>`).join('');
+  if(typeof hlCountText==='function')hlCountText();
   if(hitN){const first=$('transcriptBody').querySelector('mark.kwhl');
    if(first)requestAnimationFrame(()=>first.scrollIntoView({block:'center'}));}
  }catch(err){$('transcriptMeta').textContent='文字稿加载失败（'+err.name+'），请重试。';}}
