@@ -37,6 +37,9 @@ mark{background:#ffe58a;padding:0 2px;border-radius:3px}
 <div id="now">尚未播放。点合集「听合集」开始连续播放（默认音频 MP3，有视频的点「视频」切换）。点搜索结果直接播音频并打开文稿。</div><div id="segs"></div><div id="manuscript"></div></div>
 <div class="card"><h2 style="margin:4px 0">阅读栏目分类</h2><p><a href="#readingSection" style="display:inline-block;background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">阅读栏目 → 进全篇幅合集</a></p><div id="cats"></div></div>
 <h2>精选合集（同系列放一起）</h2><div id="albums"></div><div class="pager" id="albumPager"></div>
+<h2>短篇系列合集（TV 1–10集）</h2><div class="card"><p id="tvShortMsg">正在加载短篇系列清单…</p>
+<div id="tvShortRow" style="display:flex;gap:8px"><input id="tvShortKw" placeholder="搜短篇系列名 / 讲员 / 分集名" style="flex:1;min-width:0"><button onclick="tvShortSearch()">搜索</button></div>
+<div id="tvShortList"></div><div class="pager" id="tvShortPager"></div></div>
 <h2 id="readingSection">阅读栏目合集（全篇幅，含超3000字长篇）</h2><div id="fullMsg">正在加载全站合集…</div><div style="margin:8px 0"><button class="small" onclick="setFullFilter('all')">全部</button> <button class="small" onclick="setFullFilter('over')">超3000字</button> <button class="small" onclick="setFullFilter('short')">200–3000字</button> <button class="small" onclick="setFullFilter('under')">不足200字</button> <button class="small" onclick="setFullFilter('mp3')">有原文MP3</button></div><div id="fullAlbums"></div><div class="pager" id="fullPager"></div>
 <h2>播放列表</h2><div id="playlist"></div><div class="pager" id="plPager"></div>
 <p class="card">旧咒术合集数据保留在历史清单（manifest.json），未删除；密码门预留未启用（静态托管仅前端拦截，正式版需服务端验证）。</p>
@@ -72,7 +75,7 @@ function renderManuscript(it,kw){const el=$('manuscript');if(!it){el.innerHTML='
  if(it.body){title='原文文稿（全文）';
   html=(it.manuscript_note?`<p><small>${esc(it.manuscript_note)}</small></p>`:'')
    +it.body.split('\n').map(t=>`<p>${highlight(t,kw)}</p>`).join('')}
- else if(it.transcript&&it.transcript.segments){title='AI文字稿（源站无文稿，AI转录未校对，点句跳播）';
+ else if(it.transcript&&it.transcript.segments){title=it.transcript_source==='subtitle'?'AI文字稿（源站字幕，点句跳播）':'AI文字稿（源站无文稿，AI转录未校对，点句跳播）';
   html=it.transcript.segments.map(s=>`<div class="ms-seg" onclick="seekManuscript(${s.start})">[${Math.floor(s.start/60)}:${String(Math.floor(s.start%60)).padStart(2,'0')}] ${highlight(s.text,kw)}</div>`).join('')}
  else if(it.kind==='tv'){title='文稿（专辑介绍，源站本集无文字稿）';
   html=`<p><b>${highlight(it.title,kw)}</b>${it.speaker?' · '+esc(it.speaker):''}</p><p>${highlight(it.album_intro||it.intro||'',kw)}</p>`}
@@ -81,6 +84,22 @@ function renderManuscript(it,kw){const el=$('manuscript');if(!it){el.innerHTML='
  el.innerHTML=`<h3 style="margin:6px 0">${title}</h3>`+html;
  if(kw){const mk=el.querySelector('mark');
   if(mk)setTimeout(()=>mk.scrollIntoView({block:'center',behavior:'smooth'}),350)}}
+
+/* TV集AI文字稿：源站字幕SRT实时取，逐句点句跳播、命中高亮 */
+async function loadTvTranscript(it,kw){if(!it||it.kind!=='tv'||it.body||it.transcript||it.sub===0)return;
+ try{const r=await fetch('https://data-api.sanmanuela.net/subtitle/'+it.urlid+'/zh.srt');
+  if(!r.ok)return;const txt=await r.text();const segs=[];
+  txt.split(/\n\s*\n/).forEach(b=>{const lines=b.trim().split('\n');
+   const m=lines.find(l=>l.includes('-->'));if(!m)return;
+   const t=m.split('-->')[0].trim().split(':');
+   const start=(+t[0])*3600+(+t[1])*60+parseFloat(t[2].replace(',','.'));
+   const text=lines.slice(lines.indexOf(m)+1).join(' ').trim();
+   if(text)segs.push({start,text})});
+  if(!segs.length)return;
+  it.transcript={segments:segs};it.transcript_source='subtitle';
+  const c=M.collections[cur.ci];
+  if(c&&c.items[cur.ii]===it)renderManuscript(it,kw||curKw);
+ }catch(e){}}
 function seekManuscript(t){const c=M.collections[cur.ci];if(!c)return;
  playItem(cur.ci,cur.ii,0,t,cur.useTts,cur.mode,true,curKw)}
 function deepLink(it){const base=location.origin+location.pathname;
@@ -178,7 +197,7 @@ async function playItem(ci,ii,seg=0,seek=0,useTts=false,mode='audio',autoplay=tr
  v.src=url;v.playbackRate=1;v.muted=false;v.volume=1;
  if(seek)v.addEventListener('loadedmetadata',()=>{try{v.currentTime=seek}catch(e){}},{once:true});
  if(autoplay){const mySrc=v.src;v.play().catch(err=>{if(v.src===mySrc)$('now').textContent+='（未能自动出声：'+err.name+'，请点底部「▶ 播放」）'})}
- bp={ci,ii,seg,colId:c.id,time:seek,mode};store.set('bp',bp);renderAlbums();updateResume();renderManuscript(it,kw)}
+ bp={ci,ii,seg,colId:c.id,time:seek,mode};store.set('bp',bp);renderAlbums();updateResume();renderManuscript(it,kw);loadTvTranscript(it,kw)}
 $('modeBtn').onclick=()=>{const c=M&&M.collections[cur.ci],it=c&&c.items[cur.ii];
  if(!it||!it.has_video)return;
  const v=activeEl(),t=v.currentTime||0,wasPlaying=!v.paused;
@@ -304,6 +323,40 @@ function renderProg(){if(!M)return;let total=0,done=0;
  M.collections.forEach(c=>c.items.forEach((it,j)=>{total++;if(watched[c.id+'-'+j])done++}));
  const pct=total?Math.round(done/total*100):0;
  $('prog').textContent=`已听完 ${done}/${total} 篇/集 · ${pct}% · 还剩 ${total-done}`;$('pbarFill').style.width=pct+'%'}
+
+/* ---- 短篇系列合集（TV 1-10集，用户数据包清单+分集爬取） ---- */
+let TVSHORT=null,tvShortPage=1,tvShortOpen={},tvShortFiltered=null;
+const TVSHORTPER=10;
+async function loadTvShort(){try{TVSHORT=await fetch('tv-short.json').then(r=>r.json());
+  tvShortFiltered=TVSHORT.series;
+  $('tvShortMsg').innerHTML=`已爬取短篇系列 <b>${TVSHORT.series_total}</b> 个 · <b>${TVSHORT.episodes_total}</b> 集`
+   +`（原文MP3 ${TVSHORT.episodes_mp3} 集 · 视频 ${TVSHORT.episodes_mp4} 集 · AI字幕文稿 ${TVSHORT.episodes_subtitle} 集）。点系列展开分集，点分集播音频，标题可点击进单篇页。`;
+  renderTvShort()}catch(e){$('tvShortMsg').textContent='短篇系列清单加载失败：'+e.message}}
+function tvShortSearch(){const kw=toSimp($('tvShortKw').value.trim());
+ if(!TVSHORT)return;
+ tvShortFiltered=!kw?TVSHORT.series:TVSHORT.series.filter(s=>
+  (s.title+s.subtitle+s.actor+s.director+s.eps.map(e=>e.title).join('')).includes(kw));
+ tvShortPage=1;renderTvShort();
+ $('tvShortMsg').innerHTML=`短篇系列搜索「${esc(kw)}」命中 <b>${tvShortFiltered.length}</b> 个系列。`}
+function toggleTvShort(movid){tvShortOpen[movid]=!tvShortOpen[movid];renderTvShort()}
+function playTvShort(movid,urlid,mode){const s=TVSHORT.series.find(x=>x.movid===movid);
+ const e=s&&s.eps.find(x=>x.urlid===urlid);if(!e)return;
+ playSearchTv({movid,urlid,title:e.title,album:s.title,has_video:!!e.mp4,sub:e.sub},
+  mode||(e.mp3?'audio':'video'),$('tvShortKw').value.trim())}
+function renderTvShort(){const el=$('tvShortList');if(!TVSHORT){el.innerHTML='';return}
+ const list=tvShortFiltered||TVSHORT.series,s=(tvShortPage-1)*TVSHORTPER;
+ el.innerHTML=list.slice(s,s+TVSHORTPER).map(ser=>{
+  const open=!!tvShortOpen[ser.movid];
+  const rows=open?ser.eps.map((e,j)=>`<div class="ep">${j+1}. <a class="title-link" target="_blank" rel="noopener" href="?tv=${ser.movid}-${e.urlid}">${esc(e.title)}</a>`
+   +`（${esc(e.sort||'')} · ${e.mp3?'原文MP3':'无MP3'}${e.mp4?' + 视频':''}${e.sub?' + AI文稿':''}）`
+   +(e.mp3?`<button class="small" onclick="playTvShort(${ser.movid},${e.urlid},'audio')">听音频</button>`:'')
+   +(e.mp4?`<button class="small" onclick="playTvShort(${ser.movid},${e.urlid},'video')">▶ 视频</button>`:'')
+   +`<button class="small ghost" onclick="copyLink(location.origin+location.pathname+'?tv=${ser.movid}-${e.urlid}',this)">复制链接</button></div>`).join(''):'';
+  return `<div class="card"><h3>${esc(ser.title)}</h3><p>${esc(ser.actor||'')}${ser.director?' · '+esc(ser.director):''} · ${ser.count}集${ser.subtitle?' · '+esc(ser.subtitle):''}</p>`
+   +`<button onclick="toggleTvShort(${ser.movid})">${open?'收起分集':'展开分集'}</button> `
+   +(ser.eps.length?`<button class="ghost" onclick="playTvShort(${ser.movid},${ser.eps[0].urlid})">🎧 听合集</button>`:'')
+   +rows+'</div>'}).join('')||'<p>无命中短篇系列。</p>';
+ pager($('tvShortPager'),tvShortPage,list.length,TVSHORTPER,p=>{tvShortPage=p;renderTvShort()})}
 /* ---- 站内搜索（非AI）：TV官方接口实时搜 + 文章/audio预建标题索引 ---- */
 function findCollected(it){for(let ci=0;ci<M.collections.length;ci++){const ii=M.collections[ci].items.findIndex(x=>
   it.kind==='tv'?(x.kind==='tv'&&x.movid===it.movid&&x.urlid===it.urlid):(x.itemid===it.itemid&&x.kind!=='tv'));
@@ -318,7 +371,7 @@ function playSearchTv(e,mode,kw,searchIdx){const found=findCollected({kind:'tv',
  const it=found?M.collections[found.ci].items[found.ii]
   :{kind:'tv',audio_source:'tv',movid:e.movid,urlid:e.urlid,
   title:e.title,album:e.album,category:'福音TV栏目',series:e.album,intro:'栏目命中集 · '+e.album,
-  duration_sec:0,has_video:true,video_source:'tv_type3',has_full_narration:true,
+  duration_sec:0,has_video:e.has_video!==false,video_source:'tv_type3',has_full_narration:true,sub:e.sub,
   manuscript_source:'album_intro',segments:[{text:e.title,audio:'',dur:0}]};
  const p=found||ensureSearchItem(it);
  if(searchIdx!==undefined)curSearchIdx=searchIdx;
@@ -326,7 +379,7 @@ function playSearchTv(e,mode,kw,searchIdx){const found=findCollected({kind:'tv',
  if(!kw)$('playerCard').scrollIntoView({behavior:'smooth'})}
 function queueSearchTv(e){const it={kind:'tv',audio_source:'tv',movid:e.movid,urlid:e.urlid,
   title:e.title,album:e.album,category:'福音TV栏目',series:e.album,intro:'栏目命中集 · '+e.album,
-  duration_sec:0,has_video:true,video_source:'tv_type3',has_full_narration:true,
+  duration_sec:0,has_video:e.has_video!==false,video_source:'tv_type3',has_full_narration:true,sub:e.sub,
   segments:[{text:e.title,audio:'',dur:0}]};
  const p=ensureSearchItem(it);
  $('searchMsg').innerHTML+=`<br>已收入播放队列：「${esc(e.title)}」（搜索收入合集第${p.ii+1}集），点结果「听」或队列播到即播。`}
@@ -464,7 +517,7 @@ function openDeepLink(){const q=new URLSearchParams(location.search);
   $('now').textContent=`深链 tv=${tv} 格式不对，应为 ?tv=<movid>-<urlid>。`;return true}
  return false}
 fetch('short-manifest.json').then(r=>r.json()).then(async m=>{M=m;rebuildQueue();
- renderCats();renderAlbums();renderPlaylist();updateResume();loadFull();
+ renderCats();renderAlbums();renderPlaylist();updateResume();loadFull();loadTvShort();
  const hasDeep=/[?&](item|tv)=/.test(location.search);
  if(hasDeep){try{searchIndex=await fetch('search-index.json').then(r=>r.json())}catch(e){}
   openDeepLink()}
