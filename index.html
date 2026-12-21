@@ -975,9 +975,10 @@ async function doSearch(auto){let kwRaw=$('kw').value.trim();
  }
  /* 直达结果先渲染，向量+六层扩展异步追加，不阻塞 */
  hitList=rows;hitPage=1;renderHits();
- $('searchMsg').textContent=`关键词「${kw}」直达 ${rows.length} 条，向量召回与扩展搜索中…`;
+ $('searchMsg').textContent=`关键词「${kw}」直达 ${rows.length} 条，${scope==='all'?'向量召回与':''}扩展搜索中…`;
  let gsRep=null;
- const vecP=vecExpand(rows,kw,seq).then(n=>{if(seq===searchSeq&&n){hitList=rows;renderHits()}});
+ /* 仅正文只查正文倒排索引、仅标题只查标题索引，不追加向量召回（向量篇目正文/标题未必含词）；标题+正文才向量扩展 */
+ const vecP=(scope==='all'?vecExpand(rows,kw,seq):Promise.resolve(0)).then(n=>{if(seq===searchSeq&&n){hitList=rows;renderHits()}});
  try{gsRep=await gsExpandMain({kw,terms,scope,scopeName,rows,seq,tvEps,idxArts,idxAudios,bodyHits,tvErr,idxErr});
   if(seq!==searchSeq)return}catch(e){gsRep=null;tvErr=(tvErr?tvErr+'；':'')+'全局扩展搜索失败：'+e.message}
  await vecP;if(seq!==searchSeq)return;
