@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221hljump"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221srcseries"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>于宏洁专栏 · 福音爬取站</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <style>
@@ -44,6 +44,13 @@ header{top:60px}
 body:not(.has-current) .navgroup,body:not(.has-current) #playerA,body:not(.has-current) #playerV{display:none!important}
 body.home #playerCard,body.home #bar,body.home #transcriptCard{display:none!important}
 body.home{padding-bottom:40px}
+
+.srcInfo{background:#fdf6ec;border:1px solid #e8d5b5;border-radius:10px;padding:10px 12px;margin:0 0 10px;line-height:1.7}
+.srcInfo .srcTitle{font-weight:bold;font-size:1.05em}
+.srcInfo .srcMeta{color:#555}
+.seriesList{margin-top:8px;border-top:1px dashed #d8c39a;padding-top:6px}
+.seriesList .ep.cur{background:#fdeeda;font-weight:bold}
+body.home #srcInfo{display:none!important}
 .card,h2,.navgroup,.btngrid button{scroll-margin-top:150px}
 .title-link{color:#7dd3fc;text-decoration:underline}
 .resultMode{display:flex;gap:6px;align-items:center;margin:8px 0;flex-wrap:wrap}
@@ -72,7 +79,7 @@ mark.cur-hit{background:#ff9f1a!important;outline:3px solid #8a3324;border-radiu
 <p><span class="tag">只搜于宏洁讲道</span> 搜索范围只限本专栏合集与分集标题，不搜其他讲员。</p>
 <div class="resultMode" role="group" aria-label="搜索结果显示方式"><span>搜索范围：</span><button type="button" data-rmode="all" onclick="setResultMode('all')">标题+正文</button><button type="button" data-rmode="title" onclick="setResultMode('title')">仅标题</button><button type="button" data-rmode="body" onclick="setResultMode('body')">仅正文</button></div><div id="searchMsg"></div></div>
 
-<div class="card" id="playerCard"><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
+<div class="card" id="playerCard"><div id="srcInfo" class="srcInfo" style="display:none"></div><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
 <video id="playerV" controls playsinline referrerpolicy="no-referrer" style="display:none"></video>
 <div class="navgroup"><p class="glabel">播放</p><div class="btngrid"><button id="listenAlbumBtn">🎧 听合集</button><button id="modeBtn">视频</button><button class="ghost" id="prevSegBtn">上一段</button><button class="ghost" id="nextSegBtn">下一段</button><button class="ghost" id="nextHitBtn">下一个命中</button><button class="ghost" id="nextLessonBtn">下一课</button><button class="ghost wide" id="transcriptBtn">文字稿</button></div>
 <p><span class="tag">默认音频播放，点「视频」切同集视频，再点切回音频；播完自动连续播放下一个命中</span></p></div>
@@ -316,6 +323,45 @@ function playMovid(mv){let i=V.findIndex(x=>x.a.movid===mv);
  if(i<0){$('kw').value='';applySearch();i=V.findIndex(x=>x.a.movid===mv);}
  if(i>=0)playAlbum(i,0);}
 
+
+/* 单篇来源/系列标识 + 一键看全系列（于宏洁专栏单篇页顶部明示，不展示原始外链） */
+let srcListState=null;const SRCPER=20;
+function srcListHtml(){const st=srcListState;if(!st||!st.open)return'';
+ const pages=Math.max(1,Math.ceil(st.items.length/SRCPER));
+ const s0=(st.page-1)*SRCPER;
+ const rows=st.items.slice(s0,s0+SRCPER).map((x,j)=>`<div class="ep ${x.cur?'cur':''}">${s0+j+1}. <a class="title-link" target="_blank" rel="noopener" href="${x.href}">${esc(x.title)}</a>${x.cur?' <span class="tag">当前集</span>':''}</div>`).join('');
+ return `<div class="seriesList"><b>${esc(st.listTitle)}（共 ${st.items.length} 集）</b>${rows}
+ <div class="pager"><button class="ghost" ${st.page<=1?'disabled':''} onclick="srcListPage(${st.page-1})">上一页</button>
+ <span>第 ${st.page}/${pages} 页</span>
+ <button class="ghost" ${st.page>=pages?'disabled':''} onclick="srcListPage(${st.page+1})">下一页</button></div></div>`}
+function srcListPage(pg){if(!srcListState)return;
+ const pages=Math.max(1,Math.ceil(srcListState.items.length/SRCPER));
+ srcListState.page=Math.min(pages,Math.max(1,pg));srcListState.open=true;paintSrcInfo()}
+function toggleSrcList(){if(!srcListState||!srcListState.items.length)return;
+ srcListState.open=!srcListState.open;paintSrcInfo();
+ if(srcListState.open){const el=$('srcInfo');if(el)el.scrollIntoView({block:'start',behavior:'smooth'})}}
+function paintSrcInfo(){const el=$('srcInfo'),st=srcListState;if(!el)return;
+ if(!st){el.style.display='none';el.innerHTML='';return}
+ el.style.display='';
+ el.innerHTML=`<div class="srcTitle">来源：${esc(st.source)}</div>`
+  +`<div class="srcMeta">所属系列/合集：${st.series?('「'+esc(st.series)+'」'):'无明确系列归属（不编造）'}`
+  +(st.pos?` · 第 ${st.pos}/${st.total} 集`:'')
+  +(st.extra?` · ${esc(st.extra)}`:'')+`</div>`
+  +(st.items.length?`<button type="button" onclick="toggleSrcList()">${st.open?'收起全系列':'一键看全系列（'+st.items.length+' 集）'}</button>`:'')
+  +srcListHtml()}
+function renderSrcInfo(ai,ei){const x=V[ai];if(IS_HOME||!x||!x.eps[ei]){srcListState=null;paintSrcInfo();return}
+ const a=x.a,e=x.eps[ei];
+ const full=(M&&M.albums.find(z=>z.movid===a.movid))||a;
+ const eps=full.episodes||x.eps;
+ const idx=eps.findIndex(z=>z.urlid===e.urlid);
+ srcListState={source:'于宏洁专栏（福音TV讲员库）'+(a.source?' · 来源机构 '+a.source:''),
+  series:full.title||a.title||null,pos:idx>=0?idx+1:ei+1,total:eps.length,
+  extra:'讲员 '+(a.speaker||'于宏洁'),
+  listTitle:'全系列「'+(full.title||a.title)+'」',
+  items:eps.map(z=>({title:z.title,href:'yuhongjie.html?tv='+a.movid+'-'+z.urlid,cur:z.urlid===e.urlid})),
+  page:(idx>=0?Math.floor(idx/SRCPER):0)+1,open:false};
+ paintSrcInfo()}
+
 let hls=null,mode='audio',navLock=0;
 const activeEl=()=>mode==='audio'?$('playerA'):$('playerV');
 async function freshUrl(a,e){
@@ -326,7 +372,7 @@ async function freshUrl(a,e){
  return '';}
 async function playAlbum(ai,ei,seek=0,autoplay=true){const x=V[ai];if(!x||!x.eps[ei])return;
  if(IS_HOME){jumpSingle('yuhongjie.html?tv='+x.a.movid+'-'+x.eps[ei].urlid);return}
- cur={album:ai,ep:ei};syncPlayerUI();const a=x.a,e=x.eps[ei];
+ cur={album:ai,ep:ei};syncPlayerUI();const a=x.a,e=x.eps[ei];renderSrcInfo(ai,ei);
  albumPage=Math.floor(ai/PER)+1;
  $('now').textContent=`正在播放（${mode==='audio'?'音频':'视频'}）：${a.title} · ${e.title}（第${ei+1}/${x.eps.length}集）`;
  const v=activeEl(),other=mode==='audio'?$('playerV'):$('playerA');
