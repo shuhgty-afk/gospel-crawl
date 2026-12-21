@@ -715,8 +715,14 @@ async function bsBody(kind,docIdx){const ck=kind+':'+docIdx;if(bsBodyCache.has(c
  const meta=await bsLoadMeta(kind);const loc=meta.loc[docIdx];if(!loc)throw new Error('无正文位置');
  const ctrl=new AbortController();
  const r=await fetch(meta.src+loc[0]+'.json',{headers:{Range:'bytes='+loc[1]+'-'+(loc[1]+loc[2]-1)},signal:ctrl.signal});
- if(r.status!==206){ctrl.abort();throw new Error('Range不支持 '+r.status)}
- const text=JSON.parse('"'+await r.text()+'"');bsBodyCache.set(ck,text);return text}
+ let raw;
+ if(r.status===206){raw=await r.text()}
+ else if(r.status===200){const reader=r.body.getReader();let buf=new Uint8Array(0),need=loc[1]+loc[2];
+  while(buf.length<need){const{done,value}=await reader.read();if(done)break;
+   const nb=new Uint8Array(buf.length+value.length);nb.set(buf);nb.set(value,buf.length);buf=nb}
+  ctrl.abort();raw=new TextDecoder().decode(buf.subarray(loc[1],need))}
+ else{ctrl.abort();throw new Error('正文加载 '+r.status)}
+ const text=JSON.parse('"'+raw+'"');bsBodyCache.set(ck,text);return text}
 async function bsVerify(kind,docSet,terms){if(!terms.some(t=>t.length>2)||docSet.size>240)return docSet;
  const arr=[...docSet],out=new Set();
  for(let i=0;i<arr.length;i+=24)await Promise.all(arr.slice(i,i+24).map(async di=>{
