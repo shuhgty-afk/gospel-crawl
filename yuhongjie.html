@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221searchscope"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221bodypreview"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>于宏洁专栏 · 福音爬取站</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <style>
@@ -54,8 +54,7 @@ body.home{padding-bottom:40px}
 #albums.title-only .ep{padding:4px 8px}
 #albums.body-only h3,#albums.body-only img.thumb,#albums.body-only .card>button,#albums.body-only summary{display:none!important}
 #albums.body-only .ep .tbtn{display:inline-block}
-#albums.body-only .title-link{display:none!important}
-.hit-body{line-height:1.7}
+.hit-body{line-height:1.7;margin:4px 0 8px}.bs-ctx{color:#666}.bs-hit{font-weight:600}
 
 </style></head><body><a class="homeFloat" href="index.html" aria-label="⌂ 回福音主页">⌂ 回福音主页</a>
 <header><h1>于宏洁专栏</h1><div>
@@ -156,9 +155,79 @@ function pager(el,page,total,fn){const pages=Math.max(1,Math.ceil(total/PER));
 let curTerms=[],yhBody=null,t2sMap=null,bodySnips={};
 async function loadT2s(){if(t2sMap)return t2sMap;try{const si=await fetch('search-index.json').then(r=>r.json());t2sMap=si.t2s||{}}catch(e){t2sMap={}}return t2sMap}
 function toSimpYh(kw){return t2sMap?[...kw].map(ch=>t2sMap[ch]||ch).join(''):kw}
-async function loadYhBody(){if(yhBody)return yhBody;
- const shards=await Promise.all(Array.from({length:16},(_,i)=>fetch('yh-body/shard-'+i+'.json').then(r=>r.json()).catch(()=>({}))));
- yhBody={};shards.forEach(sh=>Object.assign(yhBody,sh));return yhBody}
+/* 正文倒排索引：只下关键词所在分片（几十KB），预览用Range只取命中篇正文，不再全量下正文 */
+const bsMeta={},bsShardCache={},bsBodyCache=new Map();
+function bsFnv(s){let h=0x811c9dc5;const b=new TextEncoder().encode(s);for(const x of b){h^=x;h=Math.imul(h,0x01000193)>>>0}return h}
+async function bsLoadMeta(kind){if(!bsMeta[kind])bsMeta[kind]=fetch('bodysearch/'+kind+'-meta.json').then(r=>{if(!r.ok)throw new Error('正文索引 '+r.status);return r.json()});return bsMeta[kind]}
+function bsParseShard(buf,key){const u=new Uint8Array(buf),dv=new DataView(buf);let p=4;const n=dv.getUint32(0,true);
+ const kb=new TextEncoder().encode(key);
+ const readVar=()=>{let v=0,s=0;while(true){const b=u[p++];v|=(b&0x7f)<<s;if(!(b&0x80))return v;s+=7}};
+ for(let i=0;i<n;i++){const kl=u[p++];const kbytes=u.subarray(p,p+kl);p+=kl;const cnt=readVar();
+  if(kl===kb.length&&kbytes.every((x,j)=>x===kb[j])){const out=[];let prev=0;
+   for(let j=0;j<cnt;j++){prev+=readVar();out.push(prev)}return out}
+  for(let j=0;j<cnt;j++)readVar();
+  let gt=false,lt=false;for(let j=0;j<Math.min(kl,kb.length);j++){if(kbytes[j]>kb[j]){gt=true;break}if(kbytes[j]<kb[j]){lt=true;break}}
+  if(!gt&&!lt&&kl>kb.length)gt=true;
+  if(gt)return []}
+ return []}
+async function bsPostings(kind,key){const meta=await bsLoadMeta(kind);const sn=bsFnv(key)%meta.shards;const ck=kind+'-'+sn;
+ if(!bsShardCache[ck])bsShardCache[ck]=fetch('bodysearch/'+kind+'-idx-'+sn+'.json').then(r=>{if(!r.ok)throw new Error('正文索引分片 '+r.status);return r.arrayBuffer()});
+ return bsParseShard(await bsShardCache[ck],key)}
+async function bsSearch(kind,terms){let result=null;
+ for(const term of terms){
+  const keys=term.length===1?[term]:Array.from({length:term.length-1},(_,i)=>term.slice(i,i+2));
+  const lists=await Promise.all(keys.map(k=>bsPostings(kind,k)));
+  let set=new Set(lists[0]||[]);
+  for(const l of lists.slice(1)){const s=new Set(l);set=new Set([...set].filter(x=>s.has(x)))}
+  result=result===null?set:new Set([...result].filter(x=>set.has(x)));
+  if(!result.size)break}
+ return result||new Set()}
+async function bsBody(kind,docIdx){const ck=kind+':'+docIdx;if(bsBodyCache.has(ck))return bsBodyCache.get(ck);
+ const meta=await bsLoadMeta(kind);const loc=meta.loc[docIdx];if(!loc)throw new Error('无正文位置');
+ const ctrl=new AbortController();
+ const r=await fetch(meta.src+loc[0]+'.json',{headers:{Range:'bytes='+loc[1]+'-'+(loc[1]+loc[2]-1)},signal:ctrl.signal});
+ if(r.status!==206){ctrl.abort();throw new Error('Range不支持 '+r.status)}
+ const text=JSON.parse('"'+await r.text()+'"');bsBodyCache.set(ck,text);return text}
+async function bsVerify(kind,docSet,terms){if(!terms.some(t=>t.length>2)||docSet.size>240)return docSet;
+ const arr=[...docSet],out=new Set();
+ for(let i=0;i<arr.length;i+=24)await Promise.all(arr.slice(i,i+24).map(async di=>{
+  try{const text=await bsBody(kind,di);if(terms.every(t=>text.includes(t)))out.add(di)}catch(e){out.add(di)}}));
+ return out}
+function bsHl(text,terms){let h=esc(text);(terms||[]).forEach(t=>{if(!t)return;
+ const k=esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp(k,'gi'),m=>'<mark class="kwhl">'+m+'</mark>')});return h}
+function bsSentences(text){const out=[];let start=0;
+ for(let i=0;i<text.length;i++)if('。！？!?；;\n'.includes(text[i])){out.push([start,i+1]);start=i+1}
+ if(start<text.length)out.push([start,text.length]);return out}
+function bsPreviewHtml(text,terms){let idx=-1;
+ for(const t of terms||[]){const i=text.indexOf(t);if(i>=0&&(idx<0||i<idx))idx=i}
+ const sents=bsSentences(text);
+ if(idx<0){const s=sents.slice(0,2).map(([a,b])=>text.slice(a,b).trim()).join('');
+  return bsHl(s.slice(0,240),terms)+(s.length>240?'…':'')}
+ let si=sents.findIndex(([a,b])=>idx>=a&&idx<b);if(si<0)si=0;
+ const cap=(s,max,fromEnd)=>{s=s.trim();return s.length<=max?s:(fromEnd?'…'+s.slice(-max):s.slice(0,max)+'…')};
+ let hit=text.slice(sents[si][0],sents[si][1]).trim();
+ if(hit.length>220){const rel=idx-sents[si][0]-(text.slice(sents[si][0],sents[si][1]).length-hit.length);
+  const a=Math.max(0,rel-90);hit=(a>0?'…':'')+hit.slice(a,a+220)+(a+220<hit.length?'…':'')}
+ const prev=si>0?cap(text.slice(sents[si-1][0],sents[si-1][1]),140,true):'';
+ const next=si+1<sents.length?cap(text.slice(sents[si+1][0],sents[si+1][1]),140,false):'';
+ return (prev?'<span class="bs-ctx">'+bsHl(prev,terms)+'</span>':'')
+  +'<span class="bs-hit">'+bsHl(hit,terms)+'</span>'
+  +(next?'<span class="bs-ctx">'+bsHl(next,terms)+'</span>':'')}
+let bsObserver=null;
+function bsWatchPreviews(root){if(!root)return;
+ const load=async el=>{if(el.dataset.bsDone)return;el.dataset.bsDone='1';
+  try{const text=await bsBody(el.dataset.bsKind,+el.dataset.bsDoc);
+   el.innerHTML=bsPreviewHtml(text,JSON.parse(el.dataset.bsTerms||'[]'))}
+  catch(e){el.textContent='正文预览加载失败（'+e.message+'），点标题看全文。'}};
+ const els=root.querySelectorAll('.hit-body[data-bs-kind]:not([data-bs-done])');
+ if(!('IntersectionObserver' in window)){els.forEach(load);return}
+ if(!bsObserver)bsObserver=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){bsObserver.unobserve(e.target);load(e.target)}}),{rootMargin:'800px'});
+ [...els].slice(0,10).forEach(load);
+ [...els].slice(10).forEach(el=>bsObserver.observe(el))}
+function bsPreviewDiv(kind,docIdx,terms){return '<div class="hit-body" data-bs-kind="'+kind+'" data-bs-doc="'+docIdx
+ +'" data-bs-terms="'+esc(JSON.stringify(terms))+'">正文预览加载中…</div>'}
+let yhDocIdxByUrlid=null;
 async function applySearch(){const kwRaw=$('kw').value.trim();
  if(!kwRaw){curTerms=[];bodySnips={};V=M.albums.map(a=>({a,eps:a.episodes}));
   $('searchMsg').innerHTML=`全部于宏洁讲道：${M.album_count} 合集 · ${M.episode_count} 集（年度讲道集已剔除他人 ${M.excluded_other_speaker} 集）。`;
@@ -167,24 +236,27 @@ async function applySearch(){const kwRaw=$('kw').value.trim();
  const terms=toSimpYh(kwRaw).split(/\s+/).filter(Boolean);curTerms=terms;bodySnips={};
  const scope=resultMode,scopeName=scope==='title'?'仅标题':scope==='body'?'仅正文':'标题+正文';
  const matchAll=t=>terms.every(x=>(t||'').includes(x));
- let bodyMap={};
- if(scope!=='title'){$('searchMsg').textContent=`正在按「${scopeName}」搜「${terms.join(' ')}」…加载文稿正文索引`;
-  bodyMap=await loadYhBody();}
+ let bodyDocSet=new Set(),bsMs=0;
+ if(scope!=='title'){$('searchMsg').textContent=`正在按「${scopeName}」搜「${terms.join(' ')}」…查正文索引`;
+  const t0=performance.now();
+  const meta=await bsLoadMeta('yh');
+  if(!yhDocIdxByUrlid)yhDocIdxByUrlid=new Map(meta.docs.map((id,i)=>[id,i]));
+  bodyDocSet=await bsVerify('yh',await bsSearch('yh',terms),terms);
+  bsMs=Math.round(performance.now()-t0);}
  V=[];let titleN=0,bodyN=0;
  for(const a of M.albums){
   const eps=a.episodes.filter(e=>{
    const inTitle=scope!=='body'&&matchAll(e.title);
-   const bodyText=scope!=='title'?(bodyMap[String(e.urlid)]||''):'';
-   const inBody=scope!=='title'&&!!bodyText&&matchAll(bodyText);
-   if(inTitle)titleN++;if(inBody){bodyN++;
-    const i=bodyText.indexOf(terms[0]);
-    bodySnips[e.urlid]=bodyText.slice(Math.max(0,i-40),i+120);}
+   const di=scope!=='title'?yhDocIdxByUrlid.get(e.urlid):undefined;
+   const inBody=di!==undefined&&bodyDocSet.has(di);
+   if(inTitle)titleN++;if(inBody){bodyN++;bodySnips[e.urlid]=di;}
    return inTitle||inBody;});
   if(eps.length)V.push({a,eps});}
  const n=V.reduce((t,x)=>t+x.eps.length,0);
  $('searchMsg').innerHTML=`关键词「${esc(terms.join(' '))}」按「${scopeName}」在于宏洁讲道中命中 ${V.length} 合集 · ${n} 集`
   +(scope!=='body'?`（标题命中 ${titleN} 集`:'（')
   +(scope!=='title'?`${scope!=='body'?'，':''}正文命中 ${bodyN} 集，只查AI文稿内容）`:'）')
+  +(scope!=='title'?`（正文索引查询 ${bsMs}ms）`:'')
   +(n===0?'。<b>无命中。</b>':'。');
  albumPage=1;renderAlbums();}
 function renderAlbums(){const s=(albumPage-1)*PER;$('albums').className=resultMode==='title'?'title-only':resultMode==='body'?'body-only':'';
@@ -197,9 +269,9 @@ function renderAlbums(){const s=(albumPage-1)*PER;$('albums').className=resultMo
  <button class="ghost" onclick="addPlaylist(${i})">${playlist.includes(a.movid)?'已在列表':'加入列表'}</button>
  <details ${cur.album===i||resultMode!=='all'?'open':''}><summary>分集列表（${x.eps.length} 集，点集播放）</summary>
  ${x.eps.map((e,j)=>`<div class="ep ${cur.album===i&&cur.ep===j?'cur':''}" onclick="playAlbum(${i},${j})">
- ${watched[a.movid+'-'+e.urlid]?'✓ ':''}<a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="yuhongjie.html?tv=${a.movid}-${e.urlid}">${hl(e.title)}</a><button class="ghost tbtn" onclick="event.stopPropagation();openTranscript(${i},${j})">文字稿</button>${bodySnips[e.urlid]?'<div class="hit-body">'+hl(bodySnips[e.urlid])+'…</div>':''}</div>`).join('')}</details>
+ ${watched[a.movid+'-'+e.urlid]?'✓ ':''}<a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="yuhongjie.html?tv=${a.movid}-${e.urlid}${curTerms.length?'&kw='+encodeURIComponent(curTerms.join(' ')):''}">${hl(e.title)}</a><button class="ghost tbtn" onclick="event.stopPropagation();openTranscript(${i},${j})">文字稿</button>${bodySnips[e.urlid]!==undefined?bsPreviewDiv('yh',bodySnips[e.urlid],curTerms):''}</div>`).join('')}</details>
  </div>`}).join('')||'<p>无结果，只搜于宏洁讲道。</p>';
- pager($('albumPager'),albumPage,V.length,p=>{albumPage=p;renderAlbums()});renderProg();}
+ pager($('albumPager'),albumPage,V.length,p=>{albumPage=p;renderAlbums()});renderProg();bsWatchPreviews($('albums'));}
 function renderPlaylist(){playlist=playlist.filter(mv=>M.albums.some(a=>a.movid===mv));const s=(plPage-1)*PER;
  $('playlist').innerHTML=playlist.length?playlist.slice(s,s+PER).map((mv,ii)=>{const i=s+ii;
   const a=M.albums.find(x=>x.movid===mv);
@@ -388,12 +460,14 @@ const yhHist=makeSearchHistory('gospel-search-history-yuhongjie','yhHist','kw',(
 $('searchBtn').onclick=()=>{yhHist.record($('kw').value);applySearch()};
 $('kw').addEventListener('keydown',e=>{if(e.key==='Enter'){yhHist.record($('kw').value);applySearch();}});
 $('clearBtn').onclick=()=>{$('kw').value='';applySearch();};
+if('requestIdleCallback' in window)requestIdleCallback(()=>bsLoadMeta('yh').catch(()=>{}),{timeout:4000});
 fetch('yuhongjie-manifest.json').then(r=>r.json()).then(m=>{M=m;
  $('speakerCard').innerHTML=`<h2>${esc(M.speaker.name)}牧师</h2>
  ${M.speaker.thumb?`<img class="thumb" src="${M.speaker.thumb}" alt="">`:''}
  <p><span class="tag">福音TV讲员库</span> 全部讲道 ${M.album_count} 合集 · ${M.episode_count} 集，默认音频，点视频按钮切换。每集可点「文字稿」看AI文字稿（接口实时取，1308/1316集有稿，8集暂无）。</p>`;
  applySearch();renderPlaylist();updateResume();
- const q=new URLSearchParams(location.search),tv=q.get('tv');
+ const q=new URLSearchParams(location.search),tv=q.get('tv'),dkw=q.get('kw');
+ if(dkw){$('kw').value=dkw;curTerms=dkw.split(/\s+/).filter(Boolean)}
  if(tv){const[mv,uid]=tv.split('-').map(Number);
   const ai=V.findIndex(x=>x.a.movid===mv);
   const ei=ai>=0?V[ai].eps.findIndex(e=>e.urlid===uid):-1;

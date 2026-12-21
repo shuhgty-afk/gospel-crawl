@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221searchscope"><meta name="viewport" content="width=device-width,initial-scale=1"><title>短篇集 · 福音站阅读栏目全篇幅</title>
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221bodypreview"><meta name="viewport" content="width=device-width,initial-scale=1"><title>短篇集 · 福音站阅读栏目全篇幅</title>
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:12px 12px 190px;background:#f7f5f0;color:#222}
 header{position:sticky;top:0;background:#f7f5f0;padding:8px 0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -42,10 +42,10 @@ body:not(.has-current) .navgroup,body:not(.has-current) #playerA,body:not(.has-c
 .resultMode{display:flex;gap:6px;align-items:center;margin:8px 0;flex-wrap:wrap}
 .resultMode button{background:#eee;color:#222;min-height:40px}
 .resultMode button.on{background:#8a3324;color:#fff}
-.hit-body{display:none;line-height:1.7}
+.hit-body{display:block;line-height:1.7;margin:4px 0}.bs-ctx{color:#666}.bs-hit{font-weight:600}mark.kwhl{background:#ffe45c;color:#111;padding:0 2px;border-radius:3px;font-weight:bold}
 #hits.title-only .ep{padding:4px 8px;line-height:1.5}
 #hits.title-only .ep button,#hits.title-only .hit-body{display:none!important}
-#hits.body-only .ep button,#hits.body-only .title-link,#hits.body-only .tag{display:none!important}
+#hits.body-only .ep button{display:none!important}
 #hits.body-only .hit-body{display:block}
 body.home #playerCard,body.home #bar{display:none!important}
 body.home{padding-bottom:40px}
@@ -469,11 +469,7 @@ function renderHits(){const s=(hitPage-1)*HITPER;const box=$('hits');
  box.className=resultMode==='title'?'title-only':resultMode==='body'?'body-only':'';
  box.innerHTML=hitList.slice(s,s+HITPER).map(h=>h.html).join('');
  pager($('hitPager'),hitPage,hitList.length,HITPER,p=>{hitPage=p;renderHits()});
- if(resultMode==='body')box.querySelectorAll('.hit-body[data-item]').forEach(async el=>{
-  try{const a=await loadArticle(+el.dataset.item);if(!a||!a.b)return;
-   const kw=curKw,i=kw?a.b.indexOf(kw):-1;
-   const snip=i>=0?a.b.slice(Math.max(0,i-40),i+120):a.b.slice(0,160);
-   el.innerHTML=highlight(snip,kw)+'…（点进看全文）'}catch(e){}})}
+ bsWatchPreviews(box)}
 
 function toSimp(kw){if(!searchIndex||!searchIndex.t2s)return kw;
  return [...kw].map(ch=>searchIndex.t2s[ch]||ch).join('')}
@@ -506,24 +502,82 @@ async function openFullArticle(kind,itemid,title,cat,kw,searchIdx,autoplay=true)
    if(!kw)$('playerCard').scrollIntoView({behavior:'smooth'});return true}
  }catch(e){$('now').textContent='全文分片加载失败：'+e.message}
  return false}
-async function searchBody(kw){kw=toSimp(kw);const n=searchIndex&&searchIndex.shards?searchIndex.shards:64;
- $('searchMsg').innerHTML+='<br>正在搜正文（全站文章分片）…';
- const hits=[];
- for(let base=0;base<n;base+=8){
-  const batch=[];for(let si=base;si<Math.min(n,base+8);si++)
-   batch.push((async()=>{if(!shardCache[si])shardCache[si]=await fetch('articles/shard-'+si+'.json').then(r=>r.json());
-    for(const id in shardCache[si]){const a=shardCache[si][id];
-     if(!a.bl&&a.b&&a.b.includes(kw))hits.push([+id,a])}})());
-  await Promise.all(batch);
-  $('searchMsg').innerHTML=$('searchMsg').innerHTML.replace(/正在搜正文[^<]*/,'正在搜正文…已扫分片 '+Math.min(n,base+8)+'/'+n+'，命中 '+hits.length+' 篇');
-  if(hits.length>=200)break}
- hits.sort((x,y)=>x[0]-y[0]);
- const rows=hits.slice(0,30).map(([id,a])=>({html:`<div class="ep" onclick="openFullArticle('article',${id},'','','${esc(kw)}')"><span class="tag">正文命中</span> <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?item=${id}&kw=${encodeURIComponent(kw)}">${highlight(a.t,kw)}</a>（${esc(a.c)}${a.mp3?' · 原文MP3':''}）<br><small>${highlight(a.b.slice(Math.max(0,a.b.indexOf(kw)-30),a.b.indexOf(kw)+60),kw)}…</small></div>`,data:[id,a.t,a.c]}));
- hitList=rows.concat(hitList);hitPage=1;renderHits();
- $('searchMsg').innerHTML+='<br>正文搜索完成：命中 <b>'+hits.length+'</b> 篇'+(hits.length>30?'（显示前30）':'')+'。'}
 function kwTerms(kw){return toSimp(kw).split(/\s+/).filter(Boolean)}
 function matchAll(text,terms){return terms.every(t=>(text||'').includes(t))}
 function hlTerms(text,terms){let h=esc(text);terms.forEach(t=>{const k=esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp(k,'g'),m=>'<mark>'+m+'</mark>')});return h}
+/* 正文倒排索引：只下关键词所在分片（几十KB），预览用Range只取命中篇正文，不再全量下正文 */
+const bsMeta={},bsShardCache={},bsBodyCache=new Map();
+function bsFnv(s){let h=0x811c9dc5;const b=new TextEncoder().encode(s);for(const x of b){h^=x;h=Math.imul(h,0x01000193)>>>0}return h}
+async function bsLoadMeta(kind){if(!bsMeta[kind])bsMeta[kind]=fetch('bodysearch/'+kind+'-meta.json').then(r=>{if(!r.ok)throw new Error('正文索引 '+r.status);return r.json()});return bsMeta[kind]}
+function bsParseShard(buf,key){const u=new Uint8Array(buf),dv=new DataView(buf);let p=4;const n=dv.getUint32(0,true);
+ const kb=new TextEncoder().encode(key);
+ const readVar=()=>{let v=0,s=0;while(true){const b=u[p++];v|=(b&0x7f)<<s;if(!(b&0x80))return v;s+=7}};
+ for(let i=0;i<n;i++){const kl=u[p++];const kbytes=u.subarray(p,p+kl);p+=kl;const cnt=readVar();
+  if(kl===kb.length&&kbytes.every((x,j)=>x===kb[j])){const out=[];let prev=0;
+   for(let j=0;j<cnt;j++){prev+=readVar();out.push(prev)}return out}
+  for(let j=0;j<cnt;j++)readVar();
+  let gt=false,lt=false;for(let j=0;j<Math.min(kl,kb.length);j++){if(kbytes[j]>kb[j]){gt=true;break}if(kbytes[j]<kb[j]){lt=true;break}}
+  if(!gt&&!lt&&kl>kb.length)gt=true;
+  if(gt)return []}
+ return []}
+async function bsPostings(kind,key){const meta=await bsLoadMeta(kind);const sn=bsFnv(key)%meta.shards;const ck=kind+'-'+sn;
+ if(!bsShardCache[ck])bsShardCache[ck]=fetch('bodysearch/'+kind+'-idx-'+sn+'.json').then(r=>{if(!r.ok)throw new Error('正文索引分片 '+r.status);return r.arrayBuffer()});
+ return bsParseShard(await bsShardCache[ck],key)}
+async function bsSearch(kind,terms){let result=null;
+ for(const term of terms){
+  const keys=term.length===1?[term]:Array.from({length:term.length-1},(_,i)=>term.slice(i,i+2));
+  const lists=await Promise.all(keys.map(k=>bsPostings(kind,k)));
+  let set=new Set(lists[0]||[]);
+  for(const l of lists.slice(1)){const s=new Set(l);set=new Set([...set].filter(x=>s.has(x)))}
+  result=result===null?set:new Set([...result].filter(x=>set.has(x)));
+  if(!result.size)break}
+ return result||new Set()}
+async function bsBody(kind,docIdx){const ck=kind+':'+docIdx;if(bsBodyCache.has(ck))return bsBodyCache.get(ck);
+ const meta=await bsLoadMeta(kind);const loc=meta.loc[docIdx];if(!loc)throw new Error('无正文位置');
+ const ctrl=new AbortController();
+ const r=await fetch(meta.src+loc[0]+'.json',{headers:{Range:'bytes='+loc[1]+'-'+(loc[1]+loc[2]-1)},signal:ctrl.signal});
+ if(r.status!==206){ctrl.abort();throw new Error('Range不支持 '+r.status)}
+ const text=JSON.parse('"'+await r.text()+'"');bsBodyCache.set(ck,text);return text}
+async function bsVerify(kind,docSet,terms){if(!terms.some(t=>t.length>2)||docSet.size>240)return docSet;
+ const arr=[...docSet],out=new Set();
+ for(let i=0;i<arr.length;i+=24)await Promise.all(arr.slice(i,i+24).map(async di=>{
+  try{const text=await bsBody(kind,di);if(terms.every(t=>text.includes(t)))out.add(di)}catch(e){out.add(di)}}));
+ return out}
+function bsHl(text,terms){let h=esc(text);(terms||[]).forEach(t=>{if(!t)return;
+ const k=esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp(k,'gi'),m=>'<mark class="kwhl">'+m+'</mark>')});return h}
+function bsSentences(text){const out=[];let start=0;
+ for(let i=0;i<text.length;i++)if('。！？!?；;\n'.includes(text[i])){out.push([start,i+1]);start=i+1}
+ if(start<text.length)out.push([start,text.length]);return out}
+function bsPreviewHtml(text,terms){let idx=-1;
+ for(const t of terms||[]){const i=text.indexOf(t);if(i>=0&&(idx<0||i<idx))idx=i}
+ const sents=bsSentences(text);
+ if(idx<0){const s=sents.slice(0,2).map(([a,b])=>text.slice(a,b).trim()).join('');
+  return bsHl(s.slice(0,240),terms)+(s.length>240?'…':'')}
+ let si=sents.findIndex(([a,b])=>idx>=a&&idx<b);if(si<0)si=0;
+ const cap=(s,max,fromEnd)=>{s=s.trim();return s.length<=max?s:(fromEnd?'…'+s.slice(-max):s.slice(0,max)+'…')};
+ let hit=text.slice(sents[si][0],sents[si][1]).trim();
+ if(hit.length>220){const rel=idx-sents[si][0]-(text.slice(sents[si][0],sents[si][1]).length-hit.length);
+  const a=Math.max(0,rel-90);hit=(a>0?'…':'')+hit.slice(a,a+220)+(a+220<hit.length?'…':'')}
+ const prev=si>0?cap(text.slice(sents[si-1][0],sents[si-1][1]),140,true):'';
+ const next=si+1<sents.length?cap(text.slice(sents[si+1][0],sents[si+1][1]),140,false):'';
+ return (prev?'<span class="bs-ctx">'+bsHl(prev,terms)+'</span>':'')
+  +'<span class="bs-hit">'+bsHl(hit,terms)+'</span>'
+  +(next?'<span class="bs-ctx">'+bsHl(next,terms)+'</span>':'')}
+let bsObserver=null;
+function bsWatchPreviews(root){if(!root)return;
+ const load=async el=>{if(el.dataset.bsDone)return;el.dataset.bsDone='1';
+  try{const text=await bsBody(el.dataset.bsKind,+el.dataset.bsDoc);
+   el.innerHTML=bsPreviewHtml(text,JSON.parse(el.dataset.bsTerms||'[]'))}
+  catch(e){el.textContent='正文预览加载失败（'+e.message+'），点标题看全文。'}};
+ const els=root.querySelectorAll('.hit-body[data-bs-kind]:not([data-bs-done])');
+ if(!('IntersectionObserver' in window)){els.forEach(load);return}
+ if(!bsObserver)bsObserver=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){bsObserver.unobserve(e.target);load(e.target)}}),{rootMargin:'800px'});
+ [...els].slice(0,10).forEach(load);
+ [...els].slice(10).forEach(el=>bsObserver.observe(el))}
+function bsPreviewDiv(kind,docIdx,terms){return '<div class="hit-body" data-bs-kind="'+kind+'" data-bs-doc="'+docIdx
+ +'" data-bs-terms="'+esc(JSON.stringify(terms))+'">正文预览加载中…</div>'}
+let artById=null,artDocIdx=null;
 async function doSearch(auto){let kwRaw=$('kw').value.trim();
  try{if(!searchIndex)searchIndex=await fetch('search-index.json').then(r=>r.json())}catch(e){}
  const terms=kwTerms(kwRaw),kw=terms.join(' '),scope=resultMode;curKw=kw;
@@ -534,6 +588,7 @@ async function doSearch(auto){let kwRaw=$('kw').value.trim();
  $('searchMsg').textContent=`正在按「${scopeName}」搜「${kw}」…`;
  const rows=[];searchQueue=[];curSearchIdx=-1;
  let tvEps=[],tvAlbums=[],tvErr='',idxArts=[],idxAudios=[],idxErr='',bodyHits=[];
+ const metaP=scope!=='title'?bsLoadMeta('art').catch(()=>null):null;
  if(scope!=='body'){
   try{const [r2,r1]=await Promise.all([
     fetchJsonRetry(`https://service.sanmanuela.net/api/tv.movie/search?kw=${encodeURIComponent(terms[0])}&type=2&page=1&limit=20`),
@@ -561,40 +616,40 @@ async function doSearch(auto){let kwRaw=$('kw').value.trim();
    rows.push({html:`<div class="ep" onclick="openIndexResult('audio',${a[0]},hitList[${rows.length}].data[1],hitList[${rows.length}].data[2],'${esc(kw)}',${si})"><span class="tag">标题命中·原文MP3</span> <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?item=${a[0]}&kw=${encodeURIComponent(kw)}">${hlTerms(a[1],terms)}</a><div class="hit-body">${hlTerms(a[1],terms)}（原文MP3，点进看文稿全文）</div>
    <button class="small ghost" onclick="event.stopPropagation();copyLink('${location.origin+location.pathname}?item=${a[0]}&kw=${encodeURIComponent(kw)}',this)">复制链接</button></div>`,
    data:[a[0],a[1],searchIndex.cats[a[2]]]})});
+  const meta0=metaP?await metaP:null;if(meta0&&!artDocIdx)artDocIdx=new Map(meta0.docs.map((id,i)=>[id,i]));
   idxArts.forEach(a=>{const si=searchQueue.length;
    searchQueue.push({kind:'article',itemid:a[0],title:a[1],cat:searchIndex.cats[a[2]],kw});
-   rows.push({html:`<div class="ep" onclick="openIndexResult('article',${a[0]},hitList[${rows.length}].data[1],hitList[${rows.length}].data[2],'${esc(kw)}',${si})"><span class="tag">标题命中·文库文章</span> <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?item=${a[0]}&kw=${encodeURIComponent(kw)}">${hlTerms(a[1],terms)}</a><div class="hit-body" data-item="${a[0]}">正文加载中…</div>
+   rows.push({html:`<div class="ep" onclick="openIndexResult('article',${a[0]},hitList[${rows.length}].data[1],hitList[${rows.length}].data[2],'${esc(kw)}',${si})"><span class="tag">标题命中·文库文章</span> <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?item=${a[0]}&kw=${encodeURIComponent(kw)}">${hlTerms(a[1],terms)}</a>${artDocIdx&&artDocIdx.has(a[0])?bsPreviewDiv('art',artDocIdx.get(a[0]),terms):''}
    <button class="small ghost" onclick="event.stopPropagation();copyLink('${location.origin+location.pathname}?item=${a[0]}&kw=${encodeURIComponent(kw)}',this)">复制链接</button></div>`,
    data:[a[0],a[1],searchIndex.cats[a[2]]]})});
   tvAlbums.forEach(a=>rows.push({html:`<div class="ep"><span class="tag">标题命中·TV专辑</span> ${hlTerms(a.title,terms)}${a.speaker?'（'+esc(a.speaker)+'）':''}
    <button class="small" onclick="$('kw').value=hitList[${rows.length}].data.title;mainHist.record($('kw').value);doSearch()">搜此专辑分集</button></div>`,data:a}));
  }
+ let bsMs=0;
  if(scope!=='title'){
-  /* 仅正文：只查文章正文字段 b，不查标题/分类/系列等元数据 */
-  const n=searchIndex&&searchIndex.shards?searchIndex.shards:64;
+  /* 仅正文：倒排索引只查正文，不查标题/分类/系列等元数据；只下关键词分片 */
+  $('searchMsg').textContent=`正在按「${scopeName}」搜「${kw}」…查正文索引`;
+  const t0=performance.now();
+  const meta=await bsLoadMeta('art');
+  if(!artDocIdx)artDocIdx=new Map(meta.docs.map((id,i)=>[id,i]));
+  if(!artById&&searchIndex)artById=new Map(searchIndex.articles.map(a=>[a[0],a]));
+  const docSet=await bsVerify('art',await bsSearch('art',terms),terms);
+  bsMs=Math.round(performance.now()-t0);
+  if(seq!==searchSeq)return;
   const titleIds=new Set(idxArts.map(a=>a[0]));
-  for(let base=0;base<n;base+=8){
-   const batch=[];
-   for(let si2=base;si2<Math.min(n,base+8);si2++)
-    batch.push((async()=>{if(!shardCache[si2])shardCache[si2]=await fetch('articles/shard-'+si2+'.json').then(r=>r.json());
-     for(const id in shardCache[si2]){const a=shardCache[si2][id];
-      if(!a.bl&&a.b&&matchAll(a.b,terms))bodyHits.push([+id,a])}})());
-   await Promise.all(batch);
-   if(seq!==searchSeq)return;
-   $('searchMsg').textContent=`正在按「${scopeName}」搜「${kw}」…正文已扫分片 ${Math.min(n,base+8)}/${n}，正文命中 ${bodyHits.length} 篇`;}
-  bodyHits.sort((x,y)=>x[0]-y[0]);
-  bodyHits.forEach(([id,a])=>{
+  bodyHits=[...docSet].map(di=>[meta.docs[di],di]).sort((x,y)=>x[0]-y[0]);
+  bodyHits.forEach(([id,di])=>{
    if(titleIds.has(id))return; /* 标题+正文都命中只显示一条 */
+   const a=artById?artById.get(id):null;
+   const title=a?a[1]:('文章 '+id),cat=a&&searchIndex?searchIndex.cats[a[2]]:'';
    const si=searchQueue.length;
-   searchQueue.push({kind:'article',itemid:id,title:a.t,cat:a.c,kw});
-   const i=a.b.indexOf(terms[0]);
-   const snip=a.b.slice(Math.max(0,i-40),i+120);
-   rows.push({html:`<div class="ep" onclick="openFullArticle('article',${id},'','','${esc(kw)}',${si})"><span class="tag">正文命中</span> <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?item=${id}&kw=${encodeURIComponent(kw)}">${esc(a.t)}</a><div class="hit-body">${hlTerms(snip,terms)}…（点进看全文）</div></div>`,data:[id,a.t,a.c]})});
+   searchQueue.push({kind:'article',itemid:id,title,cat,kw});
+   rows.push({html:`<div class="ep" onclick="openFullArticle('article',${id},'','','${esc(kw)}',${si})"><span class="tag">正文命中</span> <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?item=${id}&kw=${encodeURIComponent(kw)}">${esc(title)}</a>（${esc(cat)}）${bsPreviewDiv('art',di,terms)}</div>`,data:[id,title,cat]})});
  }
  hitList=rows;hitPage=1;renderHits();
  const parts=[];
  if(scope!=='body')parts.push(`标题命中：TV分集 ${tvEps.length} 集、TV专辑 ${tvAlbums.length} 个、文库文章 ${idxArts.length} 篇、audio栏目 ${idxAudios.length} 条`);
- if(scope!=='title')parts.push(`正文命中：文库文章 ${bodyHits.length} 篇（只查正文，不含标题/分类）`);
+ if(scope!=='title')parts.push(`正文命中：文库文章 ${bodyHits.length} 篇（只查正文，不含标题/分类，正文索引查询 ${bsMs}ms）`);
  $('searchMsg').innerHTML=`关键词「${esc(kw)}」按「${scopeName}」搜索：`+parts.join('；')+`；共显示 ${rows.length} 条。`
   +(rows.length===0?'<br><b>无命中（0条）。</b>':'')
   +(tvErr?`<br>${esc(tvErr)}`:'')+(idxErr?`<br>${esc(idxErr)}`:'')}
