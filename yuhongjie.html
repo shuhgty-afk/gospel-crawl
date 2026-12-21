@@ -20,6 +20,8 @@ img.thumb{width:100%;max-height:180px;object-fit:cover;border-radius:10px}
 .ctrls{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .tline{padding:6px 8px;border-bottom:1px solid #f0ece4;cursor:pointer;line-height:1.5}
 .tline.cur{background:#fdeeda;font-weight:bold}.tline small{color:#8a3324;margin-right:8px}
+mark.kwhl{background:#ffe45c;color:#111;padding:0 2px;border-radius:3px;font-weight:bold}
+@media (prefers-color-scheme:dark){mark.kwhl{background:#ffd400;color:#000}}
 #transcriptBody{max-height:55vh;overflow:auto}
 .ep .tbtn{padding:4px 10px;font-size:.85em;margin-left:8px}
 </style></head><body>
@@ -75,6 +77,13 @@ $('fontSel').onchange=e=>{document.body.style.fontSize=e.target.value+'px';store
 $('topBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 $('bottomBtn').onclick=()=>scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
 const esc=t=>(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* 搜索词命中高亮：先 esc 再插入 mark，关键词特殊字符不破页面；拉丁字母不分大小写 */
+const curKw=()=>($('kw')?$('kw').value.trim():'');
+function hl(text){const kw=curKw(),t=text||'';if(!kw)return esc(t);
+ const low=t.toLowerCase(),k=kw.toLowerCase();let out='',i=0,j;
+ while((j=low.indexOf(k,i))>=0){out+=esc(t.slice(i,j))+'<mark class="kwhl">'+esc(t.slice(j,j+kw.length))+'</mark>';i=j+kw.length;}
+ return out+esc(t.slice(i));}
+const kwHit=text=>{const kw=curKw();return !!kw&&(text||'').toLowerCase().includes(kw.toLowerCase());};
 
 function pager(el,page,total,fn){const pages=Math.max(1,Math.ceil(total/PER));
  el.innerHTML=`<button class="ghost" ${page<=1?'disabled':''} data-p="${page-1}">上一页</button>
@@ -96,20 +105,20 @@ function applySearch(){const kw=$('kw').value.trim();
 function renderAlbums(){const s=(albumPage-1)*PER;
  $('albums').innerHTML=V.slice(s,s+PER).map((x,ii)=>{const i=s+ii,a=x.a;return `<div class="card" id="album-${i}">
  ${a.thumb?`<img class="thumb" src="${a.thumb}" alt="">`:''}
- <h3>${esc(a.title)}</h3><p>讲员：${esc(a.speaker)} · 来源机构：${esc(a.source)} · ${esc(a.language)}<br>
+ <h3>${hl(a.title)}</h3><p>讲员：${esc(a.speaker)} · 来源机构：${esc(a.source)} · ${esc(a.language)}<br>
  本专栏收 ${x.eps.length} 集${a.excluded_other_speaker?`（原合集 ${a.total_episodes} 集，剔除他人 ${a.excluded_other_speaker} 集）`:''}</p>
  <p>${esc(a.intro||'')}</p>
  <button onclick="playAlbum(${i},0)">🎧 听合集</button>
  <button class="ghost" onclick="addPlaylist(${i})">${playlist.includes(a.movid)?'已在播放列表':'加入播放列表'}</button>
  <details ${cur.album===i?'open':''}><summary>分集列表（${x.eps.length} 集，点集播放）</summary>
  ${x.eps.map((e,j)=>`<div class="ep ${cur.album===i&&cur.ep===j?'cur':''}" onclick="playAlbum(${i},${j})">
- ${watched[a.movid+'-'+e.urlid]?'✓ ':''}${esc(e.title)}<button class="ghost tbtn" onclick="event.stopPropagation();openTranscript(${i},${j})">文字稿</button></div>`).join('')}</details>
+ ${watched[a.movid+'-'+e.urlid]?'✓ ':''}${hl(e.title)}<button class="ghost tbtn" onclick="event.stopPropagation();openTranscript(${i},${j})">文字稿</button></div>`).join('')}</details>
  </div>`}).join('')||'<p>无结果，只搜于宏洁讲道。</p>';
  pager($('albumPager'),albumPage,V.length,p=>{albumPage=p;renderAlbums()});renderProg();}
 function renderPlaylist(){playlist=playlist.filter(mv=>M.albums.some(a=>a.movid===mv));const s=(plPage-1)*PER;
  $('playlist').innerHTML=playlist.length?playlist.slice(s,s+PER).map((mv,ii)=>{const i=s+ii;
   const a=M.albums.find(x=>x.movid===mv);
-  return `<div class="card"><b>${esc(a.title)}</b>（${esc(a.speaker)}）
+  return `<div class="card"><b>${hl(a.title)}</b>（${esc(a.speaker)}）
   <button onclick="playMovid(${mv})">🎧 听合集</button>
   <button class="ghost" onclick="movePl(${i},-1)">↑</button><button class="ghost" onclick="movePl(${i},1)">↓</button>
   <button class="ghost" onclick="removePl(${i})">移除</button></div>`}).join(''):'<p>播放列表为空，点合集「加入播放列表」。</p>';
@@ -225,11 +234,15 @@ async function openTranscript(ai,ei){const x=V[ai];if(!x||!x.eps[ei])return;
  try{const r=await fetch('https://data-api.sanmanuela.net/subtitle/'+e.urlid+'/zh.srt');
   const txt=await r.text();const segs=parseSrt(txt);
   if(!segs.length){$('transcriptMeta').textContent='这一集暂无AI文字稿（源站字幕未生成）。';return;}
-  if(tr.urlid!==e.urlid)return;tr.segs=segs;
-  const chars=segs.reduce((n,s)=>n+s.t.length,0);
-  $('transcriptMeta').textContent=`共 ${segs.length} 句 · ${chars} 字 · 点任意一句跳到那一句播放，播放时自动高亮当前句。`;
+  if(tr.urlid!==e.urlid)return;tr.segs=segs;trCur=-1;
+  const chars=segs.reduce((n,s)=>n+s.t.length,0),kw=curKw();
+  const hitN=kw?segs.filter(s=>kwHit(s.t)).length:0;
+  $('transcriptMeta').textContent=`共 ${segs.length} 句 · ${chars} 字 · 点任意一句跳到那一句播放，播放时自动高亮当前句。`
+   +(kw?` 搜索词「${kw}」本集命中 ${hitN} 句，命中原文已黄色高亮${hitN?'并定位到第一处':''}。`:'');
   $('transcriptBody').innerHTML=segs.map((s,j)=>
-   `<div class="tline" data-j="${j}" onclick="seekTranscript(${j})"><small>${fmtT(s.s)}</small>${esc(s.t)}</div>`).join('');
+   `<div class="tline" data-j="${j}" onclick="seekTranscript(${j})"><small>${fmtT(s.s)}</small>${hl(s.t)}</div>`).join('');
+  if(hitN){const first=$('transcriptBody').querySelector('mark.kwhl');
+   if(first)requestAnimationFrame(()=>first.scrollIntoView({block:'center'}));}
  }catch(err){$('transcriptMeta').textContent='文字稿加载失败（'+err.name+'），请重试。';}}
 function seekTranscript(j){const s=tr.segs[j];if(!s)return;
  let ai=V.findIndex(x=>x.a.movid===tr.movid);
@@ -259,7 +272,6 @@ $('clearBtn').onclick=()=>{$('kw').value='';applySearch();};
 fetch('yuhongjie-manifest.json').then(r=>r.json()).then(m=>{M=m;
  $('speakerCard').innerHTML=`<h2>${esc(M.speaker.name)}牧师</h2>
  ${M.speaker.thumb?`<img class="thumb" src="${M.speaker.thumb}" alt="">`:''}
- <p>${esc(M.speaker.intro)}</p>
  <p><span class="tag">福音TV讲员库</span> 全部讲道 ${M.album_count} 合集 · ${M.episode_count} 集，默认音频，点视频按钮切换。每集可点「文字稿」看AI文字稿（接口实时取，1308/1316集有稿，8集暂无）。</p>`;
  applySearch();renderPlaylist();updateResume();});
 </script></body></html>
