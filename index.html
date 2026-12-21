@@ -20,6 +20,12 @@ mark{background:#ffe58a;padding:0 2px;border-radius:3px}
 #manuscript{margin-top:10px;border-top:1px solid #eee;padding-top:8px;line-height:1.9}
 #manuscript .ms-seg{cursor:pointer;padding:2px 0}
 .title-link{color:#7dd3fc;text-decoration:underline}
+.hist{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.hist-label{font-size:.85em;color:#666}
+.hist-chip{display:inline-flex;align-items:stretch;max-width:100%}
+.hist-word{background:#fdeeda;color:#222;padding:10px 6px 10px 12px;border-radius:8px 0 0 8px;min-height:40px;max-width:62vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist-del{background:#fdeeda;color:#8a3324;padding:10px 12px;border-radius:0 8px 8px 0;min-height:40px}
+.hist-clear{background:#eee;color:#222;padding:10px 12px;min-height:40px}
 </style></head><body>
 <header><h1>短篇集</h1><div>
 <select id="fontSel"><option value="16">字 小</option><option value="19" selected>字 大</option><option value="23">字 特大</option></select>
@@ -27,7 +33,7 @@ mark{background:#ffe58a;padding:0 2px;border-radius:3px}
 <div class="card"><h2 style="margin:4px 0">专栏</h2>
 <p><a href="yuhongjie.html" style="display:inline-block;background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">于宏洁专栏 → 看他所有讲道</a></p>
 <p>于宏洁专栏保留不动；福音站「阅读」栏目（文库阅读频道）全篇幅收入：短篇作精选合集优先展示，超3000字长篇在下方阅读栏目合集按分类/系列找。</p></div>
-<div class="card"><div id="searchRow"><input id="kw" value="祷告"><button id="searchBtn">搜索</button></div>
+<div class="card"><div id="searchRow"><input id="kw" value="祷告"><button id="searchBtn">搜索</button></div><div class="hist" id="mainHist" style="display:none"></div>
 <p><span class="tag">站内搜索（非AI）</span> 输入关键词当场搜源站：福音TV专辑/分集走官方接口实时搜（有音频+视频）；文库文章/audio栏目走预建标题索引当场搜索引（源站HTML搜索无跨域接口）。有全文解说的排前面。全篇幅收入：超3000字长篇、不足200字、空正文标注均进合集；原文自带 MP3 优先，没有的明示待转语音；有视频的给视频入口。</p>
 <div id="searchMsg"></div><div id="hits"></div><div class="pager" id="hitPager"></div></div>
 <div class="card" id="playerCard"><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
@@ -38,7 +44,7 @@ mark{background:#ffe58a;padding:0 2px;border-radius:3px}
 <div class="card"><h2 style="margin:4px 0">阅读栏目分类</h2><p><a href="#readingSection" style="display:inline-block;background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">阅读栏目 → 进全篇幅合集</a></p><div id="cats"></div></div>
 <h2>精选合集（同系列放一起）</h2><div id="albums"></div><div class="pager" id="albumPager"></div>
 <h2>短篇系列合集（TV 1–10集）</h2><div class="card"><p id="tvShortMsg">正在加载短篇系列清单…</p>
-<div id="tvShortRow" style="display:flex;gap:8px"><input id="tvShortKw" placeholder="搜短篇系列名 / 讲员 / 分集名" style="flex:1;min-width:0"><button onclick="tvShortSearch()">搜索</button></div>
+<div id="tvShortRow" style="display:flex;gap:8px"><input id="tvShortKw" placeholder="搜短篇系列名 / 讲员 / 分集名" style="flex:1;min-width:0"><button id="tvShortBtn">搜索</button></div><div class="hist" id="tvHist" style="display:none"></div>
 <div id="tvShortList"></div><div class="pager" id="tvShortPager"></div></div>
 <h2 id="readingSection">阅读栏目合集（全篇幅，含超3000字长篇）</h2><div id="fullMsg">正在加载全站合集…</div><div style="margin:8px 0"><button class="small" onclick="setFullFilter('all')">全部</button> <button class="small" onclick="setFullFilter('over')">超3000字</button> <button class="small" onclick="setFullFilter('short')">200–3000字</button> <button class="small" onclick="setFullFilter('under')">不足200字</button> <button class="small" onclick="setFullFilter('mp3')">有原文MP3</button></div><div id="fullAlbums"></div><div class="pager" id="fullPager"></div>
 <h2>播放列表</h2><div id="playlist"></div><div class="pager" id="plPager"></div>
@@ -53,6 +59,21 @@ let FULL=null,fullPage=1,fullFilter='all',fullOpen={},fullItemPage={};const FULL
 const PER=5,HITPER=10,$=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('short-'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('short-'+k,JSON.stringify(v))}};
+/* 搜索历史：搜过自动记录，去重、最新在前、上限20条，localStorage持久化；点词重搜、单条可删、一键清空 */
+function makeSearchHistory(key,boxId,inputId,run){
+ const load=()=>{try{const v=JSON.parse(localStorage.getItem(key));return Array.isArray(v)?v.filter(x=>typeof x==='string'&&x.trim()):[]}catch(e){return[]}};
+ const save=v=>{try{localStorage.setItem(key,JSON.stringify(v.slice(0,20)))}catch(e){}};
+ function render(){const box=$(boxId);if(!box)return;const h=load();
+  if(!h.length){box.style.display='none';box.innerHTML='';return}
+  box.style.display='';
+  box.innerHTML='<span class="hist-label">搜索历史</span>'+h.map((w,i)=>`<span class="hist-chip"><button type="button" class="hist-word" data-hist="${i}">${esc(w)}</button><button type="button" class="hist-del" data-del="${i}" aria-label="删除这条历史">×</button></span>`).join('')+'<button type="button" class="hist-clear">清空</button>';
+  box.querySelectorAll('[data-hist]').forEach(b=>b.onclick=()=>{const w=load()[+b.dataset.hist];if(w==null)return;$(inputId).value=w;record(w);run()});
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const v=load();v.splice(+b.dataset.del,1);save(v);render()});
+  box.querySelector('.hist-clear').onclick=()=>{save([]);render()};}
+ function record(w){w=String(w||'').trim();if(!w)return;save([w,...load().filter(x=>x!==w)]);render()}
+ render();return{record,render};
+}
+
 let playlist=store.get('playlist',[]),watched=store.get('watched',{}),bp=store.get('bp',null);
 document.body.style.fontSize=store.get('font',19)+'px';$('fontSel').value=store.get('font',19);
 $('fontSel').onchange=e=>{document.body.style.fontSize=e.target.value+'px';store.set('font',+e.target.value)};
@@ -486,14 +507,17 @@ async function doSearch(){let kw=$('kw').value.trim();
   <button class="small ghost" onclick="event.stopPropagation();copyLink('${location.origin+location.pathname}?item=${a[0]}&kw=${encodeURIComponent(kw)}',this)">复制链接</button></div>`,
   data:[a[0],a[1],searchIndex.cats[a[2]]]})});
  tvAlbums.forEach(a=>rows.push({html:`<div class="ep"><span class="tag">TV专辑</span> ${esc(a.title)}${a.speaker?'（'+esc(a.speaker)+'）':''}
-  <button class="small" onclick="$('kw').value=hitList[${rows.length}].data.title;doSearch()">搜此专辑分集</button></div>`,data:a}));
+  <button class="small" onclick="$('kw').value=hitList[${rows.length}].data.title;mainHist.record($('kw').value);doSearch()">搜此专辑分集</button></div>`,data:a}));
  hitList=rows;renderHits();
  const total=tvCount+idxArts.length+idxAudios.length;
  $('searchMsg').innerHTML=`关键词「${esc(kw)}」源站结果：TV分集 <b>${tvCount}</b> 集（显示前${tvEps.length}）、TV专辑 <b>${tvAlbumCount}</b> 个、文库文章索引 <b>${idxArts.length}</b> 篇（显示前${Math.min(30,idxArts.length)}）、audio栏目索引 <b>${idxAudios.length}</b> 条（显示前${Math.min(30,idxAudios.length)}）；已收录合集命中 ${local.length} 篇/集。`+
   (total===0&&tvAlbumCount===0?'<br><b>源站无此结果（0命中）。</b>':'')+
   (tvErr?`<br>${esc(tvErr)}`:'')+(idxErr?`<br>${esc(idxErr)}`:'')+
   ` <button class="small" onclick="searchBody('${esc(kw)}')">搜正文（全站文章）</button>`}
-$('searchBtn').onclick=doSearch;$('kw').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+const mainHist=makeSearchHistory('gospel-search-history-main','mainHist','kw',()=>doSearch());
+const tvHist=makeSearchHistory('gospel-search-history-tvshort','tvHist','tvShortKw',()=>tvShortSearch());
+$('searchBtn').onclick=()=>{mainHist.record($('kw').value);doSearch()};$('kw').addEventListener('keydown',e=>{if(e.key==='Enter'){mainHist.record($('kw').value);doSearch()}});
+$('tvShortBtn').onclick=()=>{tvHist.record($('tvShortKw').value);tvShortSearch()};$('tvShortKw').addEventListener('keydown',e=>{if(e.key==='Enter'){tvHist.record($('tvShortKw').value);tvShortSearch()}});
 function openDeepLink(){const q=new URLSearchParams(location.search);
  const item=q.get('item'),tv=q.get('tv'),kw=q.get('kw')||'';
  if(item){const found=findCollected({kind:'article',itemid:+item});

@@ -24,6 +24,12 @@ mark.kwhl{background:#ffe45c;color:#111;padding:0 2px;border-radius:3px;font-wei
 @media (prefers-color-scheme:dark){mark.kwhl{background:#ffd400;color:#000}}
 #transcriptBody{max-height:55vh;overflow:auto}
 .ep .tbtn{padding:4px 10px;font-size:.85em;margin-left:8px}
+.hist{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.hist-label{font-size:.85em;color:#666}
+.hist-chip{display:inline-flex;align-items:stretch;max-width:100%}
+.hist-word{background:#fdeeda;color:#222;padding:10px 6px 10px 12px;border-radius:8px 0 0 8px;min-height:40px;max-width:62vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist-del{background:#fdeeda;color:#8a3324;padding:10px 12px;border-radius:0 8px 8px 0;min-height:40px}
+.hist-clear{background:#eee;color:#222;padding:10px 12px;min-height:40px}
 </style></head><body>
 <header><h1>于宏洁专栏</h1><div>
 <select id="fontSel" aria-label="字体大小"><option value="16">字 小</option><option value="19" selected>字 大</option><option value="23">字 特大</option></select>
@@ -33,7 +39,7 @@ mark.kwhl{background:#ffe45c;color:#111;padding:0 2px;border-radius:3px;font-wei
 
 <div class="card"><div id="searchRow">
 <input id="kw" placeholder="只搜于宏洁的讲道，如：祷告 / 诗篇 / 十字架" aria-label="搜索词"><button id="searchBtn">搜索</button>
-<button class="ghost" id="clearBtn">全部</button></div>
+<button class="ghost" id="clearBtn">全部</button></div><div class="hist" id="yhHist" style="display:none"></div>
 <p><span class="tag">只搜于宏洁讲道</span> 搜索范围只限本专栏合集与分集标题，不搜其他讲员。</p>
 <div id="searchMsg"></div></div>
 
@@ -77,6 +83,22 @@ $('fontSel').onchange=e=>{document.body.style.fontSize=e.target.value+'px';store
 $('topBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 $('bottomBtn').onclick=()=>scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
 const esc=t=>(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* 搜索历史：搜过自动记录，去重、最新在前、上限20条，localStorage持久化；点词重搜、单条可删、一键清空 */
+function makeSearchHistory(key,boxId,inputId,run){
+ const load=()=>{try{const v=JSON.parse(localStorage.getItem(key));return Array.isArray(v)?v.filter(x=>typeof x==='string'&&x.trim()):[]}catch(e){return[]}};
+ const save=v=>{try{localStorage.setItem(key,JSON.stringify(v.slice(0,20)))}catch(e){}};
+ function render(){const box=$(boxId);if(!box)return;const h=load();
+  if(!h.length){box.style.display='none';box.innerHTML='';return}
+  box.style.display='';
+  box.innerHTML='<span class="hist-label">搜索历史</span>'+h.map((w,i)=>`<span class="hist-chip"><button type="button" class="hist-word" data-hist="${i}">${esc(w)}</button><button type="button" class="hist-del" data-del="${i}" aria-label="删除这条历史">×</button></span>`).join('')+'<button type="button" class="hist-clear">清空</button>';
+  box.querySelectorAll('[data-hist]').forEach(b=>b.onclick=()=>{const w=load()[+b.dataset.hist];if(w==null)return;$(inputId).value=w;record(w);run()});
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const v=load();v.splice(+b.dataset.del,1);save(v);render()});
+  box.querySelector('.hist-clear').onclick=()=>{save([]);render()};}
+ function record(w){w=String(w||'').trim();if(!w)return;save([w,...load().filter(x=>x!==w)]);render()}
+ render();return{record,render};
+}
+
 /* 搜索词命中高亮：先 esc 再插入 mark，关键词特殊字符不破页面；拉丁字母不分大小写 */
 const curKw=()=>($('kw')?$('kw').value.trim():'');
 function hl(text){const kw=curKw(),t=text||'';if(!kw)return esc(t);
@@ -266,8 +288,9 @@ let trCur=-1;
  document.querySelectorAll('.tline.cur').forEach(el=>el.classList.remove('cur'));
  const el=document.querySelector('.tline[data-j="'+j+'"]');
  if(el){el.classList.add('cur');el.scrollIntoView({block:'nearest'});}}));
-$('searchBtn').onclick=applySearch;
-$('kw').addEventListener('keydown',e=>{if(e.key==='Enter')applySearch();});
+const yhHist=makeSearchHistory('gospel-search-history-yuhongjie','yhHist','kw',()=>applySearch());
+$('searchBtn').onclick=()=>{yhHist.record($('kw').value);applySearch()};
+$('kw').addEventListener('keydown',e=>{if(e.key==='Enter'){yhHist.record($('kw').value);applySearch();}});
 $('clearBtn').onclick=()=>{$('kw').value='';applySearch();};
 fetch('yuhongjie-manifest.json').then(r=>r.json()).then(m=>{M=m;
  $('speakerCard').innerHTML=`<h2>${esc(M.speaker.name)}牧师</h2>
