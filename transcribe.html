@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>无字幕转文字进度</title>
+<style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:12px;padding-top:60px;background:#f7f5f0;color:#222;font-size:19px;line-height:1.6}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:60px;background:#f7f5f0;z-index:9998}
+.homeFloat{position:fixed;top:8px;left:8px;z-index:10000;display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;background:#8a3324;color:#fff;text-decoration:none;border-radius:999px;font-weight:bold;box-shadow:0 2px 8px #0004}
+.card{background:#fff;border-radius:12px;padding:14px;margin:12px 0;box-shadow:0 1px 4px #0002}
+button{background:#eee;color:#222;border:0;border-radius:8px;padding:10px 14px;font-size:1em;cursor:pointer;min-height:44px}
+button.on{background:#8a3324;color:#fff}
+input{font-size:1em;padding:10px;border-radius:8px;border:1px solid #bbb;min-height:44px;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ep{padding:8px;border-bottom:1px solid #eee}.ep a{color:#8a3324;text-decoration:none;font-weight:bold}
+.tag{border-radius:6px;padding:2px 8px;font-size:.85em;white-space:nowrap}.done{background:#e2f2df}.pending{background:#fdeeda}.nospeech{background:#e8e8e8}
+.small{color:#666;font-size:.9em}h1{font-size:1.4em}h2{font-size:1.1em;margin:.4em 0}</style></head><body>
+<a class="homeFloat" href="./">⌂ 回主页</a>
+<h1>无字幕转文字进度</h1>
+<div class="card" id="sum">加载中…</div>
+<div class="card">
+<div class="row" id="filters">
+<button data-f="all" class="on">全部</button><button data-f="done">已转有稿</button><button data-f="pending">未转</button><button data-f="nospeech">无语音</button>
+</div>
+<input id="q" placeholder="搜索系列 / 名称 / 讲员">
+<div class="row"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+</div>
+<div id="list"></div>
+<div class="row"><button id="prev2">上一页</button><span id="page2"></span><button id="next2">下一页</button></div>
+<p class="small">免责声明：本页为转录进度汇报，AI转录未校对，内容以原文为准；仅供个人学习参考。</p>
+<script>
+let D=null,filter='all',page=1;const PER=30;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dur=s=>s?Math.floor(s/60)+'分'+String(s%60).padStart(2,'0')+'秒':'时长未知';
+const label={done:'已转有稿',pending:'未转',nospeech:'无语音'};
+function rows(){const q=document.getElementById('q').value.trim().toLowerCase();
+ return D.rows.filter(r=>(filter=='all'||r.status==filter)&&(!q||(r.series+r.title+(r.actor||'')).toLowerCase().includes(q)));}
+function render(){const rs=rows(),pages=Math.max(1,Math.ceil(rs.length/PER));page=Math.min(page,pages);
+ const slice=rs.slice((page-1)*PER,page*PER);let html='',last='';
+ for(const r of slice){if(r.series!==last){if(last)html+='</div>';html+='<div class="card"><h2>'+esc(r.series)+'</h2>';last=r.series;}
+  const href=(r.src=='yh'?'yuhongjie.html':'./')+'?tv='+r.movid+'-'+r.urlid;
+  html+='<div class="ep"><a href="'+href+'" target="_blank">'+esc(r.title)+'</a> <span class="tag '+r.status+'">'+label[r.status]+'</span><br><span class="small">'+esc(r.sort||'')+(r.actor?' · '+esc(r.actor):'')+' · '+dur(r.duration_sec)+(r.status=='done'?' · 文稿'+r.chars+'字/'+r.segs+'句':'')+(r.src=='yh'?' · 于宏洁专栏':' · TV短篇')+'</span></div>';}
+ if(last)html+='</div>';
+ document.getElementById('list').innerHTML=html||'<div class="card">无匹配</div>';
+ const t='第'+page+'/'+pages+'页 · 共'+rs.length+'集';
+ document.getElementById('page').textContent=t;document.getElementById('page2').textContent=t;}
+fetch('transcribe.json').then(r=>r.json()).then(d=>{D=d;const c=d.counts;
+ document.getElementById('sum').innerHTML='无字幕共 <b>'+d.total+'</b> 集（TV短篇'+d.tv+' + 于宏洁'+d.yh+'）<br>已转有稿 <b>'+c.done+'</b> · 无语音 <b>'+c.nospeech+'</b> · 未转剩余 <b>'+c.pending+'</b><br><span class="small">数据生成 '+d.generated+'，转录进行中，数字随批次更新</span>';
+ render();});
+document.getElementById('filters').onclick=e=>{if(e.target.dataset.f){filter=e.target.dataset.f;page=1;
+ document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f==filter));render();}};
+document.getElementById('q').oninput=()=>{page=1;render();};
+const go=d=>{page+=d;render();scrollTo(0,0);};
+prev.onclick=prev2.onclick=()=>go(-1);next.onclick=next2.onclick=()=>go(1);
+</script></body></html>
