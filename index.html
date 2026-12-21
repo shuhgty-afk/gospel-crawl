@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>短篇集 · 福音站阅读栏目全篇幅</title>
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221hist2"><meta name="viewport" content="width=device-width,initial-scale=1"><title>短篇集 · 福音站阅读栏目全篇幅</title>
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:12px 12px 190px;background:#f7f5f0;color:#222}
 header{position:sticky;top:0;background:#f7f5f0;padding:8px 0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -25,7 +25,7 @@ mark{background:#ffe58a;padding:0 2px;border-radius:3px}
 .btngrid button{min-width:0;overflow-wrap:anywhere;min-height:52px;padding:10px 6px;font-size:.95em;line-height:1.3;white-space:normal;word-break:keep-all;border-radius:10px}
 .btngrid .wide{grid-column:1/-1}
 @media(min-width:640px){.btngrid{grid-template-columns:repeat(3,minmax(0,1fr))}.btngrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.hist{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 0}.hist:empty{display:none}
+.hist{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 0;min-height:40px}.hist-empty{font-size:.85em;color:#999}
 .hist-label{font-size:.85em;color:#666}
 .hist-chip{display:inline-flex;align-items:stretch;max-width:100%}
 .hist-word{background:#fdeeda;color:#222;padding:10px 6px 10px 12px;border-radius:8px 0 0 8px;min-height:40px;max-width:62vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -35,7 +35,8 @@ mark{background:#ffe58a;padding:0 2px;border-radius:3px}
 .homeFloat{position:fixed;top:8px;left:8px;z-index:10000;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;background:#8a3324;color:#fff;text-decoration:none;border-radius:999px;font-size:1em;font-weight:bold;box-shadow:0 2px 8px #0004}
 .homeFloat:active{background:#6f281c}
 body{padding-top:60px}
-header{top:56px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:60px;background:#f7f5f0;z-index:9998}
+header{top:60px}
 </style></head><body><a class="homeFloat" href="index.html" aria-label="⌂ 回主页">⌂ 回主页</a>
 <header><h1>短篇集</h1><div>
 <select id="fontSel"><option value="16">字 小</option><option value="19" selected>字 大</option><option value="23">字 特大</option></select>
@@ -43,8 +44,8 @@ header{top:56px}
 <div class="card"><h2 style="margin:4px 0">专栏</h2>
 <p><a href="yuhongjie.html" style="display:inline-block;background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">于宏洁专栏 → 看他所有讲道</a> <a href="syllabus.html" style="display:inline-block;background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">课表 → 系列目录</a></p>
 <p>于宏洁专栏保留不动；福音站「阅读」栏目（文库阅读频道）全篇幅收入：短篇作精选合集优先展示，超3000字长篇在下方阅读栏目合集按分类/系列找。</p></div>
-<div class="card"><div id="searchRow"><input id="kw" value="祷告"><button id="searchBtn">搜索</button></div><div class="hist" id="mainHist" style="display:none"></div>
-<p><span class="tag">站内搜索（非AI）</span> 输入关键词当场搜源站：福音TV专辑/分集走官方接口实时搜（有音频+视频）；文库文章/audio栏目走预建标题索引当场搜索引（源站HTML搜索无跨域接口）。有全文解说的排前面。全篇幅收入：超3000字长篇、不足200字、空正文标注均进合集；原文自带 MP3 优先，没有的明示待转语音；有视频的给视频入口。</p>
+<div class="card"><div id="searchRow"><input id="kw" value="祷告"><button id="searchBtn">搜索</button></div><div class="hist" id="mainHist"></div>
+<details style="margin:6px 0"><summary style="font-weight:normal"><span class="tag">站内搜索（非AI）</span> TV实时搜＋文章/audio索引，原文MP3优先（点开说明）</summary><p>输入关键词当场搜源站：福音TV专辑/分集走官方接口实时搜（有音频+视频）；文库文章/audio栏目走预建标题索引当场搜索引（源站HTML搜索无跨域接口）。有全文解说的排前面。全篇幅收入：超3000字长篇、不足200字、空正文标注均进合集；原文自带 MP3 优先，没有的明示待转语音；有视频的给视频入口。</p></details>
 <div id="searchMsg"></div><div id="hits"></div><div class="pager" id="hitPager"></div></div>
 <div class="card" id="playerCard"><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
 <video id="playerV" controls playsinline preload="metadata" referrerpolicy="no-referrer" style="display:none"></video>
@@ -56,7 +57,7 @@ header{top:56px}
 <div class="card"><h2 style="margin:4px 0">阅读栏目分类</h2><p><a href="#readingSection" style="display:inline-block;background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">阅读栏目 → 进全篇幅合集</a></p><div id="cats"></div></div>
 <h2>精选合集（同系列放一起）</h2><div id="albums"></div><div class="pager" id="albumPager"></div>
 <h2>短篇系列合集（TV 1–10集）</h2><div class="card"><p id="tvShortMsg">正在加载短篇系列清单…</p>
-<div id="tvShortRow" style="display:flex;gap:8px"><input id="tvShortKw" placeholder="搜短篇系列名 / 讲员 / 分集名" style="flex:1;min-width:0"><button id="tvShortBtn">搜索</button></div><div class="hist" id="tvHist" style="display:none"></div>
+<div id="tvShortRow" style="display:flex;gap:8px"><input id="tvShortKw" placeholder="搜短篇系列名 / 讲员 / 分集名" style="flex:1;min-width:0"><button id="tvShortBtn">搜索</button></div><div class="hist" id="tvHist"></div>
 <div id="tvShortList"></div><div class="pager" id="tvShortPager"></div></div>
 <h2 id="readingSection">阅读栏目合集（全篇幅，含超3000字长篇）</h2><div id="fullMsg">正在加载全站合集…</div><div style="margin:8px 0"><button class="small" onclick="setFullFilter('all')">全部</button> <button class="small" onclick="setFullFilter('over')">超3000字</button> <button class="small" onclick="setFullFilter('short')">200–3000字</button> <button class="small" onclick="setFullFilter('under')">不足200字</button> <button class="small" onclick="setFullFilter('mp3')">有原文MP3</button></div><div id="fullAlbums"></div><div class="pager" id="fullPager"></div>
 <h2>播放列表</h2><div id="playlist"></div><div class="pager" id="plPager"></div>
@@ -76,8 +77,8 @@ function makeSearchHistory(key,boxId,inputId,run){
  const load=()=>{try{const v=JSON.parse(localStorage.getItem(key));return Array.isArray(v)?v.filter(x=>typeof x==='string'&&x.trim()):[]}catch(e){return[]}};
  const save=v=>{try{localStorage.setItem(key,JSON.stringify(v.slice(0,20)))}catch(e){}};
  function render(){const box=$(boxId);if(!box)return;const h=load();
-  if(!h.length){box.style.display='none';box.innerHTML='';return}
-  box.style.display='';
+  box.style.display='flex';
+  if(!h.length){box.innerHTML='<span class="hist-label">搜索历史</span><span class="hist-empty">暂无，搜一次就记在这里</span>';return}
   box.innerHTML='<span class="hist-label">搜索历史</span>'+h.map((w,i)=>`<span class="hist-chip"><button type="button" class="hist-word" data-hist="${i}">${esc(w)}</button><button type="button" class="hist-del" data-del="${i}" aria-label="删除这条历史">×</button></span>`).join('')+'<button type="button" class="hist-clear">清空</button>';
   box.querySelectorAll('[data-hist]').forEach(b=>b.onclick=()=>{const w=load()[+b.dataset.hist];if(w==null)return;$(inputId).value=w;record(w);run()});
   box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const v=load();v.splice(+b.dataset.del,1);save(v);render()});
@@ -485,10 +486,11 @@ async function searchBody(kw){kw=toSimp(kw);const n=searchIndex&&searchIndex.sha
  const rows=hits.slice(0,30).map(([id,a])=>({html:`<div class="ep" onclick="openFullArticle('article',${id},'','','${esc(kw)}')"><span class="tag">正文命中</span> <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?item=${id}&kw=${encodeURIComponent(kw)}">${highlight(a.t,kw)}</a>（${esc(a.c)}${a.mp3?' · 原文MP3':''}）<br><small>${highlight(a.b.slice(Math.max(0,a.b.indexOf(kw)-30),a.b.indexOf(kw)+60),kw)}…</small></div>`,data:[id,a.t,a.c]}));
  hitList=rows.concat(hitList);hitPage=1;renderHits();
  $('searchMsg').innerHTML+='<br>正文搜索完成：命中 <b>'+hits.length+'</b> 篇'+(hits.length>30?'（显示前30）':'')+'。'}
-async function doSearch(){let kw=$('kw').value.trim();
+async function doSearch(auto){let kw=$('kw').value.trim();
  try{if(!searchIndex)searchIndex=await fetch('search-index.json').then(r=>r.json())}catch(e){}
  kw=toSimp(kw);const seq=++searchSeq;hitList=[];hitPage=1;
  if(!kw){renderHits();$('searchMsg').textContent='';return}
+ try{if(!auto)mainHist.record(kw);else if(!localStorage.getItem('gospel-auto-hist-done')){localStorage.setItem('gospel-auto-hist-done','1');mainHist.record(kw)}}catch(e){}
  $('searchMsg').textContent=`正在搜源站「${kw}」…`;
  const local=[];M.collections.forEach((c,ci)=>c.items.forEach((it,ii)=>{
   if((c.title+it.title+(it.intro||'')+(it.body||'')+it.segments.map(s=>s.text).join('')).includes(kw))local.push({ci,ii})}));
@@ -570,6 +572,6 @@ fetch('short-manifest.json').then(r=>r.json()).then(async m=>{M=m;rebuildQueue()
  const hasDeep=/[?&](item|tv)=/.test(location.search);
  if(hasDeep){try{searchIndex=await fetch('search-index.json').then(r=>r.json())}catch(e){}
   openDeepLink()}
- else doSearch()})
+ else doSearch(true)})
  .catch(e=>{$('now').textContent='清单加载失败：'+e});
 </script></body></html>
