@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221globalsearch"><meta name="viewport" content="width=device-width,initial-scale=1"><title>短篇集 · 福音站阅读栏目全篇幅</title>
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221slim"><meta name="viewport" content="width=device-width,initial-scale=1"><title>短篇集 · 福音站阅读栏目全篇幅</title>
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:12px 12px 190px;background:#f7f5f0;color:#222}
 header{position:sticky;top:0;background:#f7f5f0;padding:8px 0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -64,33 +64,29 @@ body.home #srcInfo{display:none!important}
 <header><h1>短篇集</h1><div>
 <select id="fontSel"><option value="16">字 小</option><option value="19" selected>字 大</option><option value="23">字 特大</option></select>
 <button id="topBtn">↑ TOP</button></div></header>
-<div class="card"><h2 style="margin:4px 0">专栏</h2>
-<p><a href="yuhongjie.html" style="display:inline-block;background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">于宏洁专栏 → 看他所有讲道</a> <a href="syllabus.html" style="display:inline-block;background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">课表 → 系列目录</a></p>
-<p>于宏洁专栏保留不动；福音站「阅读」栏目（文库阅读频道）全篇幅收入：短篇作精选合集优先展示，超3000字长篇在下方阅读栏目合集按分类/系列找。</p></div>
+<div class="card" style="display:flex;gap:8px;flex-wrap:wrap"><a href="yuhongjie.html" style="background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">于宏洁专栏</a><a href="syllabus.html" style="background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">课表</a><a href="#readingSection" style="background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">阅读栏目</a></div>
 <div class="card"><div id="searchRow"><input id="kw" value="祷告"><button id="searchBtn">搜索</button></div><div class="hist" id="mainHist"></div>
-<details style="margin:6px 0"><summary style="font-weight:normal"><span class="tag">站内搜索（非AI）</span> TV实时搜＋文章/audio索引，原文MP3优先（点开说明）</summary><p>输入关键词当场搜源站：福音TV专辑/分集走官方接口实时搜（有音频+视频）；文库文章/audio栏目走预建标题索引当场搜索引（源站HTML搜索无跨域接口）。有全文解说的排前面。全篇幅收入：超3000字长篇、不足200字、空正文标注均进合集；原文自带 MP3 优先，没有的明示待转语音；有视频的给视频入口。</p></details>
 <div class="resultMode" role="group" aria-label="搜索结果显示方式"><span>搜索范围：</span><button type="button" data-rmode="all" onclick="setResultMode('all')">标题+正文</button><button type="button" data-rmode="title" onclick="setResultMode('title')">仅标题</button><button type="button" data-rmode="body" onclick="setResultMode('body')">仅正文</button></div><div id="searchMsg"></div><div id="gsReport"></div><div id="hits"></div><div class="pager" id="hitPager"></div></div>
 <div class="card" id="playerCard"><div id="srcInfo" class="srcInfo" style="display:none"></div><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
 <video id="playerV" controls playsinline preload="metadata" referrerpolicy="no-referrer" style="display:none"></video>
 <div class="navgroup"><p class="glabel">播放</p><div class="btngrid"><button id="listenAlbumBtn">🎧 听合集</button><button id="modeBtn" style="display:none">视频</button><button id="prevSegBtn">上一段</button><button id="nextSegBtn">下一段</button><button id="nextHitBtn">下一个命中</button><button id="nextLessonBtn">下一课</button></div></div>
-<div class="navgroup"><p class="glabel">搜索结果导航（按搜索顺序，可跨系列）</p><div class="btngrid two"><button id="searchPrevBtn">搜索结果命中上一集</button><button id="searchNextBtn">搜索结果命中下一集</button></div></div>
-<div class="navgroup"><p class="glabel">同系列导航（按系列集数，不跳其他系列）</p><div class="btngrid two"><button id="seriesPrevBtn">同系列上一集</button><button id="seriesNextBtn">同系列下一集</button></div></div>
+<div class="navgroup"><p class="glabel">搜索结果导航</p><div class="btngrid two"><button id="searchPrevBtn">搜索结果命中上一集</button><button id="searchNextBtn">搜索结果命中下一集</button></div></div>
+<div class="navgroup"><p class="glabel">同系列导航</p><div class="btngrid two"><button id="seriesPrevBtn">同系列上一集</button><button id="seriesNextBtn">同系列下一集</button></div></div>
 <div class="navgroup"><p class="glabel">回看</p><div class="btngrid"><button id="replayBtn" class="wide">回看这集</button></div></div>
-<div class="navgroup"><p class="glabel">高亮导航（文稿关键词命中处 / 搜索结果系列）</p><div class="btngrid two"><button id="hlPrevBtn">上一处</button><button id="hlNextBtn">下一处</button><button id="seriesJumpPrevBtn">上一系列</button><button id="seriesJumpNextBtn">下一系列</button></div><div id="hlCount" style="text-align:center;font-size:.9em;margin-top:6px"></div></div>
-<div id="now">尚未播放。点合集「听合集」开始连续播放（默认音频 MP3，有视频的点「视频」切换）。点搜索结果直接播音频并打开文稿。</div><div id="segs"></div><div id="manuscript"></div></div>
-<div class="card"><h2 style="margin:4px 0">阅读栏目分类</h2><p><a href="#readingSection" style="display:inline-block;background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">阅读栏目 → 进全篇幅合集</a></p><div id="cats"></div></div>
-<h2>精选合集（同系列放一起）</h2><div id="albums"></div><div class="pager" id="albumPager"></div>
-<h2>短篇系列合集（TV 1–10集）</h2><div class="card"><p id="tvShortMsg">正在加载短篇系列清单…</p>
+<div class="navgroup"><p class="glabel">高亮导航</p><div class="btngrid two"><button id="hlPrevBtn">上一处</button><button id="hlNextBtn">下一处</button><button id="seriesJumpPrevBtn">上一系列</button><button id="seriesJumpNextBtn">下一系列</button></div><div id="hlCount" style="text-align:center;font-size:.9em;margin-top:6px"></div></div>
+<div id="now">尚未播放。</div><div id="segs"></div><div id="manuscript"></div></div>
+<div class="card"><h2 style="margin:4px 0">阅读分类</h2><div id="cats"></div></div>
+<h2>精选合集</h2><div id="albums"></div><div class="pager" id="albumPager"></div>
+<h2>短篇系列</h2><div class="card"><p id="tvShortMsg">加载中…</p>
 <div id="tvShortRow" style="display:flex;gap:8px"><input id="tvShortKw" placeholder="搜短篇系列名 / 讲员 / 分集名" style="flex:1;min-width:0"><button id="tvShortBtn">搜索</button></div><div class="hist" id="tvHist"></div>
 <div id="tvShortList"></div><div class="pager" id="tvShortPager"></div></div>
-<h2 id="readingSection">阅读栏目合集（全篇幅，含超3000字长篇）</h2><div id="fullMsg">正在加载全站合集…</div><div style="margin:8px 0"><button class="small" onclick="setFullFilter('all')">全部</button> <button class="small" onclick="setFullFilter('over')">超3000字</button> <button class="small" onclick="setFullFilter('short')">200–3000字</button> <button class="small" onclick="setFullFilter('under')">不足200字</button> <button class="small" onclick="setFullFilter('mp3')">有原文MP3</button></div><div id="fullAlbums"></div><div class="pager" id="fullPager"></div>
+<h2 id="readingSection">阅读合集</h2><div id="fullMsg">加载中…</div><div style="margin:8px 0"><button class="small" onclick="setFullFilter('all')">全部</button> <button class="small" onclick="setFullFilter('over')">超3000字</button> <button class="small" onclick="setFullFilter('short')">200–3000字</button> <button class="small" onclick="setFullFilter('under')">不足200字</button> <button class="small" onclick="setFullFilter('mp3')">有原文MP3</button></div><div id="fullAlbums"></div><div class="pager" id="fullPager"></div>
 <h2>我的列表</h2><div id="playlist"></div><div class="pager" id="plPager"></div>
-<p class="card">旧咒术合集数据保留在历史清单（manifest.json），未删除；密码门预留未启用（静态托管仅前端拦截，正式版需服务端验证）。</p>
 <footer>本页内容整理自合法公开来源，版权归原作者及原媒体所有；本站仅整理展示获准使用的内容，准确性与可用性以原始来源为准，不代表原始发布者立场。如有侵权请联系删除。</footer>
 <div id="bar"><div id="prog"></div><div class="pbar"><i id="pbarFill" style="width:0%"></i></div>
 <div class="keys"><button id="resumeBtn">回到进度</button><button id="watchedBtn">常驻已看</button>
 <button id="playBtn">▶ 播放</button><button id="bottomBtn">底部↓</button></div></div>
-<script src="global-search.js?v=20261221globalsearch"></script>
+<script src="global-search.js?v=20261221slim"></script>
 <script>
 let M=null,queue=[],qIndex=-1,cur={ci:-1,ii:-1,seg:-1,useTts:false,mode:'audio'},navLock=false,albumPage=1,plPage=1,hitPage=1,hitList=[],searchIndex=null,searchSeq=0,searchQueue=[],curSearchIdx=-1,curKw='';
 let FULL=null,fullPage=1,fullFilter='all',fullOpen={},fullItemPage={};const FULLPER=5,FULLITEMPER=20;
@@ -312,7 +308,7 @@ async function renderSrcInfo(ci,ii,it){const token=++srcToken;
  }
  if(token===srcToken)paintSrcInfo()}
 
-function renderCats(){$('cats').innerHTML=`<p>文库文章总量级约 <b>${M.total_articles_in_source}</b> 篇（叶分类分页实算）。精选合集已收 ${M.collections.reduce((t,c)=>t+c.items.length,0)} 篇/集；阅读栏目文章全文已采集进下方阅读栏目合集（全篇幅），也可搜索标题/正文，点标题进单篇页。</p>`+
+function renderCats(){$('cats').innerHTML=''+
  M.category_tree.map(g=>`<details><summary>${esc(g.name)}（约${g.total}篇）</summary><p>${g.children.map(c=>esc(c.name)+' '+c.total).join(' · ')}</p></details>`).join('')}
 function renderAlbums(){const s=(albumPage-1)*PER;
  $('albums').innerHTML=M.collections.slice(s,s+PER).map((c,ii)=>{const i=s+ii;return `<div class="card">

@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221globalsearch"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221slim"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>于宏洁专栏 · 福音爬取站</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <style>
@@ -71,33 +71,30 @@ mark.cur-hit{background:#ff9f1a!important;outline:3px solid #8a3324;border-radiu
 <header><h1>于宏洁专栏</h1><div>
 <select id="fontSel" aria-label="字体大小"><option value="16">字 小</option><option value="19" selected>字 大</option><option value="23">字 特大</option></select>
 <button id="topBtn">↑ TOP</button></div></header>
-<p><a href="./">← 回福音爬取站</a></p>
-<div class="card" id="speakerCard">加载中…</div>
 
 <div class="card"><div id="searchRow">
-<input id="kw" placeholder="只搜于宏洁的讲道，如：祷告 / 诗篇 / 十字架" aria-label="搜索词"><button id="searchBtn">搜索</button>
+<input id="kw" placeholder="搜于宏洁讲道" aria-label="搜索词"><button id="searchBtn">搜索</button>
 <button class="ghost" id="clearBtn">全部</button></div><div class="hist" id="yhHist"></div>
-<p><span class="tag">只搜于宏洁讲道</span> 搜索范围只限本专栏合集与分集标题，不搜其他讲员。</p>
 <div class="resultMode" role="group" aria-label="搜索结果显示方式"><span>搜索范围：</span><button type="button" data-rmode="all" onclick="setResultMode('all')">标题+正文</button><button type="button" data-rmode="title" onclick="setResultMode('title')">仅标题</button><button type="button" data-rmode="body" onclick="setResultMode('body')">仅正文</button></div><div id="searchMsg"></div><div id="gsReport"></div></div>
 
 <div class="card" id="playerCard"><div id="srcInfo" class="srcInfo" style="display:none"></div><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
 <video id="playerV" controls playsinline referrerpolicy="no-referrer" style="display:none"></video>
 <div class="navgroup"><p class="glabel">播放</p><div class="btngrid"><button id="listenAlbumBtn">🎧 听合集</button><button id="modeBtn">视频</button><button class="ghost" id="prevSegBtn">上一段</button><button class="ghost" id="nextSegBtn">下一段</button><button class="ghost" id="nextHitBtn">下一个命中</button><button class="ghost" id="nextLessonBtn">下一课</button><button class="ghost wide" id="transcriptBtn">文字稿</button></div>
-<p><span class="tag">默认音频播放，点「视频」切同集视频，再点切回音频；播完自动连续播放下一个命中</span></p></div>
-<div class="navgroup"><p class="glabel">搜索结果导航（按搜索顺序，可跨系列）</p><div class="btngrid two"><button id="searchPrevBtn">搜索结果命中上一集</button><button id="searchNextBtn">搜索结果命中下一集</button></div></div>
-<div class="navgroup"><p class="glabel">同系列导航（按系列集数，不跳其他系列）</p><div class="btngrid two"><button id="seriesPrevBtn">同系列上一集</button><button id="seriesNextBtn">同系列下一集</button></div></div>
+</div>
+<div class="navgroup"><p class="glabel">搜索结果导航</p><div class="btngrid two"><button id="searchPrevBtn">搜索结果命中上一集</button><button id="searchNextBtn">搜索结果命中下一集</button></div></div>
+<div class="navgroup"><p class="glabel">同系列导航</p><div class="btngrid two"><button id="seriesPrevBtn">同系列上一集</button><button id="seriesNextBtn">同系列下一集</button></div></div>
 <div class="navgroup"><p class="glabel">回看</p><div class="btngrid"><button id="replayBtn" class="wide">回看这集</button></div></div>
-<div class="navgroup"><p class="glabel">高亮导航（文稿关键词命中处 / 搜索结果系列）</p><div class="btngrid two"><button id="hlPrevBtn">上一处</button><button id="hlNextBtn">下一处</button><button id="seriesJumpPrevBtn">上一系列</button><button id="seriesJumpNextBtn">下一系列</button></div><div id="hlCount" style="text-align:center;font-size:.9em;margin-top:6px"></div></div>
-<div id="now">尚未播放。点合集「🎧 听合集」开始连续播放（默认音频）。</div></div>
+<div class="navgroup"><p class="glabel">高亮导航</p><div class="btngrid two"><button id="hlPrevBtn">上一处</button><button id="hlNextBtn">下一处</button><button id="seriesJumpPrevBtn">上一系列</button><button id="seriesJumpNextBtn">下一系列</button></div><div id="hlCount" style="text-align:center;font-size:.9em;margin-top:6px"></div></div>
+<div id="now">尚未播放。</div></div>
 
 <div class="card" id="transcriptCard" style="display:none">
 <div class="ctrls"><b id="transcriptTitle">文字稿</b>
 <button class="ghost" id="transcriptDl">下载文字稿 TXT</button>
 <button class="ghost" id="transcriptClose">关闭文字稿</button></div>
-<p><span class="tag">AI文字稿</span> <span id="transcriptMeta">点任意一句跳到那一句播放。</span></p>
+<p><span id="transcriptMeta"></span></p>
 <div id="transcriptBody"></div></div>
 
-<h2>全部讲道合集</h2><div id="albums"></div>
+<h2>全部合集</h2><div id="albums"></div>
 <div class="pager" id="albumPager"></div>
 
 <h2>我的列表</h2><div id="playlist"></div>
@@ -111,7 +108,7 @@ mark.cur-hit{background:#ff9f1a!important;outline:3px solid #8a3324;border-radiu
 <button id="playBtn">▶ 播放</button><button id="bottomBtn">底部↓</button>
 </div></div>
 
-<script src="global-search.js?v=20261221globalsearch"></script>
+<script src="global-search.js?v=20261221slim"></script>
 <script>
 let M=null,V=[],cur={album:-1,ep:-1},albumPage=1,plPage=1;const PER=5;
 function syncPlayerUI(){document.body.classList.toggle('has-current',cur.album>=0&&cur.ep>=0)}
@@ -268,7 +265,7 @@ function bsPreviewDiv(kind,docIdx,terms,urlid){return '<div class="hit-body" dat
 let yhDocIdxByUrlid=null;
 async function applySearch(){const kwRaw=$('kw').value.trim();
  if(!kwRaw){curTerms=[];bodySnips={};V=M.albums.map(a=>({a,eps:a.episodes}));
-  $('searchMsg').innerHTML=`全部于宏洁讲道：${M.album_count} 合集 · ${M.episode_count} 集（年度讲道集已剔除他人 ${M.excluded_other_speaker} 集）。`;
+  $('searchMsg').innerHTML=`${M.album_count} 合集 · ${M.episode_count} 集`;
   albumPage=1;$('gsReport').innerHTML='';renderAlbums();return}
  await loadT2s();
  const terms=toSimpYh(kwRaw).split(/\s+/).filter(Boolean);curTerms=terms;bodySnips={};M.albums.forEach(a=>a.episodes.forEach(e=>delete e._gs));
@@ -355,8 +352,7 @@ async function applySearch(){const kwRaw=$('kw').value.trim();
 function renderAlbums(){const s=(albumPage-1)*PER;$('albums').className=(resultMode==='title'?'title-only':resultMode==='body'?'body-only':'')+(curTerms.length?' searching':'');
  $('albums').innerHTML=V.slice(s,s+PER).map((x,ii)=>{const i=s+ii,a=x.a;return `<div class="card" id="album-${i}">
  ${a.thumb?`<img class="thumb" src="${a.thumb}" alt="">`:''}
- <h3>${hl(a.title)}</h3><p class="album-meta">讲员：${esc(a.speaker)} · 来源机构：${esc(a.source)} · ${esc(a.language)}<br>
- 本专栏收 ${x.eps.length} 集${a.excluded_other_speaker?`（原合集 ${a.total_episodes} 集，剔除他人 ${a.excluded_other_speaker} 集）`:''}</p>
+ <h3>${hl(a.title)}</h3><p class="album-meta">${x.eps.length} 集</p>
  ${a.intro?`<details class="album-intro"><summary>合集简介（点开看）</summary><p>${esc(a.intro)}</p></details>`:''}
  <button onclick="playAlbum(${i},0)">🎧 听合集</button>
  <button class="ghost" onclick="addPlaylist(${i})">${playlist.includes(a.movid)?'已在列表':'加入列表'}</button>
@@ -619,9 +615,6 @@ $('kw').addEventListener('keydown',e=>{if(e.key==='Enter'){yhHist.record($('kw')
 $('clearBtn').onclick=()=>{$('kw').value='';applySearch();};
 if('requestIdleCallback' in window)requestIdleCallback(()=>bsLoadMeta('yh').catch(()=>{}),{timeout:4000});
 fetch('yuhongjie-manifest.json').then(r=>r.json()).then(m=>{M=m;
- $('speakerCard').innerHTML=`<h2>${esc(M.speaker.name)}牧师</h2>
- ${M.speaker.thumb?`<img class="thumb" src="${M.speaker.thumb}" alt="">`:''}
- <p><span class="tag">福音TV讲员库</span> 全部讲道 ${M.album_count} 合集 · ${M.episode_count} 集，默认音频，点视频按钮切换。每集可点「文字稿」看AI文字稿（接口实时取，1308/1316集有稿，8集暂无）。</p>`;
  applySearch();renderPlaylist();updateResume();
  const q=new URLSearchParams(location.search),tv=q.get('tv'),dkw=q.get('kw');
  if(dkw){$('kw').value=dkw;curTerms=dkw.split(/\s+/).filter(Boolean)}
