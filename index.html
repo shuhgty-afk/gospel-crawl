@@ -69,8 +69,9 @@ function highlight(text,kw){const t=esc(text);if(!kw)return t;
  return t.replace(new RegExp(k,'g'),m=>'<mark>'+m+'</mark>')}
 function renderManuscript(it,kw){const el=$('manuscript');if(!it){el.innerHTML='';return}
  let title='',html='';
- if(it.kind==='article'&&it.body){title='原文文稿（全文）';
-  html=it.body.split('\n').map(t=>`<p>${highlight(t,kw)}</p>`).join('')}
+ if(it.body){title='原文文稿（全文）';
+  html=(it.manuscript_note?`<p><small>${esc(it.manuscript_note)}</small></p>`:'')
+   +it.body.split('\n').map(t=>`<p>${highlight(t,kw)}</p>`).join('')}
  else if(it.transcript&&it.transcript.segments){title='AI文字稿（源站无文稿，AI转录未校对，点句跳播）';
   html=it.transcript.segments.map(s=>`<div class="ms-seg" onclick="seekManuscript(${s.start})">[${Math.floor(s.start/60)}:${String(Math.floor(s.start%60)).padStart(2,'0')}] ${highlight(s.text,kw)}</div>`).join('')}
  else if(it.kind==='tv'){title='文稿（专辑介绍，源站本集无文字稿）';
