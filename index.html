@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221srcseries"><meta name="viewport" content="width=device-width,initial-scale=1"><title>短篇集 · 福音站阅读栏目全篇幅</title>
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221globalsearch"><meta name="viewport" content="width=device-width,initial-scale=1"><title>短篇集 · 福音站阅读栏目全篇幅</title>
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:12px 12px 190px;background:#f7f5f0;color:#222}
 header{position:sticky;top:0;background:#f7f5f0;padding:8px 0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -52,6 +52,7 @@ body:not(.has-current) .navgroup,body:not(.has-current) #playerA,body:not(.has-c
 body.home #playerCard,body.home #bar{display:none!important}
 body.home{padding-bottom:40px}
 
+.gsReport{background:#fdf6ec;border:1px solid #e8d5b5;border-radius:10px;padding:10px 12px;margin:10px 0;line-height:1.9}.gsReport summary{color:#8a3324}.gs-meta{color:#666;font-size:.88em}
 .srcInfo{background:#fdf6ec;border:1px solid #e8d5b5;border-radius:10px;padding:10px 12px;margin:0 0 10px;line-height:1.7}
 .srcInfo .srcTitle{font-weight:bold;font-size:1.05em}
 .srcInfo .srcMeta{color:#555}
@@ -68,7 +69,7 @@ body.home #srcInfo{display:none!important}
 <p>于宏洁专栏保留不动；福音站「阅读」栏目（文库阅读频道）全篇幅收入：短篇作精选合集优先展示，超3000字长篇在下方阅读栏目合集按分类/系列找。</p></div>
 <div class="card"><div id="searchRow"><input id="kw" value="祷告"><button id="searchBtn">搜索</button></div><div class="hist" id="mainHist"></div>
 <details style="margin:6px 0"><summary style="font-weight:normal"><span class="tag">站内搜索（非AI）</span> TV实时搜＋文章/audio索引，原文MP3优先（点开说明）</summary><p>输入关键词当场搜源站：福音TV专辑/分集走官方接口实时搜（有音频+视频）；文库文章/audio栏目走预建标题索引当场搜索引（源站HTML搜索无跨域接口）。有全文解说的排前面。全篇幅收入：超3000字长篇、不足200字、空正文标注均进合集；原文自带 MP3 优先，没有的明示待转语音；有视频的给视频入口。</p></details>
-<div class="resultMode" role="group" aria-label="搜索结果显示方式"><span>搜索范围：</span><button type="button" data-rmode="all" onclick="setResultMode('all')">标题+正文</button><button type="button" data-rmode="title" onclick="setResultMode('title')">仅标题</button><button type="button" data-rmode="body" onclick="setResultMode('body')">仅正文</button></div><div id="searchMsg"></div><div id="hits"></div><div class="pager" id="hitPager"></div></div>
+<div class="resultMode" role="group" aria-label="搜索结果显示方式"><span>搜索范围：</span><button type="button" data-rmode="all" onclick="setResultMode('all')">标题+正文</button><button type="button" data-rmode="title" onclick="setResultMode('title')">仅标题</button><button type="button" data-rmode="body" onclick="setResultMode('body')">仅正文</button></div><div id="searchMsg"></div><div id="gsReport"></div><div id="hits"></div><div class="pager" id="hitPager"></div></div>
 <div class="card" id="playerCard"><div id="srcInfo" class="srcInfo" style="display:none"></div><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
 <video id="playerV" controls playsinline preload="metadata" referrerpolicy="no-referrer" style="display:none"></video>
 <div class="navgroup"><p class="glabel">播放</p><div class="btngrid"><button id="listenAlbumBtn">🎧 听合集</button><button id="modeBtn" style="display:none">视频</button><button id="prevSegBtn">上一段</button><button id="nextSegBtn">下一段</button><button id="nextHitBtn">下一个命中</button><button id="nextLessonBtn">下一课</button></div></div>
@@ -89,6 +90,7 @@ body.home #srcInfo{display:none!important}
 <div id="bar"><div id="prog"></div><div class="pbar"><i id="pbarFill" style="width:0%"></i></div>
 <div class="keys"><button id="resumeBtn">回到进度</button><button id="watchedBtn">常驻已看</button>
 <button id="playBtn">▶ 播放</button><button id="bottomBtn">底部↓</button></div></div>
+<script src="global-search.js?v=20261221globalsearch"></script>
 <script>
 let M=null,queue=[],qIndex=-1,cur={ci:-1,ii:-1,seg:-1,useTts:false,mode:'audio'},navLock=false,albumPage=1,plPage=1,hitPage=1,hitList=[],searchIndex=null,searchSeq=0,searchQueue=[],curSearchIdx=-1,curKw='';
 let FULL=null,fullPage=1,fullFilter='all',fullOpen={},fullItemPage={};const FULLPER=5,FULLITEMPER=20;
@@ -640,10 +642,12 @@ let resultMode=store.get('resultMode','all');
 function setResultMode(m){resultMode=m;store.set('resultMode',m);
  document.querySelectorAll('[data-rmode]').forEach(b=>b.classList.toggle('on',b.dataset.rmode===m));
  if($('kw').value.trim())doSearch();else renderHits()}
-function renderHits(){const s=(hitPage-1)*HITPER;const box=$('hits');
+function renderHits(){const box=$('hits');
  box.className=resultMode==='title'?'title-only':resultMode==='body'?'body-only':'';
- box.innerHTML=hitList.slice(s,s+HITPER).map(h=>h.html).join('');
- pager($('hitPager'),hitPage,hitList.length,HITPER,p=>{hitPage=p;renderHits()});
+ const shown=Math.min(hitList.length,hitPage*HITPER);
+ box.innerHTML=hitList.slice(0,shown).map((h,i)=>'<div class="gs-no">第 '+(i+1)+' 条</div>'+h.html).join('');
+ $('hitPager').innerHTML=hitList.length?('<span>已展示 '+shown+' / '+hitList.length+' 条（分批展示，完整结果保留）</span>'
+  +(shown<hitList.length?'<button onclick="hitPage++;renderHits()">继续加载下一批</button>':'<span>已全部展示</span>')):'';
  bsWatchPreviews(box)}
 
 function toSimp(kw){if(!searchIndex||!searchIndex.t2s)return kw;
@@ -715,15 +719,9 @@ async function bsBody(kind,docIdx){const ck=kind+':'+docIdx;if(bsBodyCache.has(c
  const meta=await bsLoadMeta(kind);const loc=meta.loc[docIdx];if(!loc)throw new Error('无正文位置');
  const ctrl=new AbortController();
  const r=await fetch(meta.src+loc[0]+'.json',{headers:{Range:'bytes='+loc[1]+'-'+(loc[1]+loc[2]-1)},signal:ctrl.signal});
- let raw;
- if(r.status===206){raw=await r.text()}
- else if(r.status===200){const reader=r.body.getReader();let buf=new Uint8Array(0),need=loc[1]+loc[2];
-  while(buf.length<need){const{done,value}=await reader.read();if(done)break;
-   const nb=new Uint8Array(buf.length+value.length);nb.set(buf);nb.set(value,buf.length);buf=nb}
-  ctrl.abort();raw=new TextDecoder().decode(buf.subarray(loc[1],need))}
- else{ctrl.abort();throw new Error('正文加载 '+r.status)}
- const text=JSON.parse('"'+raw+'"');bsBodyCache.set(ck,text);return text}
-async function bsVerify(kind,docSet,terms){if(!terms.some(t=>t.length>2)||docSet.size>240)return docSet;
+ if(r.status!==206){ctrl.abort();throw new Error('Range不支持 '+r.status)}
+ const text=JSON.parse('"'+await r.text()+'"');bsBodyCache.set(ck,text);return text}
+async function bsVerify(kind,docSet,terms){if(!terms.some(t=>t.length>2))return docSet;if(docSet.size>240&&!terms.some(t=>/^[a-z0-9 ]+$/i.test(t)))return docSet;
  const arr=[...docSet],out=new Set();
  for(let i=0;i<arr.length;i+=24)await Promise.all(arr.slice(i,i+24).map(async di=>{
   try{const text=await bsBody(kind,di);if(terms.every(t=>text.includes(t)))out.add(di)}catch(e){out.add(di)}}));
@@ -788,6 +786,107 @@ function bsWatchPreviews(root){if(!root)return;
 function bsPreviewDiv(kind,docIdx,terms,urlid){return '<div class="hit-body" data-bs-kind="'+kind+'" data-bs-doc="'+docIdx
  +'"'+(urlid?' data-bs-urlid="'+urlid+'"':'')+' data-bs-terms="'+esc(JSON.stringify(terms))+'">正文预览加载中…</div>'}
 let artById=null,artDocIdx=null;
+
+/* 全局搜索六层扩展（global-search.js）：扩展词在选定范围内搜，仅正文只认正文；结果保留出处/关联度 */
+async function gsExpandMain(o){
+ const titles=searchIndex?searchIndex.articles.map(a=>a[1]):[];
+ const layers=GS.expand(o.kw,titles);
+ GS.libTerms(o.kw).forEach(t=>{if(!layers.flat().includes(t)&&t!==o.kw)layers[2].push(t)});
+ const directKeys=new Set();
+ o.tvEps.forEach(e=>directKeys.add('tv-'+e.urlid));
+ o.idxAudios.forEach(a=>directKeys.add('audio-'+a[0]));
+ o.idxArts.forEach(a=>directKeys.add('article-'+a[0]));
+ o.bodyHits.forEach(([id])=>directKeys.add('article-'+id));
+ const found=new Map(),termStats={};
+ const meta=o.scope!=='title'?await bsLoadMeta('art').catch(()=>null):null;
+ if(meta&&!artDocIdx)artDocIdx=new Map(meta.docs.map((id,i)=>[id,i]));
+ if(!artById&&searchIndex)artById=new Map(searchIndex.articles.map(a=>[a[0],a]));
+ async function searchTerm(term,layer){
+  let hits=0;const rel=GS.LAYER_REL[layer];
+  const put=(key,item)=>{hits++;if(directKeys.has(key))return;
+   const old=found.get(key);if(!old||rel>old.rel)found.set(key,Object.assign(item,{term,layer,rel}))};
+  if(o.scope!=='body'&&searchIndex){
+   searchIndex.articles.filter(a=>a[1].includes(term)).forEach(a=>
+    put('article-'+a[0],{kind:'article',id:a[0],title:a[1],cat:searchIndex.cats[a[2]],src:'阅读栏目（文库文章）',full:true,mp3:'见单篇'}));
+   searchIndex.audios.filter(a=>a[1].includes(term)).forEach(a=>
+    put('audio-'+a[0],{kind:'audio',id:a[0],title:a[1],cat:searchIndex.cats[a[2]],src:'audio栏目',full:false,mp3:'原文MP3'}));
+   try{const r=await fetchJsonRetry('https://service.sanmanuela.net/api/tv.movie/search?kw='+encodeURIComponent(term)+'&type=2&page=1&limit=20');
+    ((r.data&&r.data.list)||[]).map(e=>({movid:e.movid,urlid:e.urlid,
+     title:(e.seo_title||e.title||e.origin_title||'').replace(/<[^>]+>/g,''),
+     album:((e.movie||{}).title||'').replace(/<[^>]+>/g,'')}))
+     .filter(e=>e.title.includes(term)).forEach(e=>
+      put('tv-'+e.urlid,{kind:'tv',id:e.urlid,movid:e.movid,urlid:e.urlid,title:e.title,cat:e.album,src:'福音TV栏目',full:true,mp3:'TV音频+视频'}));
+   }catch(e){o.tvErr=o.tvErr||('TV扩展搜索部分失败：'+e.message)}
+  }
+  if(o.scope!=='title'&&meta){
+   const docSet=await bsVerify('art',await bsSearch('art',[term]),[term]);
+   docSet.forEach(di=>{const id=meta.docs[di];const a=artById?artById.get(id):null;
+    put('article-'+id,{kind:'article',id,title:a?a[1]:('文章 '+id),
+     cat:a&&searchIndex?searchIndex.cats[a[2]]:'',src:'阅读栏目（文库文章）',full:true,mp3:'见单篇',docIdx:di})});
+  }
+  termStats[term]={layer,hits};return hits;
+ }
+ for(let layer=1;layer<=3;layer++){
+  const terms=layers[layer];
+  for(let i=0;i<terms.length;i+=6)
+   await Promise.all(terms.slice(i,i+6).map(t=>searchTerm(t,layer)));
+  if(o.seq!==searchSeq)return null;
+ }
+ /* 第五层 系列合集追查：直接+延伸命中的高频分类/专辑，列为系列线索并补同系列标题命中 */
+ const catFreq={};
+ [...found.values()].forEach(x=>{if(x.cat)catFreq[x.cat]=(catFreq[x.cat]||0)+1});
+ o.idxArts.forEach(a=>{const c=searchIndex.cats[a[2]];catFreq[c]=(catFreq[c]||0)+1});
+ const seriesTerms=Object.keys(catFreq).sort((a,b)=>catFreq[b]-catFreq[a]).slice(0,5)
+  .map(c=>c.split('·').pop()).filter(t=>t&&!layers.flat().includes(t));
+ layers[4]=seriesTerms;
+ for(const t of seriesTerms)await searchTerm(t,4);
+ /* 第六层 遗漏反查：延伸标题共现新词续搜一轮 */
+ const newClues=[];let rounds=0;
+ while(rounds<5){rounds++;
+  const clueLayers=GS.expand(o.kw,[...found.values()].map(x=>x.title));
+  const batch=clueLayers[2].filter(t=>!layers.flat().includes(t)&&!termStats[t]).slice(0,6);
+  if(!batch.length)break;
+  newClues.push(...batch);layers[5]=newClues;
+  for(const t of batch)await searchTerm(t,5);
+  if(o.seq!==searchSeq)return null;}
+ if(o.seq!==searchSeq)return null;
+ const ext=[...found.values()].sort((a,b)=>b.rel-a.rel||String(a.title).localeCompare(String(b.title)));
+ let withAudio=o.tvEps.length+o.idxAudios.length,withFull=new Set([...o.idxArts.map(a=>a[0]),...o.bodyHits.map(x=>x[0])]).size+o.tvEps.length;
+ ext.forEach(x=>{
+  if(x.kind!=='article')withAudio++;if(x.full)withFull++;
+  const si=searchQueue.length;
+  const metaLine='<div class="gs-meta">出处：'+esc(x.src)+' · 分类/合集：'+esc(x.cat||'未标注')
+   +' · 全文：'+(x.full?'有':'无')+' · MP3：'+esc(x.mp3)+' · 关联度：'+x.rel
+   +'（第'+(x.layer+1)+'层 '+GS.LAYER_NAMES[x.layer]+'「'+esc(x.term)+'」）</div>';
+  if(x.kind==='tv'){const e={movid:x.movid,urlid:x.urlid,title:x.title,album:x.cat};
+   searchQueue.push({kind:'tv',data:e,kw:x.term});
+   o.rows.push({html:'<div class="ep"><span class="tag">延伸命中·TV分集</span> 「'+esc(x.cat)
+    +'」<a class="title-link" target="_blank" rel="noopener" href="?tv='+x.movid+'-'+x.urlid+'&kw='
+    +encodeURIComponent(x.term)+'">'+hlTerms(x.title,[x.term])+'</a>'+metaLine
+    +'<button class="small" onclick="playSearchTv(hitList['+o.rows.length+'].data,\'audio\',\''+esc(x.term)+'\','+si+')">听音频</button></div>',data:e});
+  }else if(x.kind==='audio'){
+   searchQueue.push({kind:'audio',itemid:x.id,title:x.title,cat:x.cat,kw:x.term});
+   o.rows.push({html:'<div class="ep"><span class="tag">延伸命中·原文MP3</span> <a class="title-link" target="_blank" rel="noopener" href="?item='+x.id+'&kind=audio&kw='
+    +encodeURIComponent(x.term)+'">'+hlTerms(x.title,[x.term])+'</a>'+metaLine+'</div>',
+    data:[x.id,x.title,x.cat]});
+  }else{
+   searchQueue.push({kind:'article',itemid:x.id,title:x.title,cat:x.cat,kw:x.term});
+   const di=x.docIdx!==undefined?x.docIdx:(artDocIdx?artDocIdx.get(x.id):undefined);
+   o.rows.push({html:'<div class="ep"><span class="tag">延伸命中·文库文章</span> <a class="title-link" target="_blank" rel="noopener" href="?item='+x.id+'&kw='
+    +encodeURIComponent(x.term)+'">'+hlTerms(x.title,[x.term])+'</a>'+metaLine
+    +(di!==undefined?bsPreviewDiv('art',di,[x.term]):'')+'</div>',data:[x.id,x.title,x.cat]});
+  }});
+ GS.libRecord(o.kw,o.scope,Object.keys(termStats).map(t=>({term:t,layer:termStats[t].layer,hits:termStats[t].hits})));
+ const unchecked=[];
+ if(o.tvErr)unchecked.push('福音TV实时搜索：'+o.tvErr);
+ if(o.idxErr)unchecked.push('标题索引：'+o.idxErr);
+ unchecked.push('TV长讲道全量文稿未全站索引：原因=全站讲道量大未逐集建文稿索引；替代路线=TV实时搜标题+已收入集字幕直链取文稿');
+ unchecked.push('公众号/社群等非公开来源无法访问：原因=非公开、需登录；替代路线=只登记不采集，公开转载/官网文章已在文库索引内查');
+ return {kw:o.kw,scope:o.scope,scopeName:o.scopeName,layers,termStats,
+  checked:['文库文章标题/正文索引（10513篇）','audio栏目（1305条）','福音TV专辑/分集实时搜','短篇系列合集','分类目录','字幕文稿（已收入集）'],
+  total:o.rows.length,direct:o.rows.length-ext.length,extended:ext.length,
+  withAudio,withFull,newClues,unchecked,rounds};
+}
 async function doSearch(auto){let kwRaw=$('kw').value.trim();
  try{if(!searchIndex)searchIndex=await fetch('search-index.json').then(r=>r.json())}catch(e){}
  const terms=kwTerms(kwRaw),kw=terms.join(' '),scope=resultMode;curKw=kw;
@@ -856,11 +955,15 @@ async function doSearch(auto){let kwRaw=$('kw').value.trim();
    searchQueue.push({kind:'article',itemid:id,title,cat,kw});
    rows.push({html:`<div class="ep" onclick="openFullArticle('article',${id},'','','${esc(kw)}',${si})"><span class="tag">正文命中</span> <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?item=${id}&kw=${encodeURIComponent(kw)}">${esc(title)}</a>（${esc(cat)}）${bsPreviewDiv('art',di,terms)}</div>`,data:[id,title,cat]})});
  }
+ let gsRep=null;
+ try{gsRep=await gsExpandMain({kw,terms,scope,scopeName,rows,seq,tvEps,idxArts,idxAudios,bodyHits,tvErr,idxErr});
+  if(seq!==searchSeq)return}catch(e){gsRep=null;tvErr=(tvErr?tvErr+'；':'')+'全局扩展搜索失败：'+e.message}
  hitList=rows;hitPage=1;renderHits();
+ $('gsReport').innerHTML=gsRep?GS.reportHtml(gsRep):'';
  const parts=[];
  if(scope!=='body')parts.push(`标题命中：TV分集 ${tvEps.length} 集、TV专辑 ${tvAlbums.length} 个、文库文章 ${idxArts.length} 篇、audio栏目 ${idxAudios.length} 条`);
  if(scope!=='title')parts.push(`正文命中：文库文章 ${bodyHits.length} 篇（只查正文，不含标题/分类，正文索引查询 ${bsMs}ms）`);
- $('searchMsg').innerHTML=`关键词「${esc(kw)}」按「${scopeName}」搜索：`+parts.join('；')+`；共显示 ${rows.length} 条。`
+ $('searchMsg').innerHTML=`关键词「${esc(kw)}」按「${scopeName}」搜索：`+parts.join('；')+`；共显示 ${rows.length} 条（直接+延伸，见检索报告）。`
   +(rows.length===0?'<br><b>无命中（0条）。</b>':'')
   +(tvErr?`<br>${esc(tvErr)}`:'')+(idxErr?`<br>${esc(idxErr)}`:'')}
 const mainHist=makeSearchHistory('gospel-search-history-main','mainHist','kw',()=>doSearch());

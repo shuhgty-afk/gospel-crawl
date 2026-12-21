@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221srcseries"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221globalsearch"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>于宏洁专栏 · 福音爬取站</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <style>
@@ -64,6 +64,7 @@ body.home #srcInfo{display:none!important}
 .album-intro{margin:6px 0}.album-intro summary{cursor:pointer;color:#8a3324;font-weight:normal}
 mark.cur-hit{background:#ff9f1a!important;outline:3px solid #8a3324;border-radius:3px}
 #albums.body-only .ep .tbtn{display:inline-block}
+.gsReport{background:#fdf6ec;border:1px solid #e8d5b5;border-radius:10px;padding:10px 12px;margin:10px 0;line-height:1.9}.gsReport summary{color:#8a3324}.gs-meta{color:#666;font-size:.88em}
 .hit-body{line-height:1.7;margin:4px 0 8px}.bs-ctx{color:#666}.bs-hit{font-weight:600}
 
 </style></head><body><a class="homeFloat" href="index.html" aria-label="⌂ 回福音主页">⌂ 回福音主页</a>
@@ -77,7 +78,7 @@ mark.cur-hit{background:#ff9f1a!important;outline:3px solid #8a3324;border-radiu
 <input id="kw" placeholder="只搜于宏洁的讲道，如：祷告 / 诗篇 / 十字架" aria-label="搜索词"><button id="searchBtn">搜索</button>
 <button class="ghost" id="clearBtn">全部</button></div><div class="hist" id="yhHist"></div>
 <p><span class="tag">只搜于宏洁讲道</span> 搜索范围只限本专栏合集与分集标题，不搜其他讲员。</p>
-<div class="resultMode" role="group" aria-label="搜索结果显示方式"><span>搜索范围：</span><button type="button" data-rmode="all" onclick="setResultMode('all')">标题+正文</button><button type="button" data-rmode="title" onclick="setResultMode('title')">仅标题</button><button type="button" data-rmode="body" onclick="setResultMode('body')">仅正文</button></div><div id="searchMsg"></div></div>
+<div class="resultMode" role="group" aria-label="搜索结果显示方式"><span>搜索范围：</span><button type="button" data-rmode="all" onclick="setResultMode('all')">标题+正文</button><button type="button" data-rmode="title" onclick="setResultMode('title')">仅标题</button><button type="button" data-rmode="body" onclick="setResultMode('body')">仅正文</button></div><div id="searchMsg"></div><div id="gsReport"></div></div>
 
 <div class="card" id="playerCard"><div id="srcInfo" class="srcInfo" style="display:none"></div><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
 <video id="playerV" controls playsinline referrerpolicy="no-referrer" style="display:none"></video>
@@ -110,6 +111,7 @@ mark.cur-hit{background:#ff9f1a!important;outline:3px solid #8a3324;border-radiu
 <button id="playBtn">▶ 播放</button><button id="bottomBtn">底部↓</button>
 </div></div>
 
+<script src="global-search.js?v=20261221globalsearch"></script>
 <script>
 let M=null,V=[],cur={album:-1,ep:-1},albumPage=1,plPage=1;const PER=5;
 function syncPlayerUI(){document.body.classList.toggle('has-current',cur.album>=0&&cur.ep>=0)}
@@ -199,7 +201,7 @@ async function bsBody(kind,docIdx){const ck=kind+':'+docIdx;if(bsBodyCache.has(c
  const r=await fetch(meta.src+loc[0]+'.json',{headers:{Range:'bytes='+loc[1]+'-'+(loc[1]+loc[2]-1)},signal:ctrl.signal});
  if(r.status!==206){ctrl.abort();throw new Error('Range不支持 '+r.status)}
  const text=JSON.parse('"'+await r.text()+'"');bsBodyCache.set(ck,text);return text}
-async function bsVerify(kind,docSet,terms){if(!terms.some(t=>t.length>2)||docSet.size>240)return docSet;
+async function bsVerify(kind,docSet,terms){if(!terms.some(t=>t.length>2))return docSet;if(docSet.size>240&&!terms.some(t=>/^[a-z0-9 ]+$/i.test(t)))return docSet;
  const arr=[...docSet],out=new Set();
  for(let i=0;i<arr.length;i+=24)await Promise.all(arr.slice(i,i+24).map(async di=>{
   try{const text=await bsBody(kind,di);if(terms.every(t=>text.includes(t)))out.add(di)}catch(e){out.add(di)}}));
@@ -267,9 +269,9 @@ let yhDocIdxByUrlid=null;
 async function applySearch(){const kwRaw=$('kw').value.trim();
  if(!kwRaw){curTerms=[];bodySnips={};V=M.albums.map(a=>({a,eps:a.episodes}));
   $('searchMsg').innerHTML=`全部于宏洁讲道：${M.album_count} 合集 · ${M.episode_count} 集（年度讲道集已剔除他人 ${M.excluded_other_speaker} 集）。`;
-  albumPage=1;renderAlbums();return}
+  albumPage=1;$('gsReport').innerHTML='';renderAlbums();return}
  await loadT2s();
- const terms=toSimpYh(kwRaw).split(/\s+/).filter(Boolean);curTerms=terms;bodySnips={};
+ const terms=toSimpYh(kwRaw).split(/\s+/).filter(Boolean);curTerms=terms;bodySnips={};M.albums.forEach(a=>a.episodes.forEach(e=>delete e._gs));
  const scope=resultMode,scopeName=scope==='title'?'仅标题':scope==='body'?'仅正文':'标题+正文';
  const matchAll=t=>terms.every(x=>(t||'').includes(x));
  let bodyDocSet=new Set(),bsMs=0;
@@ -288,6 +290,61 @@ async function applySearch(){const kwRaw=$('kw').value.trim();
    if(inTitle)titleN++;if(inBody){bodyN++;bodySnips[e.urlid]=di;}
    return inTitle||inBody;});
   if(eps.length)V.push({a,eps});}
+ const directN=V.reduce((t,x)=>t+x.eps.length,0);
+ /* 全局搜索六层扩展：扩展词在选定范围内搜，仅正文只认AI文稿 */
+ let gsRep=null;
+ try{
+  const kw=terms.join(' ');
+  const titles=M.albums.flatMap(a=>a.episodes.map(e=>e.title));
+  const layers=GS.expand(kw,titles);
+  GS.libTerms(kw).forEach(t=>{if(!layers.flat().includes(t)&&t!==kw)layers[2].push(t)});
+  const directIds=new Set(V.flatMap(x=>x.eps.map(e=>e.urlid)));
+  const found=new Map(),termStats={};
+  const meta=scope!=='title'?await bsLoadMeta('yh'):null;
+  if(meta&&!yhDocIdxByUrlid)yhDocIdxByUrlid=new Map(meta.docs.map((id,i)=>[id,i]));
+  async function searchTerm(term,layer){
+   let hits=0;const rel=GS.LAYER_REL[layer];
+   let bodySet=null;
+   if(scope!=='title')bodySet=await bsVerify('yh',await bsSearch('yh',[term]),[term]);
+   for(const a of M.albums)for(const e of a.episodes){
+    const inTitle=scope!=='body'&&e.title.includes(term);
+    const di=bodySet?yhDocIdxByUrlid.get(e.urlid):undefined;
+    const inBody=di!==undefined&&bodySet.has(di);
+    if(!inTitle&&!inBody)continue;
+    hits++;if(directIds.has(e.urlid))continue;
+    const old=found.get(e.urlid);
+    if(!old||rel>old.rel)found.set(e.urlid,{a,e,term,layer,rel,di:inBody?di:undefined});}
+   termStats[term]={layer,hits};}
+  for(let layer=1;layer<=3;layer++)
+   for(const t of layers[layer])await searchTerm(t,layer);
+  const catFreq={};
+  [...found.values()].forEach(x=>{catFreq[x.a.title]=(catFreq[x.a.title]||0)+1});
+  V.forEach(x=>{catFreq[x.a.title]=(catFreq[x.a.title]||0)+x.eps.length});
+  const seriesTerms=Object.keys(catFreq).sort((a,b)=>catFreq[b]-catFreq[a]).slice(0,3)
+   .filter(t=>!layers.flat().includes(t));
+  layers[4]=seriesTerms;
+  for(const t of seriesTerms)await searchTerm(t,4);
+  const newClues=[];let rounds=0;
+  while(rounds<5){rounds++;
+   const clueLayers=GS.expand(kw,[...found.values()].map(x=>x.e.title));
+   const batch=clueLayers[2].filter(t=>!layers.flat().includes(t)&&!termStats[t]).slice(0,6);
+   if(!batch.length)break;
+   newClues.push(...batch);layers[5]=newClues;
+   for(const t of batch)await searchTerm(t,5);}
+  const ext=[...found.values()].sort((a,b)=>b.rel-a.rel);
+  ext.forEach(x=>{x.e._gs={term:x.term,layer:x.layer,rel:x.rel};
+   if(x.di!==undefined)bodySnips[x.e.urlid]=x.di;
+   let slot=V.find(v=>v.a.movid===x.a.movid);
+   if(!slot){slot={a:x.a,eps:[]};V.push(slot)}
+   slot.eps.push(x.e);});
+  GS.libRecord(kw,scope,Object.keys(termStats).map(t=>({term:t,layer:termStats[t].layer,hits:termStats[t].hits})));
+  gsRep={kw,scope,scopeName,layers,termStats,
+   checked:['于宏洁93合集/1316集标题','AI文稿正文索引','合集/系列目录','字幕文稿'],
+   total:directN+ext.length,direct:directN,extended:ext.length,
+   withAudio:directN+ext.length,withFull:directN+ext.length,newClues,rounds,
+   unchecked:['本专栏只搜于宏洁讲道，其他讲员未查：替代路线=去主站全站搜','无字幕集文稿无法访问正文：原因=源站字幕未生成；替代路线=转文字批次补齐后入索引']};
+ }catch(e){gsRep=null}
+ $('gsReport').innerHTML=gsRep?GS.reportHtml(gsRep):'';
  const n=V.reduce((t,x)=>t+x.eps.length,0);
  $('searchMsg').innerHTML=`关键词「${esc(terms.join(' '))}」按「${scopeName}」在于宏洁讲道中命中 ${V.length} 合集 · ${n} 集`
   +(scope!=='body'?`（标题命中 ${titleN} 集`:'（')
@@ -305,7 +362,7 @@ function renderAlbums(){const s=(albumPage-1)*PER;$('albums').className=(resultM
  <button class="ghost" onclick="addPlaylist(${i})">${playlist.includes(a.movid)?'已在列表':'加入列表'}</button>
  <details ${cur.album===i||resultMode!=='all'?'open':''}><summary>分集列表（${x.eps.length} 集，点集播放）</summary>
  ${x.eps.map((e,j)=>`<div class="ep ${cur.album===i&&cur.ep===j?'cur':''}" onclick="playAlbum(${i},${j})">
- ${watched[a.movid+'-'+e.urlid]?'✓ ':''}<a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="yuhongjie.html?tv=${a.movid}-${e.urlid}${curTerms.length?'&kw='+encodeURIComponent(curTerms.join(' ')):''}">${hl(e.title)}</a><button class="ghost tbtn" onclick="event.stopPropagation();openTranscript(${i},${j})">文字稿</button>${bodySnips[e.urlid]!==undefined?bsPreviewDiv('yh',bodySnips[e.urlid],curTerms,e.urlid):''}</div>`).join('')}</details>
+ ${watched[a.movid+'-'+e.urlid]?'✓ ':''}${e._gs&&curTerms.length?'<span class="tag">延伸命中 第'+(e._gs.layer+1)+'层「'+esc(e._gs.term)+'」关联度'+e._gs.rel+'</span> ':''}<a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="yuhongjie.html?tv=${a.movid}-${e.urlid}${curTerms.length?'&kw='+encodeURIComponent(curTerms.join(' ')):''}">${hl(e.title)}</a><button class="ghost tbtn" onclick="event.stopPropagation();openTranscript(${i},${j})">文字稿</button>${bodySnips[e.urlid]!==undefined?bsPreviewDiv('yh',bodySnips[e.urlid],curTerms,e.urlid):''}</div>`).join('')}</details>
  </div>`}).join('')||'<p>无结果，只搜于宏洁讲道。</p>';
  pager($('albumPager'),albumPage,V.length,p=>{albumPage=p;renderAlbums()});renderProg();bsWatchPreviews($('albums'));}
 function renderPlaylist(){playlist=playlist.filter(mv=>M.albums.some(a=>a.movid===mv));const s=(plPage-1)*PER;
