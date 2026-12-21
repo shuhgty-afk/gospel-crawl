@@ -296,7 +296,7 @@ async function openTranscript(ai,ei){const x=V[ai];if(!x||!x.eps[ei])return;
   if(tr.urlid!==e.urlid)return;tr.segs=segs;trCur=-1;
   const chars=segs.reduce((n,s)=>n+s.t.length,0),kw=curKw();
   const hitN=kw?segs.filter(s=>kwHit(s.t)).length:0;
-  $('transcriptMeta').textContent=`共 ${segs.length} 句 · ${chars} 字 · 点任意一句跳到那一句播放，播放时自动高亮当前句。`
+  $('transcriptMeta').textContent=`共 ${segs.length} 句 · ${chars} 字${asr?' · AI转录未校对':''} · 点任意一句跳到那一句播放，播放时自动高亮当前句。`
    +(kw?` 搜索词「${kw}」本集命中 ${hitN} 句，命中原文已黄色高亮${hitN?'并定位到第一处':''}。`:'');
   $('transcriptBody').innerHTML=segs.map((s,j)=>
    `<div class="tline" data-j="${j}" onclick="seekTranscript(${j})"><small>${fmtT(s.s)}</small>${hl(s.t)}</div>`).join('');
