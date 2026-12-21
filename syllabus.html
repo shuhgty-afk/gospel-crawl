@@ -17,7 +17,7 @@ header{top:60px}
 </style></head><body><a class="homeFloat" href="index.html" aria-label="⌂ 回福音主页">⌂ 回福音主页</a>
 <h1>课表 · 系列目录</h1>
 <p><a href="index.html">← 回短篇集</a> · <a href="yuhongjie.html">于宏洁专栏</a></p>
-<div class="card"><div class="row"><input id="kw" placeholder="搜系列名 / 讲员 / 分集名"><button id="btn">搜索</button></div>
+<div class="card"><div class="row"><input id="kw" placeholder="搜系列名 / 讲员 / 分集名 / 转录文稿"><button id="btn">搜索</button></div>
 <p id="msg">正在加载课表…</p></div>
 <div id="list"></div><div class="pager" id="pager"></div>
 <footer>本页内容整理自合法公开来源，版权归原作者及原媒体所有；准确性与可用性以原始来源为准，不代表原始发布者立场。如有侵权请联系删除。</footer>
@@ -31,10 +31,15 @@ function render(){const s=(page-1)*PER;
  const pages=Math.max(1,Math.ceil(V.length/PER));
  $('pager').innerHTML=`<button class="ghost" ${page<=1?'disabled':''} onclick="go(${page-1})">上一页</button><span>第 ${page}/${pages} 页</span><button class="ghost" ${page>=pages?'disabled':''} onclick="go(${page+1})">下一页</button>`;}
 function go(p){page=p;render();scrollTo({top:0,behavior:'smooth'})}
+let TIDX=null;
 function search(){const kw=$('kw').value.trim();page=1;
- V=!kw?D.series:D.series.filter(s=>(s.title+s.actor+s.eps.map(e=>e.title).join('')).includes(kw));
+ const tHits=new Set();
+ if(kw&&TIDX)TIDX.items.forEach(x=>{if(x.text.includes(kw))tHits.add(x.movid+'-'+x.urlid)});
+ V=!kw?D.series:D.series.filter(s=>(s.title+s.actor+s.eps.map(e=>e.title).join('')).includes(kw)
+  ||s.eps.some(e=>tHits.has(s.movid+'-'+e.urlid)));
  $('msg').textContent=`课表共 ${D.series_total} 系列 · ${D.episodes_total} 集 · 有文稿 ${D.episodes_sub} 集 · AI转录补齐 ${D.asr_done} 集 · 有缺集断档的系列 ${D.series_with_gaps} 个。当前显示 ${V.length} 系列。`;
  render();}
 $('btn').onclick=search;$('kw').onkeydown=e=>{if(e.key==='Enter')search()};
+fetch('transcript-index.json').then(r=>r.json()).then(d=>{TIDX=d;if($('kw').value.trim())search()}).catch(()=>{});
 fetch('syllabus.json').then(r=>r.json()).then(d=>{D=d;search()}).catch(e=>{$('msg').textContent='课表加载失败：'+e});
 </script></body></html>
