@@ -973,10 +973,15 @@ async function doSearch(auto){let kwRaw=$('kw').value.trim();
    searchQueue.push({kind:'article',itemid:id,title,cat,kw});
    rows.push({html:`<div class="ep" onclick="openFullArticle('article',${id},'','','${esc(kw)}',${si})"><span class="tag">正文命中</span> <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?item=${id}&kw=${encodeURIComponent(kw)}">${esc(title)}</a>（${esc(cat)}）${bsPreviewDiv('art',di,terms)}</div>`,data:[id,title,cat]})});
  }
+ /* 直达结果先渲染，向量+六层扩展异步追加，不阻塞 */
+ hitList=rows;hitPage=1;renderHits();
+ $('searchMsg').textContent=`关键词「${kw}」直达 ${rows.length} 条，向量召回与扩展搜索中…`;
  let gsRep=null;
+ const vecP=vecExpand(rows,kw,seq).then(n=>{if(seq===searchSeq&&n){hitList=rows;renderHits()}});
  try{gsRep=await gsExpandMain({kw,terms,scope,scopeName,rows,seq,tvEps,idxArts,idxAudios,bodyHits,tvErr,idxErr});
   if(seq!==searchSeq)return}catch(e){gsRep=null;tvErr=(tvErr?tvErr+'；':'')+'全局扩展搜索失败：'+e.message}
- hitList=rows;hitPage=1;renderHits();
+ await vecP;if(seq!==searchSeq)return;
+ hitList=rows;renderHits();
  $('gsReport').innerHTML=gsRep?GS.reportHtml(gsRep):'';
  const parts=[];
  if(scope!=='body')parts.push(`标题命中：TV分集 ${tvEps.length} 集、TV专辑 ${tvAlbums.length} 个、文库文章 ${idxArts.length} 篇、audio栏目 ${idxAudios.length} 条`);
@@ -984,6 +989,36 @@ async function doSearch(auto){let kwRaw=$('kw').value.trim();
  $('searchMsg').innerHTML=`关键词「${esc(kw)}」按「${scopeName}」搜索：`+parts.join('；')+`；共显示 ${rows.length} 条（直接+延伸，见检索报告）。`
   +(rows.length===0?'<br><b>无命中（0条）。</b>':'')
   +(tvErr?`<br>${esc(tvErr)}`:'')+(idxErr?`<br>${esc(idxErr)}`:'')}
+
+/* BGE向量召回：doc向量int8静态文件，关键词命中种子平均向量→全库余弦top50，异步追加不阻塞 */
+let vecCache=null;
+async function vecLoad(){if(!vecCache)vecCache=fetch('vectors/doc-vec-int8.bin').then(r=>r.arrayBuffer()).then(b=>new Int8Array(b));return vecCache}
+async function vecExpand(rows,kw,seq){
+ try{
+  const seedIds=[];rows.forEach(r=>{if(Array.isArray(r.data)&&typeof r.data[0]==='number')seedIds.push(r.data[0])});
+  if(!seedIds.length||!searchIndex)return 0;
+  const pos=new Map(searchIndex.articles.map((a,i)=>[a[0],i]));
+  const seeds=seedIds.filter(id=>pos.has(id)).slice(0,30);if(!seeds.length)return 0;
+  const V=await vecLoad(),D=512,N=searchIndex.articles.length;
+  const q=new Float32Array(D);
+  seeds.forEach(id=>{const o=pos.get(id)*D;for(let j=0;j<D;j++)q[j]+=V[o+j]});
+  let qn=0;for(let j=0;j<D;j++)qn+=q[j]*q[j];qn=Math.sqrt(qn)||1;
+  const have=new Set(seedIds),scores=[];
+  for(let i=0;i<N;i++){const id=searchIndex.articles[i][0];if(have.has(id))continue;
+   let dot=0;const o=i*D;for(let j=0;j<D;j++)dot+=q[j]*V[o+j];
+   scores.push([dot/qn/127,i])}
+  scores.sort((a,b)=>b[0]-a[0]);
+  if(seq!==searchSeq)return 0;
+  let added=0;
+  for(const [sc,i] of scores.slice(0,50)){
+   if(sc<0.45)break;
+   const a=searchIndex.articles[i],cat=searchIndex.cats[a[2]];
+   const si=searchQueue.length;searchQueue.push({kind:'article',itemid:a[0],title:a[1],cat,kw});
+   rows.push({html:`<div class="ep" onclick="openFullArticle('article',${a[0]},'','','${esc(kw)}',${si})"><span class="tag">向量召回 ${sc.toFixed(2)}</span> <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?item=${a[0]}&kw=${encodeURIComponent(kw)}">${esc(a[1])}</a>（${esc(cat)}）</div>`,data:[a[0],a[1],cat]});
+   added++}
+  return added;
+ }catch(e){return 0}}
+
 const mainHist=makeSearchHistory('gospel-search-history-main','mainHist','kw',()=>doSearch());
 document.querySelectorAll('[data-rmode]').forEach(b=>b.classList.toggle('on',b.dataset.rmode===resultMode));
 const tvHist=makeSearchHistory('gospel-search-history-tvshort','tvHist','tvShortKw',()=>tvShortSearch());
