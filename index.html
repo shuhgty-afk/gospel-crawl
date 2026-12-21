@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>短篇集 · 福音影视网文库短篇</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>福音合集 · 全篇幅文库文章</title>
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:12px 12px 190px;background:#f7f5f0;color:#222}
 header{position:sticky;top:0;background:#f7f5f0;padding:8px 0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -21,14 +21,14 @@ mark{background:#ffe58a;padding:0 2px;border-radius:3px}
 #manuscript .ms-seg{cursor:pointer;padding:2px 0}
 .title-link{color:#7dd3fc;text-decoration:underline}
 </style></head><body>
-<header><h1>短篇集</h1><div>
+<header><h1>福音合集</h1><div>
 <select id="fontSel"><option value="16">字 小</option><option value="19" selected>字 大</option><option value="23">字 特大</option></select>
 <button id="topBtn">↑ TOP</button></div></header>
 <div class="card"><h2 style="margin:4px 0">专栏</h2>
 <p><a href="yuhongjie.html" style="display:inline-block;background:#8a3324;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px">于宏洁专栏 → 看他所有讲道</a></p>
-<p>于宏洁专栏保留不动；主站改为短篇集，主要收集福音影视网文库短篇文章。</p></div>
+<p>于宏洁专栏保留不动；主站全篇幅收入福音影视网文库文章（短篇优先展示，长篇在下方全站合集按分类/系列找）。</p></div>
 <div class="card"><div id="searchRow"><input id="kw" value="祷告"><button id="searchBtn">搜索</button></div>
-<p><span class="tag">站内搜索（非AI）</span> 输入关键词当场搜源站：福音TV专辑/分集走官方接口实时搜（有音频+视频）；文库文章/audio栏目走预建标题索引当场搜索引（源站HTML搜索无跨域接口）。有全文解说的排前面。短篇标准：文章 200–3000 字、栏目音频 ≤15 分钟，长讲道排除；原文自带 MP3 优先，没有才转语音；有视频的给视频入口。</p>
+<p><span class="tag">站内搜索（非AI）</span> 输入关键词当场搜源站：福音TV专辑/分集走官方接口实时搜（有音频+视频）；文库文章/audio栏目走预建标题索引当场搜索引（源站HTML搜索无跨域接口）。有全文解说的排前面。全篇幅收入：超3000字长篇、不足200字、空正文标注均进合集；原文自带 MP3 优先，没有的明示待转语音；有视频的给视频入口。</p>
 <div id="searchMsg"></div><div id="hits"></div><div class="pager" id="hitPager"></div></div>
 <div class="card" id="playerCard"><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
 <video id="playerV" controls playsinline preload="metadata" referrerpolicy="no-referrer" style="display:none"></video>
@@ -36,7 +36,8 @@ mark{background:#ffe58a;padding:0 2px;border-radius:3px}
 <div style="margin:8px 0"><button id="searchNextBtn">搜索结果下一集</button> <button id="seriesNextBtn">同系列下一集</button> <button id="prevSegBtn">上一段</button> <button id="prevEpBtn">上一集</button> <button id="replayBtn">回看</button></div>
 <div id="now">尚未播放。点合集「听合集」开始连续播放（默认音频 MP3，有视频的点「视频」切换）。点搜索结果直接播音频并打开文稿。</div><div id="segs"></div><div id="manuscript"></div></div>
 <div class="card"><h2 style="margin:4px 0">文库分类</h2><div id="cats"></div></div>
-<h2>短篇合集（同系列放一起）</h2><div id="albums"></div><div class="pager" id="albumPager"></div>
+<h2>精选合集（同系列放一起）</h2><div id="albums"></div><div class="pager" id="albumPager"></div>
+<h2>全站合集（全篇幅，含超3000字长篇）</h2><div id="fullMsg">正在加载全站合集…</div><div style="margin:8px 0"><button class="small" onclick="setFullFilter('all')">全部</button> <button class="small" onclick="setFullFilter('over')">超3000字</button> <button class="small" onclick="setFullFilter('short')">200–3000字</button> <button class="small" onclick="setFullFilter('under')">不足200字</button> <button class="small" onclick="setFullFilter('mp3')">有原文MP3</button></div><div id="fullAlbums"></div><div class="pager" id="fullPager"></div>
 <h2>播放列表</h2><div id="playlist"></div><div class="pager" id="plPager"></div>
 <p class="card">旧咒术合集数据保留在历史清单（manifest.json），未删除；密码门预留未启用（静态托管仅前端拦截，正式版需服务端验证）。</p>
 <footer>本页内容整理自合法公开来源，版权归原作者及原媒体所有；本站仅整理展示获准使用的内容，准确性与可用性以原始来源为准，不代表原始发布者立场。如有侵权请联系删除。</footer>
@@ -45,6 +46,7 @@ mark{background:#ffe58a;padding:0 2px;border-radius:3px}
 <button id="playBtn">▶ 播放</button><button id="bottomBtn">底部↓</button></div></div>
 <script>
 let M=null,queue=[],qIndex=-1,cur={ci:-1,ii:-1,seg:-1,useTts:false,mode:'audio'},navLock=false,albumPage=1,plPage=1,hitPage=1,hitList=[],searchIndex=null,searchSeq=0,searchQueue=[],curSearchIdx=-1,curKw='';
+let FULL=null,fullPage=1,fullFilter='all',fullOpen={},fullItemPage={};const FULLPER=5,FULLITEMPER=20;
 const PER=5,HITPER=10,$=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('short-'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('short-'+k,JSON.stringify(v))}};
@@ -73,6 +75,7 @@ function renderManuscript(it,kw){const el=$('manuscript');if(!it){el.innerHTML='
   html=it.transcript.segments.map(s=>`<div class="ms-seg" onclick="seekManuscript(${s.start})">[${Math.floor(s.start/60)}:${String(Math.floor(s.start%60)).padStart(2,'0')}] ${highlight(s.text,kw)}</div>`).join('')}
  else if(it.kind==='tv'){title='文稿（专辑介绍，源站本集无文字稿）';
   html=`<p><b>${highlight(it.title,kw)}</b>${it.speaker?' · '+esc(it.speaker):''}</p><p>${highlight(it.album_intro||it.intro||'',kw)}</p>`}
+ else if(it.kind==='article'){title='原文文稿';html='<p>源站空正文（源站页面本身无正文文字，已核实，不冒充全文）。</p>'}
  else{el.innerHTML='';return}
  el.innerHTML=`<h3 style="margin:6px 0">${title}</h3>`+html;
  if(kw){const mk=el.querySelector('mark');
@@ -84,11 +87,11 @@ function deepLink(it){const base=location.origin+location.pathname;
 async function copyLink(url,btn){try{await navigator.clipboard.writeText(url);
   if(btn){const o=btn.textContent;btn.textContent='已复制';setTimeout(()=>btn.textContent=o,1500)}}
  catch(e){$('searchMsg').innerHTML=`复制失败，链接文本：<b>${esc(url)}</b>`;scrollTo({top:0,behavior:'smooth'})}}
-function renderCats(){$('cats').innerHTML=`<p>文库文章总量级约 <b>${M.total_articles_in_source}</b> 篇（叶分类分页实算）。短篇合集已收 ${M.collections.reduce((t,c)=>t+c.items.length,0)} 篇/集；全站文章全文已采集可搜可读（搜索框搜标题/正文，点标题进单篇页）。</p>`+
+function renderCats(){$('cats').innerHTML=`<p>文库文章总量级约 <b>${M.total_articles_in_source}</b> 篇（叶分类分页实算）。精选合集已收 ${M.collections.reduce((t,c)=>t+c.items.length,0)} 篇/集；全站文章全文已采集进下方全站合集（全篇幅），也可搜索标题/正文，点标题进单篇页。</p>`+
  M.category_tree.map(g=>`<details><summary>${esc(g.name)}（约${g.total}篇）</summary><p>${g.children.map(c=>esc(c.name)+' '+c.total).join(' · ')}</p></details>`).join('')}
 function renderAlbums(){const s=(albumPage-1)*PER;
  $('albums').innerHTML=M.collections.slice(s,s+PER).map((c,ii)=>{const i=s+ii;return `<div class="card">
- <h3>${esc(c.title)}</h3><p>${esc(c.category)}${c.total_in_source?` · 源站约${c.total_in_source}篇`:''} · 已收短篇 ${c.items.length} 篇/集<br>${esc(c.intro)}</p>
+ <h3>${esc(c.title)}</h3><p>${esc(c.category)}${c.total_in_source?` · 源站约${c.total_in_source}篇`:''} · 已收 ${c.items.length} 篇/集<br>${esc(c.intro)}</p>
  <button onclick="playItem(${i},0,0)">🎧 听合集</button>
  <button class="ghost" onclick="addPlaylist('${c.id}')">${playlist.includes(c.id)?'已在播放列表':'加入播放列表'}</button>
  ${c.items.map((it,j)=>`<div class="ep ${cur.ci===i&&cur.ii===j?'cur':''}" onclick="playItem(${i},${j},0)">${watched[c.id+'-'+j]?'✓ ':''}${j+1}. ${esc(it.title)}（${meta(it)}）${it.has_full_narration?' <span class="tag">全文解说</span>':''}
@@ -96,6 +99,46 @@ function renderAlbums(){const s=(albumPage-1)*PER;
  <button class="small ghost" onclick="event.stopPropagation();copyLink(deepLink(M.collections[${i}].items[${j}]),this)">复制链接</button>
  <br><small>${esc(it.intro||'')}</small></div>`).join('')}</div>`}).join('');
  pager($('albumPager'),albumPage,M.collections.length,PER,p=>{albumPage=p;renderAlbums()});renderProg()}
+
+/* ---- 全站合集（全篇幅）：分类合集分页 + 合集内篇目分页懒渲染 ---- */
+function fullMatch(it){const chars=it[2],f=it[3];
+ if(fullFilter==='over')return chars>3000;
+ if(fullFilter==='short')return chars>=200&&chars<=3000;
+ if(fullFilter==='under')return chars<200;
+ if(fullFilter==='mp3')return !!(f&1);
+ return true}
+function setFullFilter(f){fullFilter=f;fullPage=1;renderFullAlbums()}
+function toggleFull(id){fullOpen[id]=!fullOpen[id];renderFullAlbums()}
+function fullItemPager(id,p){fullItemPage[id]=p;renderFullAlbums()}
+function renderFullAlbums(){const el=$('fullAlbums');if(!FULL){el.innerHTML='';return}
+ const cols=FULL.collections.map(c=>({c,items:c.items.filter(fullMatch)}))
+  .filter(x=>x.items.length);
+ const s=(fullPage-1)*FULLPER;
+ el.innerHTML=cols.slice(s,s+FULLPER).map(({c,items})=>{
+  const open=!!fullOpen[c.id],ip=fullItemPage[c.id]||1;
+  const is=(ip-1)*FULLITEMPER;
+  const rows=open?items.slice(is,is+FULLITEMPER).map((it,j)=>{
+   const[id,title,chars,f]=it;
+   const tag=(f&2)?'源站空正文':(f&1)?'原文MP3':'待转语音';
+   return `<div class="ep">${is+j+1}. <a class="title-link" target="_blank" rel="noopener" href="?item=${id}">${esc(title)}</a>（${chars}字 · ${tag}${chars>3000?' · 长篇':''}）
+   <button class="small" onclick="openFullArticle('article',${id},'','')">听/看文稿</button>
+   ${(f&4)?`<button class="small" onclick="openFullArticle('article',${id},'','')">▶ 视频</button>`:''}
+   <button class="small ghost" onclick="copyLink(location.origin+location.pathname+'?item=${id}',this)">复制链接</button></div>`}).join('')
+   +`<div class="pager" id="fp-${c.id}"></div>`:'';
+  return `<div class="card"><h3>${esc(c.title)}</h3>
+  <p>共 ${c.count} 篇（超3000字 ${c.over3000} · 200–3000字 ${c.short} · 不足200字 ${c.under200} · 空正文 ${c.empty} · 原文MP3 ${c.mp3}）${fullFilter!=='all'?` · 当前筛选 ${items.length} 篇`:''}</p>
+  <button onclick="toggleFull('${c.id}')">${open?'收起':'展开篇目'}</button>${rows}</div>`}).join('')
+  ||'<p>当前筛选下无合集。</p>';
+ pager($('fullPager'),fullPage,cols.length,FULLPER,p=>{fullPage=p;renderFullAlbums()});
+ cols.slice(s,s+FULLPER).forEach(({c,items})=>{if(fullOpen[c.id])
+  pager($('fp-'+c.id),fullItemPage[c.id]||1,items.length,FULLITEMPER,
+   p=>fullItemPager(c.id,p))})}
+async function loadFull(){try{FULL=await fetch('collections.json').then(r=>r.json());
+  $('fullMsg').innerHTML=`全站合集对账：源站文章 <b>${FULL.total_source}</b> 篇，进合集 <b>${FULL.total_in_collections}</b> 篇`
+   +`（超3000字 ${FULL.over3000_in} · 200–3000字 ${FULL.short_in} · 不足200字 ${FULL.under200_in} · 空正文标注 ${FULL.empty_in} · 原文MP3 ${FULL.mp3_in}），`
+   +`未进 ${FULL.excluded.length} 篇（黑名单拦截）。同系列 ${FULL.series_groups} 组按集数排序。`;
+  renderFullAlbums()}
+ catch(e){$('fullMsg').textContent='全站合集合集索引加载失败：'+e.message}}
 function renderPlaylist(){playlist=playlist.filter(id=>M.collections.some(c=>c.id===id));const s=(plPage-1)*PER;
  $('playlist').innerHTML=playlist.length?playlist.slice(s,s+PER).map((id,ii)=>{const i=s+ii,ci=M.collections.findIndex(c=>c.id===id),c=M.collections[ci];
   return `<div class="card"><b>${esc(c.title)}</b>（${c.items.length}篇/集） <button onclick="playItem(${ci},0,0)">🎧 听合集</button>
@@ -129,8 +172,8 @@ async function playItem(ci,ii,seg=0,seek=0,useTts=false,mode='audio',autoplay=tr
  $('playerV').style.display=mode==='video'?'':'none';syncModeBtn(it);
  let url=mode==='video'?(it.video_url||await freshUrl(it,'video')):segs[seg].audio;
  if(it.kind==='tv'&&mode==='audio')url=await freshUrl(it,'audio')||url;
- if(!url){$('now').textContent+=mode==='video'?'（视频取链失败，可点「音频」切回音频）':(it.audio_source==='none'?'（本篇无原文MP3，原文全文见下方文稿；语音合成待分批补）':'（取播放链失败，请重试或换一篇）');
-  if(mode==='video')syncModeBtn(it);renderAlbums();return}
+ if(!url){$('now').textContent=$('now').textContent.replace('正在播放','已打开文稿')+mode==='video'?'（视频取链失败，可点「音频」切回音频）':(it.audio_source==='none'?'（本篇无原文MP3，原文全文见下方文稿；语音合成待分批补）':'（取播放链失败，请重试或换一篇）');
+  if(mode==='video')syncModeBtn(it);renderAlbums();renderManuscript(it,kw);return}
  v.src=url;v.playbackRate=1;v.muted=false;v.volume=1;
  if(seek)v.addEventListener('loadedmetadata',()=>{try{v.currentTime=seek}catch(e){}},{once:true});
  if(autoplay){const mySrc=v.src;v.play().catch(err=>{if(v.src===mySrc)$('now').textContent+='（未能自动出声：'+err.name+'，请点底部「▶ 播放」）'})}
@@ -210,6 +253,9 @@ $('seriesNextBtn').onclick=()=>navGuard(async()=>{const c=M.collections[cur.ci],
   }catch(e){}}
  /* 文章大集：标题前缀相同+序号递增（series.json 预归类，同分类防误合并） */
  if(it.kind!=='tv'&&it.itemid){try{
+   if(!FULL)await loadFull();
+   const fnx=FULL&&FULL.next[String(it.itemid)];
+   if(fnx){openFullArticle('article',fnx,'','',curKw);return}
    if(!window._series)window._series=await fetch('series.json').then(r=>r.json());
    const nx=window._series[String(it.itemid)];
    if(nx){openFullArticle('article',nx,'','',curKw);return}
@@ -224,6 +270,8 @@ $('prevEpBtn').onclick=()=>navGuard(()=>{
  /* 优先搜索结果顺序上一条，其次当前队列上一集；不回绕 */
  if(searchQueue.length&&curSearchIdx>0){playSearchQueueAt(curSearchIdx-1);return}
  if(searchQueue.length&&curSearchIdx===0){$('now').textContent='已是第一集（搜索结果第一条）。';return}
+ const _c=M.collections[cur.ci],_it=_c&&_c.items[cur.ii];
+ if(_it&&_it.itemid&&FULL&&FULL.prev[String(_it.itemid)]){openFullArticle('article',FULL.prev[String(_it.itemid)],'','',curKw);return}
  if(qIndex>0){const q=queue[qIndex-1];playItem(q.ci,q.ii,0,0,false,'audio',true,curKw);return}
  $('now').textContent='已是第一集。'});
 $('replayBtn').onclick=()=>navGuard(()=>{const c=M.collections[cur.ci];
@@ -387,7 +435,7 @@ async function doSearch(){let kw=$('kw').value.trim();
   <button class="small" onclick="$('kw').value=hitList[${rows.length}].data.title;doSearch()">搜此专辑分集</button></div>`,data:a}));
  hitList=rows;renderHits();
  const total=tvCount+idxArts.length+idxAudios.length;
- $('searchMsg').innerHTML=`关键词「${esc(kw)}」源站结果：TV分集 <b>${tvCount}</b> 集（显示前${tvEps.length}）、TV专辑 <b>${tvAlbumCount}</b> 个、文库文章索引 <b>${idxArts.length}</b> 篇（显示前${Math.min(30,idxArts.length)}）、audio栏目索引 <b>${idxAudios.length}</b> 条（显示前${Math.min(30,idxAudios.length)}）；已收录短篇命中 ${local.length} 篇/集。`+
+ $('searchMsg').innerHTML=`关键词「${esc(kw)}」源站结果：TV分集 <b>${tvCount}</b> 集（显示前${tvEps.length}）、TV专辑 <b>${tvAlbumCount}</b> 个、文库文章索引 <b>${idxArts.length}</b> 篇（显示前${Math.min(30,idxArts.length)}）、audio栏目索引 <b>${idxAudios.length}</b> 条（显示前${Math.min(30,idxAudios.length)}）；已收录合集命中 ${local.length} 篇/集。`+
   (total===0&&tvAlbumCount===0?'<br><b>源站无此结果（0命中）。</b>':'')+
   (tvErr?`<br>${esc(tvErr)}`:'')+(idxErr?`<br>${esc(idxErr)}`:'')+
   ` <button class="small" onclick="searchBody('${esc(kw)}')">搜正文（全站文章）</button>`}
@@ -415,7 +463,7 @@ function openDeepLink(){const q=new URLSearchParams(location.search);
   $('now').textContent=`深链 tv=${tv} 格式不对，应为 ?tv=<movid>-<urlid>。`;return true}
  return false}
 fetch('short-manifest.json').then(r=>r.json()).then(async m=>{M=m;rebuildQueue();
- renderCats();renderAlbums();renderPlaylist();updateResume();
+ renderCats();renderAlbums();renderPlaylist();updateResume();loadFull();
  const hasDeep=/[?&](item|tv)=/.test(location.search);
  if(hasDeep){try{searchIndex=await fetch('search-index.json').then(r=>r.json())}catch(e){}
   openDeepLink()}
