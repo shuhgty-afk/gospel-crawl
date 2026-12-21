@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无MP3/无MP4清单 · 按系列</title>
+<style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:12px;padding-top:60px;background:#f7f5f0;color:#222;font-size:19px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:60px;background:#f7f5f0;z-index:9998}
+.homeFloat{position:fixed;top:8px;left:8px;z-index:10000;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;background:#8a3324;color:#fff;text-decoration:none;border-radius:999px;font-size:1em;font-weight:bold;box-shadow:0 2px 8px #0004}
+.card{background:#fff;border-radius:12px;padding:14px;margin:12px 0;box-shadow:0 1px 4px #0002}
+button{background:#8a3324;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:1em;cursor:pointer;min-height:44px}
+button.ghost{background:#eee;color:#222}button.on{background:#8a3324;color:#fff}
+input,select{font-size:1em;padding:10px;border-radius:8px;border:1px solid #bbb;min-height:44px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row input{flex:1;min-width:140px}
+.ep{padding:8px;border-bottom:1px solid #eee;line-height:1.7}
+.tag{background:#fdeeda;border-radius:6px;padding:2px 8px;font-size:.85em;white-space:nowrap}
+.miss{color:#b00;font-weight:bold}.ok{color:#2a7}
+footer{color:#888;font-size:12px;text-align:center;margin-top:24px}
+.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0;flex-wrap:wrap}
+a{color:#8a3324}summary{cursor:pointer;line-height:1.7}
+</style></head><body><a class="homeFloat" href="index.html" aria-label="⌂ 回福音主页">⌂ 回福音主页</a>
+<h1>无MP3 / 无MP4 清单</h1>
+<p>按系列列出没有MP3、没有MP4、两者都没有的名称，点名称跳单篇页。阅读栏目文章以文字为主，无MP4是常态；audio栏目是纯音频。</p>
+<div class="card">
+<div class="row"><input id="kw" placeholder="搜系列名 / 篇名"><button id="btn">搜索</button></div>
+<div class="row" style="margin-top:8px">
+<button class="ghost fbtn on" data-f="all">全部缺口</button>
+<button class="ghost fbtn" data-f="no_mp3">无MP3</button>
+<button class="ghost fbtn" data-f="no_mp4">无MP4</button>
+<button class="ghost fbtn" data-f="neither">都无</button>
+<select id="cat"><option value="">全部分类</option></select>
+</div>
+<p id="msg">正在加载清单…</p></div>
+<div id="list"></div><div class="pager" id="pager"></div>
+<footer>本页内容整理自合法公开来源，版权归原作者及原媒体所有；准确性与可用性以原始来源为准，不代表原始发布者立场。如有侵权请联系删除。</footer>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=null,V=[],page=1,F='all';const PER=10;
+function itemOK(e){return F==='all'||(F==='no_mp3'&&!e.mp3)||(F==='no_mp4'&&!e.mp4)||(F==='neither'&&!e.mp3&&!e.mp4)}
+function tags(e){let t='';
+ if(!e.mp3&&!e.mp4)t+='<span class="miss">无MP3无MP4</span> ';
+ else if(!e.mp3)t+='<span class="miss">无MP3</span> <span class="ok">有MP4</span> ';
+ else if(!e.mp4)t+='<span class="ok">有MP3</span> <span class="miss">无MP4</span> ';
+ if(e.tts)t+='<span class="tag">已转语音·本地/云盘</span>';
+ return t}
+function render(){const s=(page-1)*PER;
+ $('list').innerHTML=V.slice(s,s+PER).map(g=>{const items=g.items.filter(itemOK);
+  return `<div class="card"><h3 style="margin:4px 0">${esc(g.series)}</h3>
+  <p><span class="tag">${esc(g.cat)}</span> 共${g.total}篇/集 · 无MP3 ${g.no_mp3} · 无MP4 ${g.no_mp4} · 都无 ${g.neither}</p>
+  <details><summary>展开缺口（${items.length}条）</summary>${items.map(e=>`<div class="ep"><a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.name)}</a> ${tags(e)}</div>`).join('')}</details></div>`}).join('')||'<div class="card">没有命中。</div>';
+ const pages=Math.max(1,Math.ceil(V.length/PER));
+ $('pager').innerHTML=`<button class="ghost" ${page<=1?'disabled':''} onclick="go(${page-1})">上一页</button><span>第 ${page}/${pages} 页</span><button class="ghost" ${page>=pages?'disabled':''} onclick="go(${page+1})">下一页</button>`;}
+function go(p){page=p;render();scrollTo({top:0,behavior:'smooth'})}
+function apply(){const kw=$('kw').value.trim(),cat=$('cat').value;page=1;
+ V=D.groups.filter(g=>(!cat||g.cat===cat)&&g.items.some(itemOK)&&(!kw||g.series.includes(kw)||g.items.some(e=>e.name.includes(kw))));
+ const n=V.reduce((a,g)=>a+g.items.filter(itemOK).length,0);
+ $('msg').textContent=`当前显示 ${V.length} 个系列 · ${n} 条缺口。汇总：`+Object.entries(D.summary).map(([k,v])=>`${k} ${v.series}系列 无MP3 ${v.no_mp3} 无MP4 ${v.no_mp4} 都无 ${v.neither}`).join('；');
+ render();}
+document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{F=b.dataset.f;document.querySelectorAll('.fbtn').forEach(x=>x.classList.toggle('on',x===b));apply()});
+$('btn').onclick=apply;$('kw').onkeydown=e=>{if(e.key==='Enter')apply()};$('cat').onchange=apply;
+fetch('missing.json').then(r=>r.json()).then(d=>{D=d;
+ [...new Set(d.groups.map(g=>g.cat))].forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c;$('cat').appendChild(o)});
+ apply();}).catch(e=>{$('msg').textContent='清单加载失败：'+e});
+</script></body></html>
