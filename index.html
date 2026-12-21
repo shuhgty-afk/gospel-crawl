@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221hist2"><meta name="viewport" content="width=device-width,initial-scale=1"><title>短篇集 · 福音站阅读栏目全篇幅</title>
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221resultmode"><meta name="viewport" content="width=device-width,initial-scale=1"><title>短篇集 · 福音站阅读栏目全篇幅</title>
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:12px 12px 190px;background:#f7f5f0;color:#222}
 header{position:sticky;top:0;background:#f7f5f0;padding:8px 0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -37,6 +37,17 @@ mark{background:#ffe58a;padding:0 2px;border-radius:3px}
 body{padding-top:60px}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:60px;background:#f7f5f0;z-index:9998}
 header{top:60px}
+body:not(.has-current) .navgroup,body:not(.has-current) #playerA,body:not(.has-current) #playerV{display:none!important}
+.card,h2,.navgroup,.btngrid button{scroll-margin-top:150px}
+.resultMode{display:flex;gap:6px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.resultMode button{background:#eee;color:#222;min-height:40px}
+.resultMode button.on{background:#8a3324;color:#fff}
+.hit-body{display:none;line-height:1.7}
+#hits.title-only .ep{padding:4px 8px;line-height:1.5}
+#hits.title-only .ep button,#hits.title-only .hit-body{display:none!important}
+#hits.body-only .ep button,#hits.body-only .title-link,#hits.body-only .tag{display:none!important}
+#hits.body-only .hit-body{display:block}
+
 </style></head><body><a class="homeFloat" href="index.html" aria-label="⌂ 回主页">⌂ 回主页</a>
 <header><h1>短篇集</h1><div>
 <select id="fontSel"><option value="16">字 小</option><option value="19" selected>字 大</option><option value="23">字 特大</option></select>
@@ -46,7 +57,7 @@ header{top:60px}
 <p>于宏洁专栏保留不动；福音站「阅读」栏目（文库阅读频道）全篇幅收入：短篇作精选合集优先展示，超3000字长篇在下方阅读栏目合集按分类/系列找。</p></div>
 <div class="card"><div id="searchRow"><input id="kw" value="祷告"><button id="searchBtn">搜索</button></div><div class="hist" id="mainHist"></div>
 <details style="margin:6px 0"><summary style="font-weight:normal"><span class="tag">站内搜索（非AI）</span> TV实时搜＋文章/audio索引，原文MP3优先（点开说明）</summary><p>输入关键词当场搜源站：福音TV专辑/分集走官方接口实时搜（有音频+视频）；文库文章/audio栏目走预建标题索引当场搜索引（源站HTML搜索无跨域接口）。有全文解说的排前面。全篇幅收入：超3000字长篇、不足200字、空正文标注均进合集；原文自带 MP3 优先，没有的明示待转语音；有视频的给视频入口。</p></details>
-<div id="searchMsg"></div><div id="hits"></div><div class="pager" id="hitPager"></div></div>
+<div class="resultMode" role="group" aria-label="搜索结果显示方式"><span>显示：</span><button type="button" data-rmode="all" onclick="setResultMode('all')">全部</button><button type="button" data-rmode="title" onclick="setResultMode('title')">仅标题</button><button type="button" data-rmode="body" onclick="setResultMode('body')">仅正文</button></div><div id="searchMsg"></div><div id="hits"></div><div class="pager" id="hitPager"></div></div>
 <div class="card" id="playerCard"><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
 <video id="playerV" controls playsinline preload="metadata" referrerpolicy="no-referrer" style="display:none"></video>
 <div class="navgroup"><p class="glabel">播放</p><div class="btngrid"><button id="listenAlbumBtn">🎧 听合集</button><button id="modeBtn" style="display:none">视频</button><button id="prevSegBtn">上一段</button><button id="nextSegBtn">下一段</button><button id="nextHitBtn">下一个命中</button><button id="nextLessonBtn">下一课</button></div></div>
@@ -93,6 +104,7 @@ $('fontSel').onchange=e=>{document.body.style.fontSize=e.target.value+'px';store
 $('topBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 $('bottomBtn').onclick=()=>scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
 const activeEl=()=>cur.mode==='video'?$('playerV'):$('playerA');
+function syncPlayerUI(){document.body.classList.toggle('has-current',cur.ci>=0&&cur.ii>=0)}syncPlayerUI();
 function pager(el,page,total,per,fn){const pages=Math.max(1,Math.ceil(total/per));
  el.innerHTML=`<button class="ghost" ${page<=1?'disabled':''} data-p="${page-1}">上一页</button> <span>第 ${page}/${pages} 页</span><input type="number" min="1" max="${pages}" value="${page}" style="width:64px"> <button class="ghost" data-go>跳转</button><button class="ghost" ${page>=pages?'disabled':''} data-p="${page+1}">下一页</button>`;
  el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>fn(+b.dataset.p));
@@ -223,7 +235,7 @@ function syncModeBtn(it){const b=$('modeBtn');
 async function playItem(ci,ii,seg=0,seek=0,useTts=false,mode='audio',autoplay=true,kw=''){const c=M.collections[ci],it=c&&c.items[ii];
  if(!it||!it.segments)return;
  if(mode==='video'&&!it.has_video)mode='audio';
- cur={ci,ii,seg,useTts,mode,autoplay};curKw=kw||curKw;const segs=effSegs(it);if(!segs[seg])return;qIndex=queue.findIndex(q=>q.ci===ci&&q.ii===ii);albumPage=Math.floor(ci/PER)+1;
+ cur={ci,ii,seg,useTts,mode,autoplay};syncPlayerUI();curKw=kw||curKw;const segs=effSegs(it);if(!segs[seg])return;qIndex=queue.findIndex(q=>q.ci===ci&&q.ii===ii);albumPage=Math.floor(ci/PER)+1;
  $('now').textContent=`${autoplay?'正在播放':'已定位待播，点底部「▶ 播放」开始'}（${mode==='video'?'视频':useTts?'语音合成回退':srcTag(it)}）：合集「${c.title}」· 第${ii+1}/${c.items.length}篇「${it.title}」· 第${seg+1}/${segs.length}段 · 队列第${qIndex+1}/${queue.length}条`;
  $('segs').innerHTML=it.audio_source==='native_mp3'&&!useTts
   ?`<div class="seg cur">原文MP3整段播放（无分段定位）</div>`+(it.body?it.body.split('\n').map(t=>`<div class="seg">${esc(t)}</div>`).join(''):'')
@@ -244,7 +256,7 @@ $('modeBtn').onclick=()=>{const c=M&&M.collections[cur.ci],it=c&&c.items[cur.ii]
  const v=activeEl(),t=v.currentTime||0,wasPlaying=!v.paused;
  playItem(cur.ci,cur.ii,cur.seg,t,cur.useTts,cur.mode==='video'?'audio':'video',wasPlaying)};
 function advanceQueue(auto){if(qIndex+1<queue.length){const q=queue[qIndex+1];playItem(q.ci,q.ii,0);return true}
- $('now').textContent=auto?'全部播放完毕，没有下一个命中。':'没有下一个命中。';bp=null;store.set('bp',null);return false}
+ $('now').textContent=auto?'全部播放完毕，没有下一个命中。':'没有下一个命中。';bp=null;store.set('bp',null);cur={ci:-1,ii:-1,seg:-1,useTts:false,mode:'audio'};syncPlayerUI();return false}
 function nextItem(mark){const c=M.collections[cur.ci];if(!c)return;
  if(mark){watched[c.id+'-'+cur.ii]=1;store.set('watched',watched)}advanceQueue(true);renderAlbums()}
 function navGuard(fn){if(navLock)return;navLock=true;try{fn()}finally{setTimeout(()=>navLock=false,300)}}
@@ -437,9 +449,19 @@ async function openIndexResult(kind,itemid,title,cat,kw,searchIdx){const found=f
  if(await openFullArticle(kind,itemid,title,cat,kw,searchIdx))return;
  $('now').innerHTML=`「${esc(title)}」（${esc(cat)}）全文分片未找到此篇，可能源站已下架。深链：<b>${esc(location.origin+location.pathname+'?item='+itemid)}</b>`;
  $('playerCard').scrollIntoView({behavior:'smooth'})}
-function renderHits(){const s=(hitPage-1)*HITPER;
- $('hits').innerHTML=hitList.slice(s,s+HITPER).map(h=>h.html).join('');
- pager($('hitPager'),hitPage,hitList.length,HITPER,p=>{hitPage=p;renderHits()})}
+let resultMode=store.get('resultMode','all');
+function setResultMode(m){resultMode=m;store.set('resultMode',m);
+ document.querySelectorAll('[data-rmode]').forEach(b=>b.classList.toggle('on',b.dataset.rmode===m));
+ renderHits()}
+function renderHits(){const s=(hitPage-1)*HITPER;const box=$('hits');
+ box.className=resultMode==='title'?'title-only':resultMode==='body'?'body-only':'';
+ box.innerHTML=hitList.slice(s,s+HITPER).map(h=>h.html).join('');
+ pager($('hitPager'),hitPage,hitList.length,HITPER,p=>{hitPage=p;renderHits()});
+ if(resultMode==='body')box.querySelectorAll('.hit-body[data-item]').forEach(async el=>{
+  try{const a=await loadArticle(+el.dataset.item);if(!a||!a.b)return;
+   const kw=curKw,i=kw?a.b.indexOf(kw):-1;
+   const snip=i>=0?a.b.slice(Math.max(0,i-40),i+120):a.b.slice(0,160);
+   el.innerHTML=highlight(snip,kw)+'…（点进看全文）'}catch(e){}})}
 
 function toSimp(kw){if(!searchIndex||!searchIndex.t2s)return kw;
  return [...kw].map(ch=>searchIndex.t2s[ch]||ch).join('')}
@@ -515,7 +537,7 @@ async function doSearch(auto){let kw=$('kw').value.trim();
  const rows=[];searchQueue=[];curSearchIdx=-1;
  /* 全文解说优先：TV分集（音+视频）→ audio栏目（原文MP3）→ 文章（全文）→ TV专辑 */
  tvEps.forEach((e,i)=>{const si=searchQueue.length;searchQueue.push({kind:'tv',data:e,kw});
-  rows.push({html:`<div class="ep" onclick="playSearchTv(hitList[${rows.length}].data,'audio','${esc(kw)}',${si})"><span class="tag">全文解说·TV分集</span> 「${esc(e.album)}」<a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?tv=${e.movid}-${e.urlid}&kw=${encodeURIComponent(kw)}">${highlight(e.title,kw)}</a>（音频+视频+文稿）
+  rows.push({html:`<div class="ep" onclick="playSearchTv(hitList[${rows.length}].data,'audio','${esc(kw)}',${si})"><span class="tag">全文解说·TV分集</span> 「${esc(e.album)}」<a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?tv=${e.movid}-${e.urlid}&kw=${encodeURIComponent(kw)}">${highlight(e.title,kw)}</a>（音频+视频+文稿）<div class="hit-body">「${esc(e.album)}」${highlight(e.title,kw)}（点进看文稿全文）</div>
   <button class="small" onclick="event.stopPropagation();playSearchTv(hitList[${rows.length}].data,'audio','${esc(kw)}',${si})">听音频</button>
   <button class="small" onclick="event.stopPropagation();playSearchTv(hitList[${rows.length}].data,'video','${esc(kw)}',${si})">▶ 视频</button>
   <button class="small" onclick="event.stopPropagation();playSearchTv(hitList[${rows.length}].data,'audio','${esc(kw)}',${si})">文稿</button>
@@ -523,13 +545,13 @@ async function doSearch(auto){let kw=$('kw').value.trim();
   <button class="small ghost" onclick="event.stopPropagation();copyLink('${location.origin+location.pathname}?tv=${e.movid}-${e.urlid}&kw=${encodeURIComponent(kw)}',this)">复制链接</button></div>`,data:e})});
  idxAudios.slice(0,30).forEach(a=>{const si=searchQueue.length;
   searchQueue.push({kind:'audio',itemid:a[0],title:a[1],cat:searchIndex.cats[a[2]],kw});
-  rows.push({html:`<div class="ep" onclick="openIndexResult('audio',${a[0]},hitList[${rows.length}].data[1],hitList[${rows.length}].data[2],'${esc(kw)}',${si})"><span class="tag">原文MP3·audio栏目</span> <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?item=${a[0]}&kw=${encodeURIComponent(kw)}">${highlight(a[1],kw)}</a>（${esc(searchIndex.cats[a[2]])}）
+  rows.push({html:`<div class="ep" onclick="openIndexResult('audio',${a[0]},hitList[${rows.length}].data[1],hitList[${rows.length}].data[2],'${esc(kw)}',${si})"><span class="tag">原文MP3·audio栏目</span> <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?item=${a[0]}&kw=${encodeURIComponent(kw)}">${highlight(a[1],kw)}</a>（${esc(searchIndex.cats[a[2]])}）<div class="hit-body">${highlight(a[1],kw)}（${esc(searchIndex.cats[a[2]])}，原文MP3，点进看文稿全文）</div>
   <button class="small" onclick="event.stopPropagation();openIndexResult('audio',${a[0]},hitList[${rows.length}].data[1],hitList[${rows.length}].data[2],'${esc(kw)}',${si})">听音频+文稿</button>
   <button class="small ghost" onclick="event.stopPropagation();copyLink('${location.origin+location.pathname}?item=${a[0]}&kw=${encodeURIComponent(kw)}',this)">复制链接</button></div>`,
   data:[a[0],a[1],searchIndex.cats[a[2]]]})});
  idxArts.slice(0,30).forEach(a=>{const si=searchQueue.length;
   searchQueue.push({kind:'article',itemid:a[0],title:a[1],cat:searchIndex.cats[a[2]],kw});
-  rows.push({html:`<div class="ep" onclick="openIndexResult('article',${a[0]},hitList[${rows.length}].data[1],hitList[${rows.length}].data[2],'${esc(kw)}',${si})"><span class="tag">全文·文库文章</span> <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?item=${a[0]}&kw=${encodeURIComponent(kw)}">${highlight(a[1],kw)}</a>（${esc(searchIndex.cats[a[2]])}）
+  rows.push({html:`<div class="ep" onclick="openIndexResult('article',${a[0]},hitList[${rows.length}].data[1],hitList[${rows.length}].data[2],'${esc(kw)}',${si})"><span class="tag">全文·文库文章</span> <a class="title-link" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="?item=${a[0]}&kw=${encodeURIComponent(kw)}">${highlight(a[1],kw)}</a>（${esc(searchIndex.cats[a[2]])}）<div class="hit-body" data-item="${a[0]}">正文加载中…</div>
   <button class="small" onclick="event.stopPropagation();openIndexResult('article',${a[0]},hitList[${rows.length}].data[1],hitList[${rows.length}].data[2],'${esc(kw)}',${si})">听音频+文稿</button>
   <button class="small ghost" onclick="event.stopPropagation();copyLink('${location.origin+location.pathname}?item=${a[0]}&kw=${encodeURIComponent(kw)}',this)">复制链接</button></div>`,
   data:[a[0],a[1],searchIndex.cats[a[2]]]})});
@@ -542,6 +564,7 @@ async function doSearch(auto){let kw=$('kw').value.trim();
   (tvErr?`<br>${esc(tvErr)}`:'')+(idxErr?`<br>${esc(idxErr)}`:'')+
   ` <button class="small" onclick="searchBody('${esc(kw)}')">搜正文（全站文章）</button>`}
 const mainHist=makeSearchHistory('gospel-search-history-main','mainHist','kw',()=>doSearch());
+document.querySelectorAll('[data-rmode]').forEach(b=>b.classList.toggle('on',b.dataset.rmode===resultMode));
 const tvHist=makeSearchHistory('gospel-search-history-tvshort','tvHist','tvShortKw',()=>tvShortSearch());
 $('searchBtn').onclick=()=>{mainHist.record($('kw').value);doSearch()};$('kw').addEventListener('keydown',e=>{if(e.key==='Enter'){mainHist.record($('kw').value);doSearch()}});
 $('tvShortBtn').onclick=()=>{tvHist.record($('tvShortKw').value);tvShortSearch()};$('tvShortKw').addEventListener('keydown',e=>{if(e.key==='Enter'){tvHist.record($('tvShortKw').value);tvShortSearch()}});

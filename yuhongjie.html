@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221hist2"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="build" content="20261221resultmode"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>于宏洁专栏 · 福音爬取站</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <style>
@@ -41,6 +41,17 @@ mark.kwhl{background:#ffe45c;color:#111;padding:0 2px;border-radius:3px;font-wei
 body{padding-top:60px}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:60px;background:#f7f5f0;z-index:9998}
 header{top:60px}
+body:not(.has-current) .navgroup,body:not(.has-current) #playerA,body:not(.has-current) #playerV{display:none!important}
+.card,h2,.navgroup,.btngrid button{scroll-margin-top:150px}
+.resultMode{display:flex;gap:6px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.resultMode button{background:#eee;color:#222;min-height:40px}
+.resultMode button.on{background:#8a3324;color:#fff}
+#albums.title-only .card{padding:8px 14px}
+#albums.title-only img.thumb,#albums.title-only .card>p,#albums.title-only .card>button{display:none!important}
+#albums.title-only .ep{padding:4px 8px}
+#albums.body-only h3,#albums.body-only img.thumb,#albums.body-only .card>button,#albums.body-only summary{display:none!important}
+#albums.body-only .ep .tbtn{display:inline-block}
+
 </style></head><body><a class="homeFloat" href="index.html" aria-label="⌂ 回福音主页">⌂ 回福音主页</a>
 <header><h1>于宏洁专栏</h1><div>
 <select id="fontSel" aria-label="字体大小"><option value="16">字 小</option><option value="19" selected>字 大</option><option value="23">字 特大</option></select>
@@ -52,7 +63,7 @@ header{top:60px}
 <input id="kw" placeholder="只搜于宏洁的讲道，如：祷告 / 诗篇 / 十字架" aria-label="搜索词"><button id="searchBtn">搜索</button>
 <button class="ghost" id="clearBtn">全部</button></div><div class="hist" id="yhHist"></div>
 <p><span class="tag">只搜于宏洁讲道</span> 搜索范围只限本专栏合集与分集标题，不搜其他讲员。</p>
-<div id="searchMsg"></div></div>
+<div class="resultMode" role="group" aria-label="搜索结果显示方式"><span>显示：</span><button type="button" data-rmode="all" onclick="setResultMode('all')">全部</button><button type="button" data-rmode="title" onclick="setResultMode('title')">仅标题</button><button type="button" data-rmode="body" onclick="setResultMode('body')">仅正文</button></div><div id="searchMsg"></div></div>
 
 <div class="card"><audio id="playerA" controls preload="metadata" referrerpolicy="no-referrer"></audio>
 <video id="playerV" controls playsinline referrerpolicy="no-referrer" style="display:none"></video>
@@ -86,10 +97,14 @@ header{top:60px}
 
 <script>
 let M=null,V=[],cur={album:-1,ep:-1},albumPage=1,plPage=1;const PER=5;
+function syncPlayerUI(){document.body.classList.toggle('has-current',cur.album>=0&&cur.ep>=0)}
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('gospel-yu-'+k))??d}catch(e){return d}},
  set(k,v){localStorage.setItem('gospel-yu-'+k,JSON.stringify(v))}};
 let playlist=store.get('playlist',[]),watched=store.get('watched',{}),bp=store.get('bp',null);
+let resultMode=store.get('resultMode','all');
+function setResultMode(m){resultMode=m;store.set('resultMode',m);document.querySelectorAll('[data-rmode]').forEach(b=>b.classList.toggle('on',b.dataset.rmode===m));renderAlbums()}
+document.querySelectorAll('[data-rmode]').forEach(b=>b.classList.toggle('on',b.dataset.rmode===resultMode));
 document.body.style.fontSize=store.get('font',19)+'px';$('fontSel').value=store.get('font',19);
 $('fontSel').onchange=e=>{document.body.style.fontSize=e.target.value+'px';store.set('font',+e.target.value)};
 $('topBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
@@ -136,7 +151,7 @@ function applySearch(){const kw=$('kw').value.trim();
   const n=V.reduce((t,x)=>t+x.eps.length,0);
   $('searchMsg').innerHTML=`「${esc(kw)}」在于宏洁讲道中命中 ${V.length} 合集 · ${n} 集。点「下一个命中」按顺序逐条听。`;}
  albumPage=1;renderAlbums();}
-function renderAlbums(){const s=(albumPage-1)*PER;
+function renderAlbums(){const s=(albumPage-1)*PER;$('albums').className=resultMode==='title'?'title-only':resultMode==='body'?'body-only':'';
  $('albums').innerHTML=V.slice(s,s+PER).map((x,ii)=>{const i=s+ii,a=x.a;return `<div class="card" id="album-${i}">
  ${a.thumb?`<img class="thumb" src="${a.thumb}" alt="">`:''}
  <h3>${hl(a.title)}</h3><p>讲员：${esc(a.speaker)} · 来源机构：${esc(a.source)} · ${esc(a.language)}<br>
@@ -144,7 +159,7 @@ function renderAlbums(){const s=(albumPage-1)*PER;
  <p>${esc(a.intro||'')}</p>
  <button onclick="playAlbum(${i},0)">🎧 听合集</button>
  <button class="ghost" onclick="addPlaylist(${i})">${playlist.includes(a.movid)?'已在播放列表':'加入播放列表'}</button>
- <details ${cur.album===i?'open':''}><summary>分集列表（${x.eps.length} 集，点集播放）</summary>
+ <details ${cur.album===i||resultMode!=='all'?'open':''}><summary>分集列表（${x.eps.length} 集，点集播放）</summary>
  ${x.eps.map((e,j)=>`<div class="ep ${cur.album===i&&cur.ep===j?'cur':''}" onclick="playAlbum(${i},${j})">
  ${watched[a.movid+'-'+e.urlid]?'✓ ':''}${hl(e.title)}<button class="ghost tbtn" onclick="event.stopPropagation();openTranscript(${i},${j})">文字稿</button></div>`).join('')}</details>
  </div>`}).join('')||'<p>无结果，只搜于宏洁讲道。</p>';
@@ -173,7 +188,7 @@ async function freshUrl(a,e){
   if(u)return encodeURI(u);}catch(err){}
  return '';}
 async function playAlbum(ai,ei,seek=0,autoplay=true){const x=V[ai];if(!x||!x.eps[ei])return;
- cur={album:ai,ep:ei};const a=x.a,e=x.eps[ei];
+ cur={album:ai,ep:ei};syncPlayerUI();const a=x.a,e=x.eps[ei];
  albumPage=Math.floor(ai/PER)+1;
  $('now').textContent=`正在播放（${mode==='audio'?'音频':'视频'}）：${a.title} · ${e.title}（第${ei+1}/${x.eps.length}集）`;
  const v=activeEl(),other=mode==='audio'?$('playerV'):$('playerA');
@@ -205,7 +220,7 @@ $('modeBtn').onclick=()=>{
 function queuePos(){let n=0;for(let i=0;i<cur.album;i++)n+=V[i].eps.length;return n+cur.ep;}
 function queueTotal(){return V.reduce((t,x)=>t+x.eps.length,0);}
 function playQueueIndex(n){for(let i=0;i<V.length;i++){if(n<V[i].eps.length)return playAlbum(i,n);n-=V[i].eps.length;}
- $('now').textContent='没有下一个命中，全部命中内容已播放完毕。';bp=null;store.set('bp',null);updateResume();}
+ $('now').textContent='没有下一个命中，全部命中内容已播放完毕。';bp=null;store.set('bp',null);cur={album:-1,ep:-1};syncPlayerUI();updateResume();}
 function guard(){const t=Date.now();if(t-navLock<600)return true;navLock=t;return false;}
 function markWatched(){const x=V[cur.album];if(x&&x.eps[cur.ep]){
  watched[x.a.movid+'-'+x.eps[cur.ep].urlid]=1;store.set('watched',watched);}}
